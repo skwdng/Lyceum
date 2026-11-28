@@ -70,6 +70,9 @@
   .cm .post-body{font-size:14px;color:#4E5969;line-height:2}
   .cm .post-body p{margin-bottom:13px}
   .cm .post-body p:last-child{margin-bottom:0}
+/* 引用块（2026-11-28）：复盘求助草稿用 > 引自己的原句 */
+.cm .post-body blockquote{margin:0 0 13px;padding:6px 12px;border-left:3px solid #C9CDD4;
+  background:#F7F8FA;color:#4E5969;border-radius:0 6px 6px 0}
   .cm .post-body h2,.cm .post-body h3{font-size:16px;font-weight:700;color:#1D2129;margin:8px 0 10px}
   .cm .post-body ul,.cm .post-body ol{padding-left:22px;margin-bottom:13px;line-height:1.95}
   .cm .post-body code{background:#F2F3F5;border-radius:4px;padding:1px 5px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}

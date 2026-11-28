@@ -15,7 +15,15 @@ import { toast } from '../utils/toast.js';
 import { errText } from '../utils/community.js';
 
 const props = defineProps({
-  post: { type: Object, default: null }   // 有值=编辑，null=新建
+  post: { type: Object, default: null },  // 有值=编辑（保持原语义，不要改）
+  /**
+   * 有值=**新建时的预填**（2026-11-28：复盘页「发到社区求助」用）。
+   *
+   * <p>为什么不能塞进 post：editing 只看 post，塞进去会走 updatePost(post.id) ——
+   * 而草稿根本没有 id，等于「编辑一个 id 为 undefined 的帖子」，必炸。
+   * 所以草稿单独一个 prop，**仍然走 create 分支**。
+   */
+  draft: { type: Object, default: null }
 });
 const emit = defineEmits(['close', 'saved']);
 
@@ -23,16 +31,18 @@ const meta = useMetaStore();
 const mention = useMention();
 
 const editing = computed(() => !!props.post);
-const type = ref(props.post ? props.post.type : 'CHAT');
-const title = ref(props.post ? props.post.title : '');
-const topicId = ref(props.post && props.post.topicId ? String(props.post.topicId) : '');
-const body = ref(props.post ? props.post.body : '');
+/** 字段初始化的唯一来源：编辑用 post，新建用 draft（都没有就全空）。 */
+const seed = props.post || props.draft || null;
+const type = ref(seed && seed.type ? seed.type : 'CHAT');
+const title = ref(seed && seed.title ? seed.title : '');
+const topicId = ref(seed && seed.topicId ? String(seed.topicId) : '');
+const body = ref(seed && seed.body ? seed.body : '');
 const busy = ref(false);
 
 // ==================== 标签（T2） ====================
 /** 已选标签的名字（后端只要名字，重名/存在性由它按 name_key 归一） */
 const tagNames = ref(
-  props.post && Array.isArray(props.post.tags) ? props.post.tags.map((t) => String(t.name)) : []
+  seed && Array.isArray(seed.tags) ? seed.tags.map((t) => String(t && t.name ? t.name : t)) : []
 );
 /** 联想：输入停顿 250ms 才查（与搜索同一节奏），只显示后端"用过的"标签 */
 const tagInput = ref('');
@@ -132,7 +142,16 @@ async function submit() {
       await communityApi.updatePost(props.post.id, payload);
       toast('已保存');
     } else {
-      const mentions = mention.ids(b);
+      // ① 下拉点选过的人（useMention 记的 id）
+      const picked = mention.ids(b);
+      // ② 草稿显式带的 mentions（如复盘页预置的 ai_deepseek）
+      //    只在正文里**确实出现** @DeepSeek 时才认 —— 与 AiQueue.mentionsAi 的两道闸同口径：
+      //    正文没写 @ 却塞了 id，服务端也不会触发，这里先挡住免得误解。
+      const draftMentions = props.draft && Array.isArray(props.draft.mentions)
+        ? props.draft.mentions.map(String)
+        : [];
+      const seeded = b.indexOf('@' + 'DeepSeek') >= 0 ? draftMentions : [];
+      const mentions = Array.from(new Set([...picked, ...seeded]));
       if (mentions.length) payload.mentions = mentions;
       if (topicId.value) payload.topicId = topicId.value;
       const res = await communityApi.createPost(payload);

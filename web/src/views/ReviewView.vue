@@ -12,6 +12,7 @@ import { useAuthStore } from '../stores/auth.js';
 import { debateApi } from '../api.js';
 import '../assets/tokens.css';   // 设计 tokens（--warn-ink / --accent-weak / --muted-3 …）：新样式只写 var()
 import BillStrip from '../components/BillStrip.vue';
+import PostEditorModal from '../components/PostEditorModal.vue';
 
 const route = useRoute();
 const router = useRouter();
@@ -205,6 +206,74 @@ onMounted(async () => {
 
 function verdictClass(v) {
   return v === '有交锋' ? 'g' : v === '脱靶' ? 'o' : 'r';
+}
+
+/* ==================== 发到社区求助（2026-11-28） ====================
+ *
+ * 复盘页只说「你这场哪里不行」，真正想改还得有人给具体建议 —— 所以一键把本场信息
+ * 拼成一篇**求助帖**草稿，用户在弹窗里改完再发。
+ *
+ * 三个默认值（答辩时会被问，写在这里）：
+ *   · 类型 = HELP（求助）—— 想改成分享就换 GUIDE
+ *   · 标题默认带席位与分数（用户可以在弹窗里删掉）
+ *   · 正文末尾预置 @DeepSeek —— 不想要就删掉那半句（删了服务端也不会触发 AI，双闸仍然生效）
+ */
+
+const openEditor = ref(false);
+
+/** 按**码点**取长/截断：中文与 emoji 都不能被 substring 切坏。 */
+function cpLen(s) {
+  return [...String(s == null ? '' : s)].length;
+}
+function cpCut(s, n) {
+  const arr = [...String(s == null ? '' : s)];
+  return arr.length <= n ? arr.join('') : arr.slice(0, n).join('');
+}
+
+const draft = computed(() => {
+  const t = String(match.value.topic_title || '这场辩论');
+  const seats = String(match.value.my_seats || '');
+  const total = r.value && r.value.total != null ? r.value.total : null;
+  const scoreText = total == null ? '待出分' : total + ' 分';
+  // 标题：发帖弹窗的输入框是 maxlength=40（后端口径 120，但 UI 一直是 40），
+  // 所以整体兜到 40 字 —— 辩题太长时先截辩题，分数后缀尽力保留（正文里始终有完整信息）
+  const short = cpLen(t) > 24 ? cpCut(t, 24) + '…' : t;
+  const title = cpCut('复盘求助：《' + short + '》（' + (seats || '—') + ' · ' + scoreText + '）', 40);
+
+  const body = [
+    '### 复盘求助：《' + t + '》',
+    '',
+    '- 辩题：' + t,
+    '- 我的席位：' + (seats || '—'),
+    '- 本场得分：' + scoreText,
+    '',
+    '**我的原句**：',
+    '',
+    // 引用块要**自成一段**（前后各留一个空行）才会被渲染成 <blockquote>；
+    // 紧跟上一行会被并进同一个段落，只剩一个字面量 ">"。
+    '> ' + (r.value && r.value.quote ? r.value.quote : '（本场未发言）'),
+    '',
+    '**复盘指出的问题**：',
+    (r.value && r.value.problem ? r.value.problem : '（无）'),
+    '',
+    '想请教大家：这一轮如果换个角度反驳，怎么回会更有力？@DeepSeek 也来出个主意。'
+  ].join('\n');
+
+  return {
+    type: 'HELP',
+    title,
+    body,
+    // 草稿不用标签：辩题已经挂在 topicId 上，标签交给用户自己加
+    topicId: match.value.topic_id || null,
+    // 正文里确实有 @DeepSeek，所以带 id（PostEditorModal 里还会再校验一次正文，双闸不破）
+    mentions: ['ai_deepseek']
+  };
+});
+
+/** 发完跳去看帖（帖子详情页 name = community-post）。 */
+function onPosted(e) {
+  openEditor.value = false;
+  if (e && e.id) router.push({ name: 'community-post', params: { postId: String(e.id) } });
 }
 </script>
 
@@ -458,11 +527,21 @@ function verdictClass(v) {
 
       <div class="row" style="margin-top: 16px">
         <button class="btn primary" @click="router.push({ name: 'solo' })">再来一场</button>
+        <!-- 本场信息一键拼成求助帖草稿；弹窗仍走「发新帖」分支（PostEditorModal 的 draft prop） -->
+        <button class="btn ghost" @click="openEditor = true">发到社区求助</button>
         <button class="btn ghost" @click="router.push({ name: 'diag' })">看能力画像</button>
         <button class="btn ghost" @click="router.push({ name: 'records' })">辩论记录</button>
       </div>
     </div>
   </template>
+
+  <!-- 发到社区求助：草稿预填，用户在弹窗里改完再发 -->
+  <PostEditorModal
+    v-if="openEditor"
+    :draft="draft"
+    @close="openEditor = false"
+    @saved="onPosted"
+  />
 </template>
 
 <style scoped>

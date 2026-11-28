@@ -5,7 +5,8 @@
  * 与旧版逐条一致：
  * · `@昵称` 只变浅蓝、不加链接（决策 2），身份判断完全由后端 userId 决定；
  * · Markdown 支持：`#`/`##`/`###` 标题、`-`/`*` 无序列表、`1.` 有序列表、`**粗**`、`*斜*`、`` `代码` ``、
- *   `[文字](https://…)`、`![](https://…)`；
+ *   `[文字](https://…)`、`![](https://…)`、`> 引用`（2026-11-28 补：复盘页「发到社区求助」的草稿里
+ *   用 `> 原句` 引自己的发言，之前 `>` 会被当成普通段落渲染成一个光秃秃的 `>`）；
  * · 搜索高亮只高亮第一处（旧版同款）。
  */
 
@@ -47,6 +48,10 @@ export function markdown(text) {
       if (h && lines.length === 1) {
         const lv = Math.min(h[1].length + 1, 3);
         return '<h' + lv + '>' + inline(h[2]) + '</h' + lv + '>';
+      }
+      // 引用块：整段都是 "> ..." 时渲染成 <blockquote>（多行用 <br> 连起来，与段落的口径一致）
+      if (lines.every((l) => /^>\s?/.test(l))) {
+        return '<blockquote>' + lines.map((l) => inline(l.replace(/^>\s?/, ''))).join('<br>') + '</blockquote>';
       }
       if (lines.every((l) => /^[-*]\s+/.test(l))) {
         return '<ul>' + lines.map((l) => '<li>' + inline(l.replace(/^[-*]\s+/, '')) + '</li>').join('') + '</ul>';
