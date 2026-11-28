@@ -187,6 +187,28 @@ const panelJudges = computed(() => {
   return (p.judges || []).filter((j) => !j.failed);
 });
 
+/* ==================== 抓漏（2026-11-28） ====================
+ *
+ * 原来这一块只有一行「抓漏 hits/tries」数字，看不出是哪句话里埋了雷。
+ * 现在按 sy_flaw 逐条列出：第 N 步 · 环节 · 雷类型 · 三态 · **那句原句**（后端 left join sy_turn 带出来）。
+ *
+ * hit 的语义（库里是 tinyint(1)，驱动可能给 true/false、1/0 或 null，都兜住）：
+ *   true  -> 已抓到（绿）    false -> 没抓到（红）    null -> 未作答（灰）
+ */
+const flaws = ref([]);
+
+function hitState(h) {
+  if (h === null || h === undefined || h === '') return 'none';
+  if (h === true || h === 1 || h === '1' || h === 'true') return 'hit';
+  if (h === false || h === 0 || h === '0' || h === 'false') return 'miss';
+  return 'none';
+}
+function hitLabel(h) {
+  const s = hitState(h);
+  return s === 'hit' ? '已抓到' : s === 'miss' ? '没抓到' : '未作答';
+}
+const flawHits = computed(() => flaws.value.filter((f) => hitState(f.hit) === 'hit').length);
+
 onMounted(async () => {
   // 支持深链 #/review?match=<id>：刷新/从别处进来时内存里没有 matchId，
   // 旧版只把它放内存里，一刷新复盘就没了。
@@ -201,6 +223,12 @@ onMounted(async () => {
     } catch (e) {
       /* 拿不到就用空壳渲染 */
     }
+  }
+  // 抓漏清单：单独一个接口，失败就**隐藏这一块**（不能让整页报错），成功才渲染
+  try {
+    if (debate.matchId) flaws.value = (await debateApi.flaws(debate.matchId)) || [];
+  } catch (e) {
+    flaws.value = [];
   }
 });
 
@@ -350,6 +378,24 @@ function onPosted(e) {
         <span style="font-size: 12.5px; color: #6b7280">抓漏：</span>
         <b :style="{ color: r.flawHits > 0 ? '#0E9F6E' : '#C0392B' }">{{ r.flawHits }}/{{ r.flawTries }}</b>
         <span style="font-size: 11.5px; color: #8a909c">对方故意埋的逻辑漏洞，你抓对了几处</span>
+      </div>
+
+      <!-- 抓漏明细（2026-11-28）：逐条列出「哪一步、什么环节、什么雷、抓没抓到、**那句原句**」。
+           没有雷（flaws 为空）或接口失败时整块不渲染，和以前一样。 -->
+      <div v-if="flaws.length" class="flaw-list">
+        <div class="flaw-head-line">
+          <span>逐条抓漏</span>
+          <span class="flaw-count">{{ flawHits }}/{{ flaws.length }} 已抓到</span>
+        </div>
+        <div v-for="f in flaws" :key="f.step" class="flaw-row">
+          <div class="flaw-meta">
+            <span class="mono">第 {{ f.step }} 步</span>
+            <span v-if="f.seg" class="flaw-seg">{{ f.seg }}</span>
+            <span class="flaw-type">{{ f.type }}</span>
+            <span class="flaw-hit" :class="hitState(f.hit)">{{ hitLabel(f.hit) }}</span>
+          </div>
+          <div class="flaw-quote">{{ f.content || '（这一句没留档）' }}</div>
+        </div>
       </div>
 
       <!-- 评分口径：可展开；rubric 未落地时降级成现有五维分数（不报错） -->
@@ -546,6 +592,73 @@ function onPosted(e) {
 
 <style scoped>
 /* 只写本批新增的两块（focus 卡 + 评分口径面板）；其余沿用 style.css 的 .card / .dim / .tag */
+
+/* ---- 抓漏明细（2026-11-28） ---- */
+.flaw-list {
+  margin-top: 12px;
+  border-top: 1px solid var(--line, #f2f3f5);
+  padding-top: 10px;
+}
+.flaw-head-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: #6b7280;
+  margin-bottom: 6px;
+}
+.flaw-count {
+  color: #8a909c;
+}
+.flaw-row {
+  padding: 7px 0;
+  border-top: 1px dashed var(--line, #f2f3f5);
+}
+.flaw-row:first-of-type {
+  border-top: none;
+}
+.flaw-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #8a909c;
+}
+.flaw-seg {
+  color: #4a5568;
+}
+.flaw-type {
+  padding: 0 6px;
+  border-radius: 4px;
+  background: #fff3e0;
+  color: #b26a00;
+  font-size: 11.5px;
+}
+.flaw-hit {
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 11.5px;
+}
+.flaw-hit.hit {
+  background: #e6f6ee;
+  color: #0e9f6e;
+}
+.flaw-hit.miss {
+  background: #fdecec;
+  color: #c0392b;
+}
+.flaw-hit.none {
+  background: #f2f3f5;
+  color: #8a909c;
+}
+.flaw-quote {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #1d2129;
+  word-break: break-word;
+}
 
 /* ---------- 总分卡注脚 ---------- */
 .score-note {

@@ -380,9 +380,22 @@ public class Store {
         jdbc.update("insert into sy_flaw(match_id,step,type) values(?,?,?)", matchId, step, type);
     }
 
+    /**
+     * 本场的「雷」清单（AI 埋在**对方发言**里的逻辑漏洞）。
+     *
+     * <p>2026-11-28：把那一句的原句一起带出来，抓漏面板才能显示「到底是哪句话有雷」。
+     * {@code (match_id, step)} 在 sy_turn 里唯一，所以 join 不会让行数变多；
+     * 老数据（sy_flaw 有、sy_turn 缺）用 <b>left join</b> 兜住 —— 这时 content 等字段为 null，
+     * 前端显示「（这一句没留档）」，不许因为 join 不上就整块消失。
+     *
+     * <p>{@code t.seat} 也带出来（雷一定在对手那边，排查/以后要标席位时用得上）。
+     */
     public List<Map<String, Object>> flaws(String matchId) {
         return lowerAll(jdbc.queryForList(
-                "select step,type,hit from sy_flaw where match_id=? order by step", matchId));
+                "select f.step, f.type, f.hit, t.content, t.seg, t.seat "
+                        + "from sy_flaw f "
+                        + "left join sy_turn t on t.match_id = f.match_id and t.step = f.step "
+                        + "where f.match_id = ? order by f.step", matchId));
     }
 
     public String flawType(String matchId, int step) {

@@ -220,6 +220,8 @@ export const debateApi = {
   buzz: (matchId) => http.post('/api/matches/' + matchId + '/buzz'),
   skip: (matchId) => http.post('/api/matches/' + matchId + '/skip'),
   review: (matchId) => http.get('/api/matches/' + matchId + '/review'),
+  /** 本场「雷」清单（抓漏面板用）：step / type / hit / content / seg / seat */
+  flaws: (matchId) => http.get('/api/matches/' + matchId + '/flaws'),
   panel: (matchId) => http.post('/api/matches/' + matchId + '/panel'),
   /** SSE 地址：EventSource 不能设请求头，令牌只能走 ?token=（后端只对 /events 开口子） */
   eventsUrl: (matchId, token) =>
