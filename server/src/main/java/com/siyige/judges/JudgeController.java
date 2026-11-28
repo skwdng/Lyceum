@@ -42,7 +42,17 @@ public class JudgeController {
 
     private static String s(Object o) { return o == null ? "" : String.valueOf(o); }
 
-    @GetMapping
+    /**
+     * 跑（或取缓存的）AI 评审团。
+     *
+     * <p><b>为什么 GET 和 POST 都收</b>：前端 {@code debateApi.panel()} 一直是 POST，
+     * 而这里从落地起只写了 {@code @GetMapping} —— 于是复盘页那个按钮**从来没能成功过**，
+     * 点下去是 405。两边都是存量调用方（脚本/老页面可能用 GET），所以后端兼容两种方法，
+     * 而不是把前端改成 GET：评审团是**触发型**动作，会烧 4 次模型调用，用 GET 语义也不合适。
+     *
+     * <p>{@code refresh} / 缓存 / {@code ok=false} 的降级文案一律保持原样。
+     */
+    @RequestMapping(method = { RequestMethod.GET, RequestMethod.POST })
     public Map<String, Object> panel(@PathVariable String matchId,
                                      @RequestParam(defaultValue = "false") boolean refresh) {
         Map<String, Object> out = new LinkedHashMap<>();
