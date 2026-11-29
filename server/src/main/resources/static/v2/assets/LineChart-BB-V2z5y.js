@@ -1,5 +1,5 @@
-import { o as onMounted, A as onBeforeUnmount, i as ref, _ as _export_sfc, a as openBlock, c as createElementBlock, F as Fragment, r as renderList, b as createBaseVNode, g as normalizeStyle, s as unref, d as createTextVNode, t as toDisplayString, e as createCommentVNode, h as withModifiers, n as normalizeClass, p as computed, l as nextTick } from "./index-Dv45QF1L.js";
-const PALETTE = ["#165DFF", "#00B42A", "#FF7D00", "#F53F3F", "#722ED1", "#0FC6C2", "#F7BA1E", "#86909C"];
+import { o as onMounted, A as onBeforeUnmount, i as ref, _ as _export_sfc, a as openBlock, c as createElementBlock, F as Fragment, r as renderList, b as createBaseVNode, g as normalizeStyle, s as unref, d as createTextVNode, t as toDisplayString, e as createCommentVNode, h as withModifiers, n as normalizeClass, p as computed, l as nextTick } from "./index-C8nM1bYX.js";
+const PALETTE = ["var(--accent)", "var(--ok)", "var(--warn)", "var(--danger)", "var(--judge-1)", "var(--accent-line)", "var(--warn)", "var(--muted)"];
 function niceScale(value, tickHint = 4) {
   const v = Number(value) || 0;
   if (v <= 0) return { max: 1, step: 1, count: 1 };
@@ -282,7 +282,7 @@ const _sfc_main$2 = {
     };
   }
 };
-const BarChart = /* @__PURE__ */ _export_sfc(_sfc_main$2, [["__scopeId", "data-v-b99f4534"]]);
+const BarChart = /* @__PURE__ */ _export_sfc(_sfc_main$2, [["__scopeId", "data-v-60e195ce"]]);
 const _hoisted_1$1 = ["width", "height"];
 const _hoisted_2$1 = ["transform"];
 const _hoisted_3$1 = ["cx", "cy", "r"];
@@ -394,7 +394,7 @@ const _sfc_main$1 = {
                   cy: cy.value,
                   r: R.value,
                   fill: "none",
-                  stroke: "#F2F3F5",
+                  style: { "stroke": "var(--line-soft)" },
                   "stroke-width": 16
                 }, null, 8, _hoisted_3$1),
                 (openBlock(true), createElementBlock(Fragment, null, renderList(slices.value, (s, i) => {
@@ -446,7 +446,7 @@ const _sfc_main$1 = {
     };
   }
 };
-const DonutChart = /* @__PURE__ */ _export_sfc(_sfc_main$1, [["__scopeId", "data-v-270367f9"]]);
+const DonutChart = /* @__PURE__ */ _export_sfc(_sfc_main$1, [["__scopeId", "data-v-d1230e3b"]]);
 const _hoisted_1 = {
   key: 0,
   class: "ch-legend"
@@ -649,7 +649,7 @@ const _sfc_main = {
                 cy: yAt(s.points[hover.value] ? s.points[hover.value].y : 0),
                 r: "3.5",
                 fill: s.color || unref(PALETTE)[si % unref(PALETTE).length],
-                stroke: "#fff",
+                style: { "stroke": "var(--panel)" },
                 "stroke-width": "1.5"
               }, null, 8, _hoisted_11);
             }), 128))
@@ -678,7 +678,7 @@ const _sfc_main = {
     };
   }
 };
-const LineChart = /* @__PURE__ */ _export_sfc(_sfc_main, [["__scopeId", "data-v-0e52b108"]]);
+const LineChart = /* @__PURE__ */ _export_sfc(_sfc_main, [["__scopeId", "data-v-29a7f7d9"]]);
 export {
   BarChart as B,
   DonutChart as D,

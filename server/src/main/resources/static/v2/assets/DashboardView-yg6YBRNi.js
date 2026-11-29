@@ -1,5 +1,5 @@
-import { _ as _export_sfc, a as openBlock, c as createElementBlock, t as toDisplayString, e as createCommentVNode, b as createBaseVNode, i as ref, p as computed, o as onMounted, F as Fragment, r as renderList, d as createTextVNode, x as createVNode, I as analyticsApi, k as errText, m as toast, n as normalizeClass, B as createBlock } from "./index-Dv45QF1L.js";
-import { u as useWidth, e as emptyTextOf, P as PALETTE, t as toSeries, L as LineChart, D as DonutChart, B as BarChart } from "./LineChart-DMRGYMfv.js";
+import { _ as _export_sfc, a as openBlock, c as createElementBlock, t as toDisplayString, e as createCommentVNode, b as createBaseVNode, g as normalizeStyle, i as ref, p as computed, o as onMounted, F as Fragment, r as renderList, d as createTextVNode, x as createVNode, I as analyticsApi, k as errText, m as toast, n as normalizeClass, B as createBlock } from "./index-C8nM1bYX.js";
+import { u as useWidth, e as emptyTextOf, P as PALETTE, t as toSeries, L as LineChart, D as DonutChart, B as BarChart } from "./LineChart-BB-V2z5y.js";
 const _hoisted_1$1 = {
   key: 0,
   class: "ch-spark-empty"
@@ -7,7 +7,7 @@ const _hoisted_1$1 = {
 const _hoisted_2$1 = ["width", "height", "aria-label"];
 const _hoisted_3$1 = ["d", "fill"];
 const _hoisted_4$1 = ["d", "stroke"];
-const _hoisted_5$1 = ["cx", "cy", "fill"];
+const _hoisted_5$1 = ["cx", "cy"];
 const pad = 3;
 const _sfc_main$1 = {
   __name: "Sparkline",
@@ -83,16 +83,15 @@ const _sfc_main$1 = {
             cx: geometry.value.last.x,
             cy: geometry.value.last.y,
             r: "2.6",
-            fill: trendUp.value ? "#00B42A" : "#F53F3F",
-            stroke: "#fff",
+            style: normalizeStyle([{ fill: trendUp.value ? "var(--ok)" : "var(--danger)" }, { "stroke": "var(--panel)" }]),
             "stroke-width": "1"
-          }, null, 8, _hoisted_5$1)) : createCommentVNode("", true)
+          }, null, 12, _hoisted_5$1)) : createCommentVNode("", true)
         ], 8, _hoisted_2$1))
       ], 512);
     };
   }
 };
-const Sparkline = /* @__PURE__ */ _export_sfc(_sfc_main$1, [["__scopeId", "data-v-4b08db2f"]]);
+const Sparkline = /* @__PURE__ */ _export_sfc(_sfc_main$1, [["__scopeId", "data-v-ae9c17b6"]]);
 const _hoisted_1 = { "data-panel": "dashboard" };
 const _hoisted_2 = { class: "adm-toolbar" };
 const _hoisted_3 = { class: "adm-chips" };

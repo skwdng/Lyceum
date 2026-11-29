@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./AdminLayout-Cc4sjZVX.js","./alert-B_tNkJuk.js","./postDrawer-7XD5sysg.js","./userPop-DLDDGabg.js","./ModerationBar-ez6N9yQG.js","./ModerationBar-Ba0e_XKr.css","./AdminLayout-EkF52WF_.css","./ChangePasswordView-Dy7gquvI.js","./ChangePasswordView-SXI_ueQ5.css","./DashboardView-BlhJUkSp.js","./LineChart-DMRGYMfv.js","./LineChart-mMQnDcD4.css","./DashboardView-C8pX9Oep.css","./AnalyticsView-ZWcvYpYf.js","./exportFile-DggV2M2z.js","./AnalyticsView-BPxgHatY.css","./ReportsView-BjWASyq7.js","./ReportsView-DUvjuaz0.css","./UsersView-BShgaCCx.js","./BatchActions-BpYDQ6r0.js","./BatchActions-BgSqlVNL.css","./ContentPostsView-BWQi_fWR.js","./ContentPostsView-DMyV4z6b.css","./ContentCommentsView-Bxfd_FSl.js","./ContentCommentsView-C89bjsk9.css","./TagsView-Dsjj0Sht.js","./TagsView-DGoZO6mk.css","./AlertsView-UJMabUIP.js","./AlertsView-7inEvoxm.css","./VideoAuditView-oFXo_W7H.js","./VideoAuditView-CkpK9tY3.css","./TopicReviewView-B_ka08BC.js","./TopicReviewView-Db8JN_kD.css","./AuditView-Da2OscCt.js","./AuditView-CmhiUEr9.css","./AdminsView-C6PvMUFk.js","./AdminsView-Chp5U9KR.css","./ConfigView-dvb3YA1z.js","./ConfigView-Gv3seAUY.css","./WordsView-BIoVb6d6.js","./WordsView-B2vPOHr6.css","./SettingsView-BWkM91py.js","./SettingsView-CmzjfufL.css"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./AdminLayout-DuMKOpvW.js","./alert-BMW3_j7E.js","./postDrawer-cCXlqQmP.js","./userPop-LD06d0vV.js","./ModerationBar-CPKXtXwn.js","./ModerationBar-Ba0e_XKr.css","./AdminLayout-EkF52WF_.css","./ChangePasswordView-eqR_3No-.js","./ChangePasswordView-SXI_ueQ5.css","./DashboardView-yg6YBRNi.js","./LineChart-BB-V2z5y.js","./LineChart-BinCyN57.css","./DashboardView-CytOYsV6.css","./AnalyticsView-DaLPHTYn.js","./exportFile-BpPXo_HF.js","./AnalyticsView-BPxgHatY.css","./ReportsView-BMvFPWyk.js","./ReportsView-DUvjuaz0.css","./UsersView-B8cc9sFK.js","./BatchActions-D8y-yph9.js","./BatchActions-BgSqlVNL.css","./ContentPostsView-DbOShgBw.js","./ContentPostsView-DMyV4z6b.css","./ContentCommentsView-Dwl7M5xN.js","./ContentCommentsView-C89bjsk9.css","./TagsView-DKyeBzmF.js","./TagsView-DGoZO6mk.css","./AlertsView-DlmvXg88.js","./AlertsView-7inEvoxm.css","./VideoAuditView-DYDcGHAg.js","./VideoAuditView-CkpK9tY3.css","./TopicReviewView-DB2WZf7x.js","./TopicReviewView-Db8JN_kD.css","./AuditView-Exj_B5H2.js","./AuditView-CmhiUEr9.css","./AdminsView-DYHSNWeF.js","./AdminsView-Chp5U9KR.css","./ConfigView-2BUIg8-J.js","./ConfigView-Gv3seAUY.css","./WordsView-qCC4l4vf.js","./WordsView-B2vPOHr6.css","./SettingsView-CRYGhliz.js","./SettingsView-CmzjfufL.css"])))=>i.map(i=>d[i]);
 (function polyfill() {
   const relList = document.createElement("link").relList;
   if (relList && relList.supports && relList.supports("modulepreload")) {
@@ -11174,7 +11174,7 @@ const _hoisted_9$o = {
 };
 const _hoisted_10$o = { class: "av" };
 const _hoisted_11$m = { style: { "min-width": "0" } };
-const _hoisted_12$m = { style: { "font-size": "11px", "color": "#a8adb8" } };
+const _hoisted_12$m = { style: { "font-size": "11px", "color": "var(--muted-3)" } };
 const _hoisted_13$m = { id: "main" };
 const _hoisted_14$l = {
   key: 0,
@@ -11403,7 +11403,7 @@ const _sfc_main$u = {
     };
   }
 };
-const AppShell = /* @__PURE__ */ _export_sfc(_sfc_main$u, [["__scopeId", "data-v-16aeb195"]]);
+const AppShell = /* @__PURE__ */ _export_sfc(_sfc_main$u, [["__scopeId", "data-v-a435bcdf"]]);
 const _hoisted_1$s = { id: "toast" };
 const _sfc_main$t = {
   __name: "ToastHost",
@@ -12174,7 +12174,7 @@ const _sfc_main$q = {
     };
   }
 };
-const MeView = /* @__PURE__ */ _export_sfc(_sfc_main$q, [["__scopeId", "data-v-256d9d95"]]);
+const MeView = /* @__PURE__ */ _export_sfc(_sfc_main$q, [["__scopeId", "data-v-dfe2296f"]]);
 const SKINS = [
   {
     id: "default",
@@ -12315,7 +12315,7 @@ const _sfc_main$p = {
     };
   }
 };
-const SettingsView = /* @__PURE__ */ _export_sfc(_sfc_main$p, [["__scopeId", "data-v-da7e077d"]]);
+const SettingsView = /* @__PURE__ */ _export_sfc(_sfc_main$p, [["__scopeId", "data-v-d115685e"]]);
 function money(cents) {
   return (Number(cents || 0) / 100).toFixed(2);
 }
@@ -12331,7 +12331,7 @@ function relTime(ms) {
 }
 const _hoisted_1$o = { class: "sub" };
 const _hoisted_2$o = { key: 0 };
-const _hoisted_3$o = { style: { "color": "#4c9aff" } };
+const _hoisted_3$o = { style: { "color": "var(--accent)" } };
 const _hoisted_4$o = {
   key: 0,
   class: "card"
@@ -12537,7 +12537,7 @@ const _hoisted_37$8 = { class: "fr-name" };
 const _hoisted_38$8 = { class: "fr-id" };
 const _hoisted_39$7 = { class: "fr-act" };
 const _hoisted_40$7 = ["onClick"];
-const _hoisted_41$6 = ["onClick"];
+const _hoisted_41$7 = ["onClick"];
 const _hoisted_42$6 = {
   key: 2,
   class: "card"
@@ -12800,7 +12800,7 @@ const _sfc_main$n = {
                   createBaseVNode("button", {
                     class: "btn ghost",
                     onClick: ($event) => remove2(f.id)
-                  }, "删除", 8, _hoisted_41$6)
+                  }, "删除", 8, _hoisted_41$7)
                 ])
               ]);
             }), 128))
@@ -12824,11 +12824,11 @@ const _hoisted_3$m = {
 const _hoisted_4$m = { class: "card hot-table-card" };
 const _hoisted_5$m = { class: "t" };
 const _hoisted_6$m = { style: { "font-size": "13px" } };
-const _hoisted_7$l = { style: { "font-size": "11px", "color": "#8a909c" } };
+const _hoisted_7$l = { style: { "font-size": "11px", "color": "var(--muted)" } };
 const _hoisted_8$k = { class: "heatbar" };
 const _hoisted_9$j = {
   class: "mono",
-  style: { "color": "#2f5bea", "font-weight": "600" }
+  style: { "color": "var(--accent)", "font-weight": "600" }
 };
 const _hoisted_10$j = ["onClick"];
 const _hoisted_11$i = { key: 0 };
@@ -12890,7 +12890,7 @@ const _sfc_main$m = {
                   }, [
                     createBaseVNode("td", null, [
                       createBaseVNode("b", {
-                        style: normalizeStyle({ color: x.rank <= 3 ? "#B7791F" : "#6B7280" })
+                        style: normalizeStyle({ color: x.rank <= 3 ? "var(--warn)" : "var(--muted)" })
                       }, toDisplayString(x.rank), 5)
                     ]),
                     createBaseVNode("td", null, [
@@ -12956,7 +12956,7 @@ const _sfc_main$m = {
     };
   }
 };
-const HotView = /* @__PURE__ */ _export_sfc(_sfc_main$m, [["__scopeId", "data-v-79dbd924"]]);
+const HotView = /* @__PURE__ */ _export_sfc(_sfc_main$m, [["__scopeId", "data-v-140c7110"]]);
 const _hoisted_1$l = {
   key: 0,
   class: "card"
@@ -13023,15 +13023,15 @@ const _sfc_main$l = {
         ])) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
           createBaseVNode("div", _hoisted_3$l, [
             createBaseVNode("div", _hoisted_4$l, [
-              _cache[0] || (_cache[0] = createBaseVNode("div", { style: { "font-size": "12px", "color": "#8a909c" } }, "总场次", -1)),
+              _cache[0] || (_cache[0] = createBaseVNode("div", { style: { "font-size": "12px", "color": "var(--muted)" } }, "总场次", -1)),
               createBaseVNode("div", _hoisted_5$l, toDisplayString(records.value.length), 1)
             ]),
             createBaseVNode("div", _hoisted_6$l, [
-              _cache[1] || (_cache[1] = createBaseVNode("div", { style: { "font-size": "12px", "color": "#8a909c" } }, "平均分", -1)),
+              _cache[1] || (_cache[1] = createBaseVNode("div", { style: { "font-size": "12px", "color": "var(--muted)" } }, "平均分", -1)),
               createBaseVNode("div", _hoisted_7$k, toDisplayString(avg.value), 1)
             ]),
             createBaseVNode("div", _hoisted_8$j, [
-              _cache[2] || (_cache[2] = createBaseVNode("div", { style: { "font-size": "12px", "color": "#8a909c" } }, "总发言回合", -1)),
+              _cache[2] || (_cache[2] = createBaseVNode("div", { style: { "font-size": "12px", "color": "var(--muted)" } }, "总发言回合", -1)),
               createBaseVNode("div", _hoisted_9$i, toDisplayString(totalTurns.value), 1)
             ])
           ]),
@@ -13069,7 +13069,7 @@ const _sfc_main$l = {
     };
   }
 };
-const RecordsView = /* @__PURE__ */ _export_sfc(_sfc_main$l, [["__scopeId", "data-v-675b12ef"]]);
+const RecordsView = /* @__PURE__ */ _export_sfc(_sfc_main$l, [["__scopeId", "data-v-a5b284c3"]]);
 const _hoisted_1$k = {
   key: 0,
   class: "card"
@@ -13084,33 +13084,33 @@ const _hoisted_4$k = {
   style: { "margin-bottom": "14px" }
 };
 const _hoisted_5$k = { style: { "font-size": "18px", "font-weight": "600", "line-height": "1.5" } };
-const _hoisted_6$k = { style: { "display": "flex", "flex-wrap": "wrap", "gap": "18px", "margin-top": "12px", "font-size": "13px", "color": "#4e5969" } };
-const _hoisted_7$j = { style: { "color": "#1d2129" } };
+const _hoisted_6$k = { style: { "display": "flex", "flex-wrap": "wrap", "gap": "18px", "margin-top": "12px", "font-size": "13px", "color": "var(--text-2)" } };
+const _hoisted_7$j = { style: { "color": "var(--text)" } };
 const _hoisted_8$i = {
   class: "mono",
-  style: { "color": "#1d2129" }
+  style: { "color": "var(--text)" }
 };
-const _hoisted_9$h = { style: { "color": "#1d2129", "font-size": "16px" } };
+const _hoisted_9$h = { style: { "color": "var(--text)", "font-size": "16px" } };
 const _hoisted_10$h = { class: "card" };
 const _hoisted_11$g = { style: { "font-size": "14px", "font-weight": "600", "margin-bottom": "12px" } };
-const _hoisted_12$g = { style: { "color": "#8a909c", "font-size": "12.5px", "font-weight": "400" } };
+const _hoisted_12$g = { style: { "color": "var(--muted)", "font-size": "12.5px", "font-weight": "400" } };
 const _hoisted_13$g = {
   key: 0,
   class: "empty"
 };
 const _hoisted_14$f = { key: 1 };
-const _hoisted_15$f = { style: { "display": "flex", "flex-wrap": "wrap", "align-items": "center", "gap": "8px", "font-size": "12.5px", "color": "#86909c" } };
+const _hoisted_15$f = { style: { "display": "flex", "flex-wrap": "wrap", "align-items": "center", "gap": "8px", "font-size": "12.5px", "color": "var(--muted)" } };
 const _hoisted_16$e = { class: "mono" };
 const _hoisted_17$e = {
   key: 0,
-  style: { "color": "#4e5969" }
+  style: { "color": "var(--text-2)" }
 };
 const _hoisted_18$e = ["title"];
 const _hoisted_19$d = {
   key: 2,
-  style: { "color": "#c9cdd4" }
+  style: { "color": "var(--muted-3)" }
 };
-const _hoisted_20$d = { style: { "color": "#c9cdd4" } };
+const _hoisted_20$d = { style: { "color": "var(--muted-3)" } };
 const _sfc_main$k = {
   __name: "RecordDetailView",
   setup(__props) {
@@ -13193,7 +13193,7 @@ const _sfc_main$k = {
       return openBlock(), createElementBlock(Fragment, null, [
         createBaseVNode("div", { style: { "display": "flex", "align-items": "center", "gap": "10px", "margin-bottom": "6px" } }, [
           createBaseVNode("a", {
-            style: { "font-size": "13px", "color": "#165dff", "cursor": "pointer" },
+            style: { "font-size": "13px", "color": "var(--accent)", "cursor": "pointer" },
             onClick: back
           }, "← 辩论记录")
         ]),
@@ -13216,7 +13216,7 @@ const _sfc_main$k = {
               createBaseVNode("span", null, [
                 _cache[3] || (_cache[3] = createTextVNode(" 得分 ", -1)),
                 createBaseVNode("b", _hoisted_9$h, toDisplayString(scoreTotal.value), 1),
-                _cache[4] || (_cache[4] = createBaseVNode("span", { style: { "color": "#8a909c", "font-size": "12px", "margin-left": "6px" } }, "按当前评分口径重算", -1))
+                _cache[4] || (_cache[4] = createBaseVNode("span", { style: { "color": "var(--muted)", "font-size": "12px", "margin-left": "6px" } }, "按当前评分口径重算", -1))
               ])
             ])
           ]),
@@ -13229,13 +13229,13 @@ const _sfc_main$k = {
               (openBlock(true), createElementBlock(Fragment, null, renderList(turns.value, (t, i) => {
                 return openBlock(), createElementBlock("div", {
                   key: i,
-                  style: normalizeStyle([{ "padding": "12px 0" }, { borderTop: i === 0 ? "none" : "1px solid #f2f3f5" }])
+                  style: normalizeStyle([{ "padding": "12px 0" }, { borderTop: i === 0 ? "none" : "1px solid var(--line-soft)" }])
                 }, [
                   createBaseVNode("div", _hoisted_15$f, [
                     createBaseVNode("span", _hoisted_16$e, "第 " + toDisplayString(t.step) + " 步", 1),
                     t.seg ? (openBlock(), createElementBlock("span", _hoisted_17$e, toDisplayString(t.seg), 1)) : createCommentVNode("", true),
                     createBaseVNode("b", {
-                      style: normalizeStyle({ color: seatLabel(t).mine ? "#165dff" : "#1d2129", fontWeight: 600 })
+                      style: normalizeStyle({ color: seatLabel(t).mine ? "var(--accent)" : "var(--text)", fontWeight: 600 })
                     }, toDisplayString(seatLabel(t).text), 5),
                     seatLabel(t).ai ? (openBlock(), createElementBlock("span", {
                       key: 1,
@@ -13247,7 +13247,7 @@ const _sfc_main$k = {
                   ]),
                   createBaseVNode("div", {
                     class: "rec-turn-body",
-                    style: normalizeStyle({ color: statusNote(t) ? "#a9aeb8" : "#1d2129" })
+                    style: normalizeStyle({ color: statusNote(t) ? "var(--muted-3)" : "var(--text)" })
                   }, toDisplayString(t.content), 5)
                 ], 4);
               }), 128))
@@ -13264,7 +13264,7 @@ const _sfc_main$k = {
     };
   }
 };
-const RecordDetailView = /* @__PURE__ */ _export_sfc(_sfc_main$k, [["__scopeId", "data-v-5cdae097"]]);
+const RecordDetailView = /* @__PURE__ */ _export_sfc(_sfc_main$k, [["__scopeId", "data-v-5ecad17e"]]);
 const _hoisted_1$j = ["points"];
 const _hoisted_2$j = ["x2", "y2"];
 const _hoisted_3$j = ["points"];
@@ -13340,7 +13340,7 @@ const _sfc_main$j = {
             key: "ring" + i,
             points: r,
             fill: "none",
-            stroke: "#EDEAE3"
+            style: { "stroke": "var(--line)" }
           }, null, 8, _hoisted_1$j);
         }), 128)),
         (openBlock(true), createElementBlock(Fragment, null, renderList(outer.value, (o, i) => {
@@ -13350,7 +13350,7 @@ const _sfc_main$j = {
             y1: CY,
             x2: o[0],
             y2: o[1],
-            stroke: "#EDEAE3"
+            style: { "stroke": "var(--line)" }
           }, null, 8, _hoisted_2$j);
         }), 128)),
         createBaseVNode("g", {
@@ -13365,7 +13365,7 @@ const _sfc_main$j = {
           createBaseVNode("polygon", {
             points: shape.value,
             fill: "rgba(47,91,234,.18)",
-            stroke: "#2F5BEA",
+            style: { "stroke": "var(--accent)" },
             "stroke-width": "2",
             "stroke-linejoin": "round"
           }, null, 8, _hoisted_3$j),
@@ -13375,7 +13375,7 @@ const _sfc_main$j = {
               cx: p2.x,
               cy: p2.y,
               r: "2.6",
-              fill: "#2F5BEA"
+              style: { "fill": "var(--accent)" }
             }, null, 8, _hoisted_4$j);
           }), 128))
         ], 4),
@@ -13387,7 +13387,7 @@ const _sfc_main$j = {
               x: l.x,
               y: l.y,
               "font-size": "10.5",
-              fill: "#6B7280",
+              style: { "fill": "var(--muted)" },
               "text-anchor": "middle",
               "dominant-baseline": "middle"
             }, toDisplayString(l.k), 9, _hoisted_5$j),
@@ -13396,7 +13396,7 @@ const _sfc_main$j = {
               y: l.y + 12,
               class: "radar-val",
               "font-size": "9.5",
-              fill: "#A8ADB8",
+              style: { "fill": "var(--muted-3)" },
               "text-anchor": "middle",
               "dominant-baseline": "middle"
             }, toDisplayString(l.v), 9, _hoisted_6$j)
@@ -13420,7 +13420,7 @@ const _hoisted_4$i = {
 const _hoisted_5$i = {
   key: 2,
   class: "card",
-  style: { "text-align": "center", "padding": "40px", "color": "#86909c" }
+  style: { "text-align": "center", "padding": "40px", "color": "var(--muted)" }
 };
 const _hoisted_6$i = {
   key: 3,
@@ -13448,15 +13448,15 @@ const _hoisted_16$d = { class: "dbar" };
 const _hoisted_17$d = { class: "dim-num" };
 const _hoisted_18$d = {
   key: 0,
-  style: { "color": "#0e9f6e", "font-size": "11.5px" }
+  style: { "color": "var(--ok)", "font-size": "11.5px" }
 };
 const _hoisted_19$c = {
   key: 1,
-  style: { "color": "#c0392b", "font-size": "11.5px" }
+  style: { "color": "var(--danger)", "font-size": "11.5px" }
 };
 const _hoisted_20$c = {
   key: 2,
-  style: { "color": "#a8adb8", "font-size": "11.5px" }
+  style: { "color": "var(--muted-3)", "font-size": "11.5px" }
 };
 const _hoisted_21$b = {
   key: 0,
@@ -13583,7 +13583,7 @@ const _sfc_main$i = {
         ])) : isEmpty.value ? (openBlock(), createElementBlock("div", _hoisted_4$i, [
           _cache[1] || (_cache[1] = createBaseVNode("div", { style: { "font-size": "34px", "margin-bottom": "8px" } }, "📊", -1)),
           _cache[2] || (_cache[2] = createBaseVNode("b", { style: { "font-size": "14px" } }, "还没有数据", -1)),
-          _cache[3] || (_cache[3] = createBaseVNode("div", { style: { "font-size": "12.5px", "color": "#8a909c", "margin": "8px 0 16px", "line-height": "1.8" } }, [
+          _cache[3] || (_cache[3] = createBaseVNode("div", { style: { "font-size": "12.5px", "color": "var(--muted)", "margin": "8px 0 16px", "line-height": "1.8" } }, [
             createTextVNode(" 打满 1 场就能看到六维雷达；"),
             createBaseVNode("br"),
             createTextVNode("打满 3 场后曲线才有参考价值。 ")
@@ -13637,7 +13637,7 @@ const _sfc_main$i = {
                 !dimList.value.length ? (openBlock(), createElementBlock("div", _hoisted_21$b, "还没有数据，打一场就有了")) : createCommentVNode("", true)
               ])
             ]),
-            _cache[4] || (_cache[4] = createBaseVNode("div", { style: { "font-size": "11.5px", "color": "#8a909c", "margin-top": "8px", "line-height": "1.7" } }, [
+            _cache[4] || (_cache[4] = createBaseVNode("div", { style: { "font-size": "11.5px", "color": "var(--muted)", "margin-top": "8px", "line-height": "1.7" } }, [
               createTextVNode(" 箭头 = 本场 vs 当前窗口均值。样本少于 3 场时曲线波动大，别急着下结论。"),
               createBaseVNode("br"),
               createTextVNode(" 协同维度只在和真人队友配合时计分；没有真人队友时按中性 60 记。 ")
@@ -13649,11 +13649,11 @@ const _sfc_main$i = {
                 _cache[5] || (_cache[5] = createBaseVNode("b", { style: { "font-size": "13px" } }, "练习连续性", -1)),
                 createBaseVNode("span", _hoisted_24$a, "连续 " + toDisplayString(streak.value) + " 天", 1)
               ]),
-              _cache[6] || (_cache[6] = createBaseVNode("div", { style: { "font-size": "12px", "color": "#8a909c", "margin-top": "8px" } }, "中断即归零，不和别人比。", -1))
+              _cache[6] || (_cache[6] = createBaseVNode("div", { style: { "font-size": "12px", "color": "var(--muted)", "margin-top": "8px" } }, "中断即归零，不和别人比。", -1))
             ]),
             createBaseVNode("div", _hoisted_25$a, [
               _cache[8] || (_cache[8] = createBaseVNode("b", { style: { "font-size": "13px" } }, "漏洞统计（错题本）", -1)),
-              _cache[9] || (_cache[9] = createBaseVNode("div", { style: { "font-size": "11.5px", "color": "#8a909c", "margin": "4px 0 6px" } }, "命中即记一次，不是写死的示例数据。", -1)),
+              _cache[9] || (_cache[9] = createBaseVNode("div", { style: { "font-size": "11.5px", "color": "var(--muted)", "margin": "4px 0 6px" } }, "命中即记一次，不是写死的示例数据。", -1)),
               createBaseVNode("table", _hoisted_26$a, [
                 createBaseVNode("tbody", null, [
                   (openBlock(true), createElementBlock(Fragment, null, renderList(flawList.value, ([k, v]) => {
@@ -13688,10 +13688,10 @@ const _hoisted_5$h = {
   class: "big",
   style: { "font-size": "32px" }
 };
-const _hoisted_6$h = { style: { "font-size": "12px", "color": "#8a909c" } };
+const _hoisted_6$h = { style: { "font-size": "12px", "color": "var(--muted)" } };
 const _hoisted_7$h = {
   key: 0,
-  style: { "font-size": "12.5px", "color": "#c0392b" }
+  style: { "font-size": "12.5px", "color": "var(--danger)" }
 };
 const _hoisted_8$g = {
   class: "row",
@@ -13778,7 +13778,7 @@ const _hoisted_4$g = {
 };
 const _hoisted_5$g = {
   class: "card",
-  style: { "margin-top": "10px", "padding": "12px", "background": "#fbfcf8" }
+  style: { "margin-top": "10px", "padding": "12px", "background": "var(--panel-3)" }
 };
 const _hoisted_6$g = { class: "kv" };
 const _hoisted_7$g = { class: "kv" };
@@ -13812,7 +13812,7 @@ const _hoisted_17$c = {
   class: "row",
   style: { "justify-content": "space-between", "align-items": "center" }
 };
-const _hoisted_18$c = { style: { "font-size": "11.5px", "color": "#8a909c" } };
+const _hoisted_18$c = { style: { "font-size": "11.5px", "color": "var(--muted)" } };
 const _hoisted_19$b = { class: "auth-field" };
 const _hoisted_20$b = { class: "auth-field" };
 const _hoisted_21$a = { class: "auth-field" };
@@ -13822,7 +13822,7 @@ const _hoisted_22$a = {
 };
 const _hoisted_23$a = {
   key: 0,
-  style: { "font-size": "11.5px", "margin-top": "8px", "color": "#8a909c" }
+  style: { "font-size": "11.5px", "margin-top": "8px", "color": "var(--muted)" }
 };
 const _sfc_main$g = {
   __name: "WalletView",
@@ -13913,7 +13913,7 @@ const _sfc_main$g = {
             createBaseVNode("div", _hoisted_2$g, [
               createBaseVNode("div", _hoisted_3$g, [
                 createBaseVNode("div", _hoisted_4$g, "¥" + toDisplayString(unref(money)(info.value.balanceCents)), 1),
-                _cache[6] || (_cache[6] = createBaseVNode("div", { style: { "font-size": "12px", "color": "#8a909c" } }, "当前余额", -1))
+                _cache[6] || (_cache[6] = createBaseVNode("div", { style: { "font-size": "12px", "color": "var(--muted)" } }, "当前余额", -1))
               ]),
               createBaseVNode("div", _hoisted_5$g, [
                 createBaseVNode("div", _hoisted_6$g, [
@@ -13953,7 +13953,7 @@ const _sfc_main$g = {
                   }, [
                     createBaseVNode("span", null, toDisplayString(x.note || x.kind), 1),
                     createBaseVNode("b", {
-                      style: normalizeStyle({ color: x.amount_cents >= 0 ? "#0E9F6E" : "#C0392B" })
+                      style: normalizeStyle({ color: x.amount_cents >= 0 ? "var(--ok)" : "var(--danger)" })
                     }, toDisplayString(x.amount_cents >= 0 ? "+" : "") + toDisplayString(unref(money)(x.amount_cents)) + " 元 ", 5)
                   ]);
                 }), 128)) : (openBlock(), createElementBlock("div", _hoisted_15$d, "还没有流水"))
@@ -13965,7 +13965,7 @@ const _sfc_main$g = {
               _cache[11] || (_cache[11] = createBaseVNode("b", { style: { "font-size": "12.5px" } }, "用自己的 API", -1)),
               createBaseVNode("span", _hoisted_18$c, toDisplayString(llm.value.state), 1)
             ]),
-            _cache[15] || (_cache[15] = createBaseVNode("div", { style: { "font-size": "11.5px", "color": "#a8adb8", "margin": "4px 0 10px" } }, " 填自己的 key 或本地模型地址跑对局：完全免费，平台一分不收。 ", -1)),
+            _cache[15] || (_cache[15] = createBaseVNode("div", { style: { "font-size": "11.5px", "color": "var(--muted-3)", "margin": "4px 0 10px" } }, " 填自己的 key 或本地模型地址跑对局：完全免费，平台一分不收。 ", -1)),
             createBaseVNode("div", _hoisted_19$b, [
               _cache[12] || (_cache[12] = createBaseVNode("label", null, "Base URL", -1)),
               withDirectives(createBaseVNode("input", {
@@ -14021,7 +14021,7 @@ const _sfc_main$g = {
     };
   }
 };
-const WalletView = /* @__PURE__ */ _export_sfc(_sfc_main$g, [["__scopeId", "data-v-784bb28e"]]);
+const WalletView = /* @__PURE__ */ _export_sfc(_sfc_main$g, [["__scopeId", "data-v-b81e39bf"]]);
 const _hoisted_1$f = {
   key: 0,
   class: "card"
@@ -14257,7 +14257,7 @@ const _sfc_main$f = {
           peerBroken.value ? (openBlock(), createElementBlock("div", _hoisted_18$b, [
             _cache[4] || (_cache[4] = createTextVNode(" 对方信息异常（可能刚切换过账号）， ", -1)),
             createBaseVNode("a", {
-              style: { "color": "#2f5bea", "cursor": "pointer" },
+              style: { "color": "var(--accent)", "cursor": "pointer" },
               onClick: retry
             }, "点此重新加载会话")
           ])) : createCommentVNode("", true),
@@ -14413,9 +14413,9 @@ const _hoisted_4$e = {
 };
 const _hoisted_5$e = { style: { "flex": "1", "min-width": "240px" } };
 const _hoisted_6$e = { class: "card" };
-const _hoisted_7$e = { style: { "font-size": "12.5px", "color": "#4a5568", "margin-top": "6px", "line-height": "1.8" } };
-const _hoisted_8$d = { style: { "color": "#2f5bea" } };
-const _hoisted_9$c = { style: { "color": "#2f5bea" } };
+const _hoisted_7$e = { style: { "font-size": "12.5px", "color": "var(--text-2)", "margin-top": "6px", "line-height": "1.8" } };
+const _hoisted_8$d = { style: { "color": "var(--accent)" } };
+const _hoisted_9$c = { style: { "color": "var(--accent)" } };
 const _hoisted_10$c = {
   class: "row",
   style: { "margin-top": "8px" }
@@ -14462,23 +14462,23 @@ const _hoisted_39$6 = {
   style: { "margin-top": "14px", "gap": "8px" }
 };
 const _hoisted_40$6 = ["title", "onClick"];
-const _hoisted_41$5 = { style: { "font-size": "11.5px", "color": "#8a909c" } };
+const _hoisted_41$6 = { style: { "font-size": "11.5px", "color": "var(--muted)" } };
 const _hoisted_42$5 = {
   class: "row",
   style: { "margin-top": "10px", "gap": "8px" }
 };
 const _hoisted_43$5 = ["title", "onClick"];
-const _hoisted_44$5 = { style: { "margin-top": "10px", "padding-top": "10px", "border-top": "1px solid #f3f1eb" } };
+const _hoisted_44$5 = { style: { "margin-top": "10px", "padding-top": "10px", "border-top": "1px solid var(--line-soft)" } };
 const _hoisted_45$4 = {
   class: "row",
   style: { "gap": "8px", "align-items": "center", "flex-wrap": "wrap" }
 };
 const _hoisted_46$4 = ["title", "onClick"];
-const _hoisted_47$4 = { style: { "font-size": "11.5px", "color": "#a8adb8", "margin-top": "6px", "line-height": "1.6" } };
+const _hoisted_47$4 = { style: { "font-size": "11.5px", "color": "var(--muted-3)", "margin-top": "6px", "line-height": "1.6" } };
 const _hoisted_48$4 = { class: "sum" };
 const _hoisted_49$4 = {
   key: 1,
-  style: { "color": "#C2671E" }
+  style: { "color": "var(--warn)" }
 };
 const _hoisted_50$4 = {
   class: "row",
@@ -14506,7 +14506,7 @@ const _hoisted_57$4 = {
 const _hoisted_58$4 = { class: "sum" };
 const _hoisted_59$4 = {
   key: 0,
-  style: { "margin-top": "12px", "font-size": "12.5px", "color": "#6b7280" }
+  style: { "margin-top": "12px", "font-size": "12.5px", "color": "var(--muted)" }
 };
 const _hoisted_60$4 = { style: { "flex": "1", "font-size": "13px" } };
 const _hoisted_61$4 = ["onClick"];
@@ -14634,7 +14634,7 @@ const _sfc_main$e = {
                   createTextVNode("自己出一个辩题 "),
                   createBaseVNode("span", { class: "tag b" }, "AI 审核")
                 ], -1)),
-                _cache[17] || (_cache[17] = createBaseVNode("div", { style: { "font-size": "11.5px", "color": "#8a909c", "margin": "4px 0 8px" } }, " 写一句你关心的问题，会先过可辩性审核 ", -1)),
+                _cache[17] || (_cache[17] = createBaseVNode("div", { style: { "font-size": "11.5px", "color": "var(--muted)", "margin": "4px 0 8px" } }, " 写一句你关心的问题，会先过可辩性审核 ", -1)),
                 withDirectives(createBaseVNode("input", {
                   "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => customTopic.value = $event),
                   class: "btn ghost",
@@ -14712,7 +14712,7 @@ const _sfc_main$e = {
                 createBaseVNode("div", _hoisted_20$9, [
                   _cache[24] || (_cache[24] = createBaseVNode("b", { style: { "font-size": "13px" } }, "🔥 热辩榜", -1)),
                   createBaseVNode("a", {
-                    style: { "font-size": "12px", "color": "#2f5bea", "cursor": "pointer" },
+                    style: { "font-size": "12px", "color": "var(--accent)", "cursor": "pointer" },
                     onClick: _cache[6] || (_cache[6] = ($event) => unref(router2).push({ name: "hot" }))
                   }, " 完整榜单 → ")
                 ]),
@@ -14736,7 +14736,7 @@ const _sfc_main$e = {
                     ], 10, _hoisted_22$8);
                   }), 128))
                 ]),
-                _cache[25] || (_cache[25] = createBaseVNode("div", { style: { "font-size": "11px", "color": "#a8adb8", "margin-top": "10px" } }, " 实时热度 · 开辩、发言、打完都会加分，随时间衰减 ", -1))
+                _cache[25] || (_cache[25] = createBaseVNode("div", { style: { "font-size": "11px", "color": "var(--muted-3)", "margin-top": "10px" } }, " 实时热度 · 开辩、发言、打完都会加分，随时间衰减 ", -1))
               ])
             ])
           ])
@@ -14814,7 +14814,7 @@ const _sfc_main$e = {
               }, "正反全占", 2)
             ]),
             createBaseVNode("div", _hoisted_39$6, [
-              _cache[28] || (_cache[28] = createBaseVNode("span", { style: { "font-size": "12.5px", "color": "#4a5568" } }, "节奏", -1)),
+              _cache[28] || (_cache[28] = createBaseVNode("span", { style: { "font-size": "12.5px", "color": "var(--text-2)" } }, "节奏", -1)),
               (openBlock(), createElementBlock(Fragment, null, renderList([["tight", "紧凑", "赶时间，练单点"], ["normal", "标准", "一次完整论证"], ["loose", "宽松", "慢慢想、写足"]], (p2) => {
                 return createBaseVNode("button", {
                   key: p2[0],
@@ -14823,10 +14823,10 @@ const _sfc_main$e = {
                   onClick: ($event) => unref(debate).setPace(p2[0])
                 }, toDisplayString(p2[1]), 11, _hoisted_40$6);
               }), 64)),
-              createBaseVNode("span", _hoisted_41$5, "各环节时长不同：立论 " + toDisplayString(paceHintText.value), 1)
+              createBaseVNode("span", _hoisted_41$6, "各环节时长不同：立论 " + toDisplayString(paceHintText.value), 1)
             ]),
             createBaseVNode("div", _hoisted_42$5, [
-              _cache[29] || (_cache[29] = createBaseVNode("span", { style: { "font-size": "12.5px", "color": "#4a5568" } }, "陪练强度", -1)),
+              _cache[29] || (_cache[29] = createBaseVNode("span", { style: { "font-size": "12.5px", "color": "var(--text-2)" } }, "陪练强度", -1)),
               (openBlock(), createElementBlock(Fragment, null, renderList([["novice", "新手", "给你台阶，不抓漏洞"], ["pro", "进阶", "正常对抗"], ["contest", "竞赛", "专抓你的漏洞，会埋雷"]], (p2) => {
                 return createBaseVNode("button", {
                   key: p2[0],
@@ -14835,11 +14835,11 @@ const _sfc_main$e = {
                   onClick: ($event) => unref(debate).setDifficulty(p2[0])
                 }, toDisplayString(p2[1]), 11, _hoisted_43$5);
               }), 64)),
-              _cache[30] || (_cache[30] = createBaseVNode("span", { style: { "font-size": "11.5px", "color": "#8a909c" } }, "竞赛难度会故意犯逻辑错误，等你抓", -1))
+              _cache[30] || (_cache[30] = createBaseVNode("span", { style: { "font-size": "11.5px", "color": "var(--muted)" } }, "竞赛难度会故意犯逻辑错误，等你抓", -1))
             ]),
             createBaseVNode("div", _hoisted_44$5, [
               createBaseVNode("div", _hoisted_45$4, [
-                _cache[31] || (_cache[31] = createBaseVNode("span", { style: { "font-size": "12.5px", "color": "#4a5568" } }, "AI 档位", -1)),
+                _cache[31] || (_cache[31] = createBaseVNode("span", { style: { "font-size": "12.5px", "color": "var(--text-2)" } }, "AI 档位", -1)),
                 (openBlock(true), createElementBlock(Fragment, null, renderList(tierList.value, (t) => {
                   return openBlock(), createElementBlock("button", {
                     key: t.key,
@@ -14886,7 +14886,7 @@ const _sfc_main$e = {
             createBaseVNode("div", _hoisted_53$4, [
               createBaseVNode("span", _hoisted_54$4, toDisplayString(audit.value.loading ? "⏳" : audit.value.result === "REJECT" ? "⛔" : "✏️"), 1),
               createBaseVNode("h2", {
-                style: normalizeStyle({ margin: 0, color: audit.value.loading ? "#8A909C" : audit.value.result === "REJECT" ? "#C0392B" : "#C2671E" })
+                style: normalizeStyle({ margin: 0, color: audit.value.loading ? "var(--muted)" : audit.value.result === "REJECT" ? "var(--danger)" : "var(--warn)" })
               }, toDisplayString(audit.value.loading ? "AI 审核中…" : "需要修改"), 5),
               audit.value.cached ? (openBlock(), createElementBlock("span", _hoisted_55$4, "命中缓存")) : createCommentVNode("", true)
             ]),
@@ -14930,18 +14930,18 @@ const _hoisted_2$d = {
 };
 const _hoisted_3$d = { style: { "flex": "1", "min-width": "200px" } };
 const _hoisted_4$d = { style: { "font-size": "13px" } };
-const _hoisted_5$d = { style: { "font-size": "11.5px", "color": "#8A909C", "margin-top": "3px" } };
+const _hoisted_5$d = { style: { "font-size": "11.5px", "color": "var(--muted)", "margin-top": "3px" } };
 const _hoisted_6$d = {
   key: 0,
   class: "empty"
 };
 const _hoisted_7$d = {
   key: 0,
-  style: { "background": "#FBF7EC", "border": "1px solid #EFE6D2", "border-radius": "10px", "padding": "9px 12px" }
+  style: { "background": "var(--warn-weak)", "border": "1px solid var(--warn)", "border-radius": "10px", "padding": "9px 12px" }
 };
-const _hoisted_8$c = { style: { "font-size": "12px", "color": "#6B5B33", "white-space": "pre-wrap", "margin-top": "3px" } };
+const _hoisted_8$c = { style: { "font-size": "12px", "color": "var(--warn-ink)", "white-space": "pre-wrap", "margin-top": "3px" } };
 const _hoisted_9$b = { key: 1 };
-const _hoisted_10$b = { style: { "font-size": "11.5px", "color": "#8A909C", "margin-bottom": "2px" } };
+const _hoisted_10$b = { style: { "font-size": "11.5px", "color": "var(--muted)", "margin-bottom": "2px" } };
 const _hoisted_11$b = {
   key: 0,
   class: "card",
@@ -14952,7 +14952,7 @@ const _hoisted_13$b = {
   class: "row",
   style: { "justify-content": "space-between", "align-items": "center", "margin-top": "8px" }
 };
-const _hoisted_14$a = { style: { "font-size": "11.5px", "color": "#A8ADB8" } };
+const _hoisted_14$a = { style: { "font-size": "11.5px", "color": "var(--muted-3)" } };
 const _hoisted_15$a = {
   key: 1,
   class: "card",
@@ -15081,13 +15081,13 @@ const _sfc_main$d = {
               style: { "margin": "10px 0" }
             }, [
               x.who === "coach" ? (openBlock(), createElementBlock("div", _hoisted_7$d, [
-                _cache[1] || (_cache[1] = createBaseVNode("b", { style: { "font-size": "11.5px", "color": "#9A7B2E" } }, "教练提示", -1)),
+                _cache[1] || (_cache[1] = createBaseVNode("b", { style: { "font-size": "11.5px", "color": "var(--warn-ink)" } }, "教练提示", -1)),
                 createBaseVNode("div", _hoisted_8$c, toDisplayString(x.text), 1)
               ])) : (openBlock(), createElementBlock("div", _hoisted_9$b, [
                 createBaseVNode("div", _hoisted_10$b, toDisplayString(x.who === "me" ? "你" : "对手（模板）") + " · " + toDisplayString(x.seg), 1),
                 createBaseVNode("div", {
                   class: "bub",
-                  style: normalizeStyle(x.who === "me" ? "background:#EEF3FF" : "")
+                  style: normalizeStyle(x.who === "me" ? "background: var(--accent-weak)" : "")
                 }, toDisplayString(x.text), 5)
               ]))
             ]);
@@ -15097,7 +15097,7 @@ const _sfc_main$d = {
           withDirectives(createBaseVNode("textarea", {
             "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => draft.value = $event),
             placeholder: "写下这一轮要说的话…（Ctrl+Enter 提交）",
-            style: { "width": "100%", "min-height": "96px", "border": "1px solid #E6E3DC", "border-radius": "10px", "padding": "10px 12px", "font-size": "13.5px", "background": "#FCFBF8" },
+            style: { "width": "100%", "min-height": "96px", "border": "1px solid var(--line)", "border-radius": "10px", "padding": "10px 12px", "font-size": "13.5px", "background": "var(--panel-3)" },
             onKeydown: withKeys(withModifiers(send, ["ctrl"]), ["enter"])
           }, null, 40, _hoisted_12$b), [
             [vModelText, draft.value]
@@ -15111,7 +15111,7 @@ const _sfc_main$d = {
           ])
         ])) : (openBlock(), createElementBlock("div", _hoisted_15$a, [
           _cache[2] || (_cache[2] = createBaseVNode("b", { style: { "font-size": "13px" } }, "打完了", -1)),
-          _cache[3] || (_cache[3] = createBaseVNode("div", { style: { "font-size": "12.5px", "color": "#4A5568", "margin-top": "6px" } }, " 五轮都走完了。离线模式只练结构；想要评分、抓漏、评审团，请回在线模式。 ", -1)),
+          _cache[3] || (_cache[3] = createBaseVNode("div", { style: { "font-size": "12.5px", "color": "var(--text-2)", "margin-top": "6px" } }, " 五轮都走完了。离线模式只练结构；想要评分、抓漏、评审团，请回在线模式。 ", -1)),
           createBaseVNode("div", {
             class: "row",
             style: { "margin-top": "10px" }
@@ -15186,7 +15186,7 @@ const _hoisted_26$7 = { style: { "margin": "6px 0 12px" } };
 const _hoisted_27$7 = { style: { "margin-top": "6px" } };
 const _hoisted_28$7 = ["onClick"];
 const _hoisted_29$7 = { style: { "font-size": "11.5px", "line-height": "1.6" } };
-const _hoisted_30$7 = { style: { "font-size": "10.5px", "color": "#a8adb8", "margin-top": "2px" } };
+const _hoisted_30$7 = { style: { "font-size": "10.5px", "color": "var(--muted-3)", "margin-top": "2px" } };
 const _hoisted_31$7 = {
   key: 0,
   class: "empty"
@@ -15206,7 +15206,7 @@ const _hoisted_40$5 = {
   key: 0,
   class: "tag r"
 };
-const _hoisted_41$4 = {
+const _hoisted_41$5 = {
   key: 1,
   class: "tag o",
   title: "模板降级或本地离线草稿，不计入正式评分"
@@ -15236,7 +15236,7 @@ const _hoisted_46$3 = {
 const _hoisted_47$3 = {
   key: 0,
   class: "card",
-  style: { "margin-top": "12px", "border-color": "#e3c08a", "background": "#fff9f0" }
+  style: { "margin-top": "12px", "border-color": "var(--warn)", "background": "var(--warn-weak)" }
 };
 const _hoisted_48$3 = {
   class: "row",
@@ -15291,7 +15291,7 @@ const _hoisted_69$2 = ["disabled", "placeholder"];
 const _hoisted_70$2 = { class: "count" };
 const _hoisted_71$2 = {
   key: 0,
-  style: { "color": "#C0392B" }
+  style: { "color": "var(--danger)" }
 };
 const _hoisted_72$2 = {
   class: "row composer-acts",
@@ -15299,7 +15299,7 @@ const _hoisted_72$2 = {
 };
 const _hoisted_73$1 = {
   class: "tools-d",
-  style: { "font-size": "11.5px", "color": "#a8adb8" }
+  style: { "font-size": "11.5px", "color": "var(--muted-3)" }
 };
 const _hoisted_74$1 = {
   key: 0,
@@ -15317,7 +15317,7 @@ const _hoisted_80$1 = {
   class: "row",
   style: { "justify-content": "space-between", "margin-bottom": "8px" }
 };
-const _hoisted_81$1 = { style: { "font-size": "11.5px", "color": "#8a909c" } };
+const _hoisted_81$1 = { style: { "font-size": "11.5px", "color": "var(--muted)" } };
 const _hoisted_82$1 = { class: "steps" };
 const _hoisted_83$1 = { class: "no" };
 const _hoisted_84$1 = {
@@ -15391,7 +15391,7 @@ const _hoisted_113 = {
   class: "row",
   style: { "justify-content": "space-between", "margin-bottom": "8px" }
 };
-const _hoisted_114 = { style: { "font-size": "12px", "color": "#8a909c" } };
+const _hoisted_114 = { style: { "font-size": "12px", "color": "var(--muted)" } };
 const _hoisted_115 = ["disabled"];
 const _hoisted_116 = {
   key: 0,
@@ -15569,10 +15569,10 @@ const _sfc_main$c = {
       return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
     });
     const cdColor = computed(() => {
-      if (debate.unlimited) return "#0E9F6E";
-      if (debate.remaining <= 30) return "#C0392B";
-      if (debate.remaining <= 60) return "#C2671E";
-      return "#6B7280";
+      if (debate.unlimited) return "var(--ok)";
+      if (debate.remaining <= 30) return "var(--danger)";
+      if (debate.remaining <= 60) return "var(--warn)";
+      return "var(--muted)";
     });
     const assist = /* @__PURE__ */ ref(null);
     const assistBusy = /* @__PURE__ */ ref(false);
@@ -16092,7 +16092,7 @@ const _sfc_main$c = {
                 (openBlock(true), createElementBlock(Fragment, null, renderList(unref(debate).brief.case || [], (c, i) => {
                   return openBlock(), createElementBlock("div", {
                     key: i,
-                    style: { "font-size": "12.5px", "margin": "4px 0", "padding-left": "10px", "border-left": "2px solid #E6E3DC" }
+                    style: { "font-size": "12.5px", "margin": "4px 0", "padding-left": "10px", "border-left": "2px solid var(--line)" }
                   }, toDisplayString(c), 1);
                 }), 128))
               ]),
@@ -16119,7 +16119,7 @@ const _sfc_main$c = {
                 (openBlock(true), createElementBlock(Fragment, null, renderList(unref(debate).brief.evidence || [], (c, i) => {
                   return openBlock(), createElementBlock("div", {
                     key: i,
-                    style: { "border": "1px solid #efede6", "border-radius": "8px", "padding": "7px 9px", "margin-bottom": "6px", "cursor": "pointer" },
+                    style: { "border": "1px solid var(--line)", "border-radius": "8px", "padding": "7px 9px", "margin-bottom": "6px", "cursor": "pointer" },
                     onClick: ($event) => insertCard(c)
                   }, [
                     createBaseVNode("div", _hoisted_29$7, toDisplayString(c.claim), 1),
@@ -16128,7 +16128,7 @@ const _sfc_main$c = {
                 }), 128)),
                 !(unref(debate).brief.evidence || []).length ? (openBlock(), createElementBlock("div", _hoisted_31$7, "这道题暂无卡片")) : createCommentVNode("", true)
               ]),
-              _cache[33] || (_cache[33] = createBaseVNode("div", { style: { "font-size": "11.5px", "color": "#a8adb8", "margin-top": "10px" } }, " 材料只给结构，句子还是你自己组织——照抄会被抓漏洞。 ", -1))
+              _cache[33] || (_cache[33] = createBaseVNode("div", { style: { "font-size": "11.5px", "color": "var(--muted-3)", "margin-top": "10px" } }, " 材料只给结构，句子还是你自己组织——照抄会被抓漏洞。 ", -1))
             ], 64)) : createCommentVNode("", true)
           ])
         ])) : createCommentVNode("", true),
@@ -16187,7 +16187,7 @@ const _sfc_main$c = {
                         _cache[36] || (_cache[36] = createBaseVNode("span", null, "·", -1)),
                         createBaseVNode("span", null, toDisplayString(t.seg), 1),
                         t.timeout ? (openBlock(), createElementBlock("span", _hoisted_40$5, "超时")) : createCommentVNode("", true),
-                        t.degraded ? (openBlock(), createElementBlock("span", _hoisted_41$4, "离线草稿")) : createCommentVNode("", true),
+                        t.degraded ? (openBlock(), createElementBlock("span", _hoisted_41$5, "离线草稿")) : createCommentVNode("", true),
                         t.stream ? (openBlock(), createElementBlock("span", _hoisted_42$4, "生成中…")) : createCommentVNode("", true)
                       ]),
                       createBaseVNode("div", {
@@ -16230,7 +16230,7 @@ const _sfc_main$c = {
                 }), 128)),
                 createBaseVNode("button", {
                   class: "btn sm ghost",
-                  style: { "color": "#a8adb8" },
+                  style: { "color": "var(--muted-3)" },
                   onClick: _cache[4] || (_cache[4] = ($event) => unref(debate).flawOffer = null)
                 }, "跳过")
               ])
@@ -16420,7 +16420,7 @@ const _sfc_main$c = {
                   }, toDisplayString(assistBusy.value ? "取材料…" : "刷新"), 9, _hoisted_86$1)
                 ])
               ]),
-              _cache[50] || (_cache[50] = createBaseVNode("div", { style: { "font-size": "11.5px", "color": "#8a909c", "margin-bottom": "8px" } }, " 点一条提示插入发言框；标「需核实」的来源请自己查证再用。 ", -1)),
+              _cache[50] || (_cache[50] = createBaseVNode("div", { style: { "font-size": "11.5px", "color": "var(--muted)", "margin-bottom": "8px" } }, " 点一条提示插入发言框；标「需核实」的来源请自己查证再用。 ", -1)),
               assistBusy.value && !assist.value ? (openBlock(), createElementBlock("div", _hoisted_87$1, [..._cache[46] || (_cache[46] = [
                 createBaseVNode("i", null, null, -1),
                 createBaseVNode("i", null, null, -1),
@@ -16685,7 +16685,7 @@ const _sfc_main$c = {
     };
   }
 };
-const MatchView = /* @__PURE__ */ _export_sfc(_sfc_main$c, [["__scopeId", "data-v-aed6ef9a"]]);
+const MatchView = /* @__PURE__ */ _export_sfc(_sfc_main$c, [["__scopeId", "data-v-769f8fca"]]);
 const _hoisted_1$b = {
   key: 0,
   class: "bill-strip"
@@ -16702,7 +16702,7 @@ const _hoisted_7$b = {
   key: 0,
   class: "kv"
 };
-const _hoisted_8$a = { style: { "font-size": "11.5px", "color": "#a8adb8", "margin-top": "4px" } };
+const _hoisted_8$a = { style: { "font-size": "11.5px", "color": "var(--muted-3)", "margin-top": "4px" } };
 const _sfc_main$b = {
   __name: "BillStrip",
   props: {
@@ -16754,7 +16754,7 @@ const _sfc_main$b = {
     };
   }
 };
-const BillStrip = /* @__PURE__ */ _export_sfc(_sfc_main$b, [["__scopeId", "data-v-0f26f55a"]]);
+const BillStrip = /* @__PURE__ */ _export_sfc(_sfc_main$b, [["__scopeId", "data-v-4c156a7c"]]);
 function useMention() {
   const state2 = /* @__PURE__ */ reactive({ open: false, empty: false, items: [], active: 0, query: "", start: 0, left: 0, top: 0 });
   const picked = /* @__PURE__ */ ref([]);
@@ -17385,7 +17385,7 @@ const _hoisted_21$6 = {
   key: 0,
   style: { "margin-top": "14px" }
 };
-const _hoisted_22$6 = { style: { "font-size": "11.5px", "color": "#8a909c", "margin-left": "6px" } };
+const _hoisted_22$6 = { style: { "font-size": "11.5px", "color": "var(--muted)", "margin-left": "6px" } };
 const _hoisted_23$6 = {
   class: "row",
   style: { "justify-content": "space-between", "align-items": "center" }
@@ -17394,7 +17394,7 @@ const _hoisted_24$6 = { style: { "font-size": "12.5px" } };
 const _hoisted_25$6 = { style: { "font-size": "13px" } };
 const _hoisted_26$6 = {
   class: "row",
-  style: { "gap": "14px", "margin-top": "6px", "font-size": "11.5px", "color": "#6b7280", "flex-wrap": "wrap" }
+  style: { "gap": "14px", "margin-top": "6px", "font-size": "11.5px", "color": "var(--muted)", "flex-wrap": "wrap" }
 };
 const _hoisted_27$6 = {
   key: 1,
@@ -17427,7 +17427,7 @@ const _hoisted_39$4 = {
   "aria-hidden": "true"
 };
 const _hoisted_40$4 = { class: "rubric-meta" };
-const _hoisted_41$3 = { class: "nowrap" };
+const _hoisted_41$4 = { class: "nowrap" };
 const _hoisted_42$3 = { class: "nowrap" };
 const _hoisted_43$3 = { class: "rubric-hint" };
 const _hoisted_44$3 = {
@@ -17456,7 +17456,7 @@ const _hoisted_55$2 = {
 };
 const _hoisted_56$2 = { class: "mono" };
 const _hoisted_57$2 = { class: "mono" };
-const _hoisted_58$2 = { style: { "font-size": "12px", "color": "#4a5568" } };
+const _hoisted_58$2 = { style: { "font-size": "12px", "color": "var(--text-2)" } };
 const _hoisted_59$2 = { class: "ev" };
 const _hoisted_60$2 = {
   class: "row",
@@ -17464,13 +17464,13 @@ const _hoisted_60$2 = {
 };
 const _hoisted_61$2 = {
   key: 0,
-  style: { "color": "#c0392b" }
+  style: { "color": "var(--danger)" }
 };
-const _hoisted_62$2 = { style: { "color": "#c0392b" } };
-const _hoisted_63$2 = { style: { "color": "#0e9f6e" } };
+const _hoisted_62$2 = { style: { "color": "var(--danger)" } };
+const _hoisted_63$2 = { style: { "color": "var(--ok)" } };
 const _hoisted_64$2 = {
   class: "card",
-  style: { "margin-top": "14px", "border-color": "#dce3f5", "background": "#fbfcfe" }
+  style: { "margin-top": "14px", "border-color": "var(--line)", "background": "var(--panel-3)" }
 };
 const _hoisted_65$2 = {
   class: "row",
@@ -17478,7 +17478,7 @@ const _hoisted_65$2 = {
 };
 const _hoisted_66$2 = {
   key: 0,
-  style: { "font-size": "12px", "color": "#a8adb8" }
+  style: { "font-size": "12px", "color": "var(--muted-3)" }
 };
 const _hoisted_67$1 = {
   key: 0,
@@ -17495,40 +17495,40 @@ const _hoisted_70$1 = {
   class: "big",
   style: { "font-size": "38px" }
 };
-const _hoisted_71$1 = { style: { "font-size": "11.5px", "color": "#8a909c" } };
+const _hoisted_71$1 = { style: { "font-size": "11.5px", "color": "var(--muted)" } };
 const _hoisted_72$1 = { style: { "flex": "1", "min-width": "220px" } };
 const _hoisted_73 = ["title"];
 const _hoisted_74 = { class: "dbar" };
-const _hoisted_75 = { style: { "font-size": "12.5px", "color": "#4a5568", "margin-top": "8px" } };
+const _hoisted_75 = { style: { "font-size": "12.5px", "color": "var(--text-2)", "margin-top": "8px" } };
 const _hoisted_76 = {
   key: 0,
-  style: { "color": "#c2671e" }
+  style: { "color": "var(--warn)" }
 };
 const _hoisted_77 = {
   key: 0,
   style: { "margin-top": "14px" }
 };
-const _hoisted_78 = { style: { "font-size": "11.5px", "color": "#8a909c" } };
+const _hoisted_78 = { style: { "font-size": "11.5px", "color": "var(--muted)" } };
 const _hoisted_79 = {
   key: 0,
-  style: { "font-size": "12.5px", "color": "#4a5568", "margin": "3px 0" }
+  style: { "font-size": "12.5px", "color": "var(--text-2)", "margin": "3px 0" }
 };
-const _hoisted_80 = { style: { "font-size": "12.5px", "color": "#c0392b" } };
-const _hoisted_81 = { style: { "font-size": "12.5px", "color": "#0e9f6e", "margin-top": "4px" } };
+const _hoisted_80 = { style: { "font-size": "12.5px", "color": "var(--danger)" } };
+const _hoisted_81 = { style: { "font-size": "12.5px", "color": "var(--ok)", "margin-top": "4px" } };
 const _hoisted_82 = { style: { "margin-top": "14px" } };
 const _hoisted_83 = {
   class: "row",
   style: { "justify-content": "space-between" }
 };
-const _hoisted_84 = { style: { "font-size": "12px", "color": "#8a909c" } };
+const _hoisted_84 = { style: { "font-size": "12px", "color": "var(--muted)" } };
 const _hoisted_85 = {
   key: 0,
   style: { "margin-top": "6px" }
 };
-const _hoisted_86 = { style: { "color": "#0e9f6e" } };
+const _hoisted_86 = { style: { "color": "var(--ok)" } };
 const _hoisted_87 = {
   key: 1,
-  style: { "font-size": "11.5px", "color": "#a8adb8", "margin-top": "6px" }
+  style: { "font-size": "11.5px", "color": "var(--muted-3)", "margin-top": "6px" }
 };
 const _hoisted_88 = {
   class: "row",
@@ -17664,7 +17664,7 @@ const _sfc_main$9 = {
     function toggleRubric() {
       rubricOpen.value = !rubricOpen.value;
     }
-    const PANEL_COLORS = { 结构裁判: "#3A63FF", 交锋裁判: "#C0392B", 表达裁判: "#0E9F6E", 论据裁判: "#C2671E" };
+    const PANEL_COLORS = { 结构裁判: "var(--judge-1)", 交锋裁判: "var(--judge-2)", 表达裁判: "var(--judge-3)", 论据裁判: "var(--judge-4)" };
     const panelJudges = computed(() => {
       const p2 = debate.panel;
       if (!p2 || p2.failed) return [];
@@ -17801,7 +17801,7 @@ const _sfc_main$9 = {
                   _cache[9] || (_cache[9] = createBaseVNode("span", { class: "lb" }, "协同", -1)),
                   createBaseVNode("div", _hoisted_20$6, [
                     createBaseVNode("i", {
-                      style: normalizeStyle({ width: r.value.collab * 8 + "%", background: "#0E9F6E" })
+                      style: normalizeStyle({ width: r.value.collab * 8 + "%", background: "var(--ok)" })
                     }, null, 4)
                   ]),
                   createBaseVNode("b", null, "+" + toDisplayString(r.value.collab), 1)
@@ -17835,7 +17835,7 @@ const _sfc_main$9 = {
               }), 128))
             ])) : createCommentVNode("", true),
             Object.keys(r.value.flaws || {}).length ? (openBlock(), createElementBlock("div", _hoisted_27$6, [
-              _cache[11] || (_cache[11] = createBaseVNode("span", { style: { "font-size": "12.5px", "color": "#6b7280" } }, "本场检出：", -1)),
+              _cache[11] || (_cache[11] = createBaseVNode("span", { style: { "font-size": "12.5px", "color": "var(--muted)" } }, "本场检出：", -1)),
               (openBlock(true), createElementBlock(Fragment, null, renderList(Object.entries(r.value.flaws), ([k, v]) => {
                 return openBlock(), createElementBlock("span", {
                   key: k,
@@ -17844,11 +17844,11 @@ const _sfc_main$9 = {
               }), 128))
             ])) : createCommentVNode("", true),
             r.value.flawTries ? (openBlock(), createElementBlock("div", _hoisted_28$6, [
-              _cache[12] || (_cache[12] = createBaseVNode("span", { style: { "font-size": "12.5px", "color": "#6b7280" } }, "抓漏：", -1)),
+              _cache[12] || (_cache[12] = createBaseVNode("span", { style: { "font-size": "12.5px", "color": "var(--muted)" } }, "抓漏：", -1)),
               createBaseVNode("b", {
-                style: normalizeStyle({ color: r.value.flawHits > 0 ? "#0E9F6E" : "#C0392B" })
+                style: normalizeStyle({ color: r.value.flawHits > 0 ? "var(--ok)" : "var(--danger)" })
               }, toDisplayString(r.value.flawHits) + "/" + toDisplayString(r.value.flawTries), 5),
-              _cache[13] || (_cache[13] = createBaseVNode("span", { style: { "font-size": "11.5px", "color": "#8a909c" } }, "对方故意埋的逻辑漏洞，你抓对了几处", -1))
+              _cache[13] || (_cache[13] = createBaseVNode("span", { style: { "font-size": "11.5px", "color": "var(--muted)" } }, "对方故意埋的逻辑漏洞，你抓对了几处", -1))
             ])) : createCommentVNode("", true),
             flaws.value.length ? (openBlock(), createElementBlock("div", _hoisted_29$6, [
               createBaseVNode("div", _hoisted_30$6, [
@@ -17883,7 +17883,7 @@ const _sfc_main$9 = {
                 createBaseVNode("span", _hoisted_39$4, toDisplayString(rubricOpen.value ? "▾" : "▸"), 1),
                 _cache[15] || (_cache[15] = createBaseVNode("span", { class: "rubric-title" }, "评分口径", -1)),
                 createBaseVNode("span", _hoisted_40$4, [
-                  createBaseVNode("span", _hoisted_41$3, "口径 " + toDisplayString(rubricVersionLabel.value), 1),
+                  createBaseVNode("span", _hoisted_41$4, "口径 " + toDisplayString(rubricVersionLabel.value), 1),
                   createBaseVNode("span", _hoisted_42$3, "权重合计 " + toDisplayString(rubricWeightSum.value) + "%", 1)
                 ]),
                 createBaseVNode("span", _hoisted_43$3, toDisplayString(rubricOpen.value ? "收起" : "展开"), 1)
@@ -17963,13 +17963,13 @@ const _sfc_main$9 = {
                 createBaseVNode("div", null, [
                   _cache[20] || (_cache[20] = createTextVNode("引用论据：", -1)),
                   createBaseVNode("b", {
-                    style: normalizeStyle({ color: r.value.cited > 0 ? "#0E9F6E" : "#C0392B" })
+                    style: normalizeStyle({ color: r.value.cited > 0 ? "var(--ok)" : "var(--danger)" })
                   }, toDisplayString(r.value.cited) + " 条", 5)
                 ]),
                 createBaseVNode("div", null, [
                   _cache[21] || (_cache[21] = createTextVNode(" 编造数字：", -1)),
                   createBaseVNode("b", {
-                    style: normalizeStyle({ color: (r.value.fabricated || []).length ? "#C0392B" : "#0E9F6E" })
+                    style: normalizeStyle({ color: (r.value.fabricated || []).length ? "var(--danger)" : "var(--ok)" })
                   }, toDisplayString((r.value.fabricated || []).length) + " 处 ", 5),
                   (r.value.fabricated || []).length ? (openBlock(), createElementBlock("span", _hoisted_61$2, "（" + toDisplayString((r.value.fabricated || []).join("、")) + "）", 1)) : createCommentVNode("", true)
                 ])
@@ -17989,7 +17989,7 @@ const _sfc_main$9 = {
               createBaseVNode("div", _hoisted_65$2, [
                 _cache[25] || (_cache[25] = createBaseVNode("div", null, [
                   createBaseVNode("b", { style: { "font-size": "13.5px" } }, "AI 评审团"),
-                  createBaseVNode("span", { style: { "font-size": "11.5px", "color": "#8a909c", "margin-left": "8px" } }, "4 位裁判独立打分 · 取平均")
+                  createBaseVNode("span", { style: { "font-size": "11.5px", "color": "var(--muted)", "margin-left": "8px" } }, "4 位裁判独立打分 · 取平均")
                 ], -1)),
                 createBaseVNode("div", null, [
                   unref(debate).panelBusy ? (openBlock(), createElementBlock("span", _hoisted_66$2, "评审中…")) : (openBlock(), createElementBlock("button", {
@@ -17999,7 +17999,7 @@ const _sfc_main$9 = {
                   }, toDisplayString(unref(debate).panel ? "重新评一次" : "让裁判点评"), 1))
                 ])
               ]),
-              _cache[29] || (_cache[29] = createBaseVNode("div", { style: { "font-size": "11.5px", "color": "#a8adb8", "margin-top": "6px" } }, " 结构 / 交锋 / 表达 / 论据 四个视角各评一次，找出「多位裁判都提到」的问题——那才是真问题。约 5–8 秒，一次约 0.02 元。 ", -1)),
+              _cache[29] || (_cache[29] = createBaseVNode("div", { style: { "font-size": "11.5px", "color": "var(--muted-3)", "margin-top": "6px" } }, " 结构 / 交锋 / 表达 / 论据 四个视角各评一次，找出「多位裁判都提到」的问题——那才是真问题。约 5–8 秒，一次约 0.02 元。 ", -1)),
               unref(debate).panelBusy ? (openBlock(), createElementBlock("div", _hoisted_67$1, "四位裁判正在看你的发言…")) : unref(debate).panel && unref(debate).panel.failed ? (openBlock(), createElementBlock("div", _hoisted_68$1, toDisplayString(unref(debate).panel.reason), 1)) : unref(debate).panel ? (openBlock(), createElementBlock(Fragment, { key: 2 }, [
                 createBaseVNode("div", _hoisted_69$1, [
                   createBaseVNode("div", null, [
@@ -18021,7 +18021,7 @@ const _sfc_main$9 = {
                         }, toDisplayString(j.name), 9, _hoisted_73),
                         createBaseVNode("div", _hoisted_74, [
                           createBaseVNode("i", {
-                            style: normalizeStyle({ width: j.score + "%", background: PANEL_COLORS[j.name] || "#3A63FF" })
+                            style: normalizeStyle({ width: j.score + "%", background: PANEL_COLORS[j.name] || "var(--judge-1)" })
                           }, null, 4)
                         ]),
                         createBaseVNode("b", null, toDisplayString(j.score), 1)
@@ -18034,11 +18034,11 @@ const _sfc_main$9 = {
                   unref(debate).panel.max - unref(debate).panel.min >= 20 ? (openBlock(), createElementBlock("b", _hoisted_76, "（分歧大 = 有争议点，见下）")) : createCommentVNode("", true)
                 ]),
                 (unref(debate).panel.consensus || []).length ? (openBlock(), createElementBlock("div", _hoisted_77, [
-                  _cache[27] || (_cache[27] = createBaseVNode("b", { style: { "font-size": "12.5px", "color": "#c0392b" } }, "多位裁判都提到的问题", -1)),
+                  _cache[27] || (_cache[27] = createBaseVNode("b", { style: { "font-size": "12.5px", "color": "var(--danger)" } }, "多位裁判都提到的问题", -1)),
                   (openBlock(true), createElementBlock(Fragment, null, renderList(unref(debate).panel.consensus, (c, i) => {
                     return openBlock(), createElementBlock("div", {
                       key: i,
-                      style: { "background": "#fff", "border": "1px solid #edeff5", "border-radius": "10px", "padding": "10px 12px", "margin-top": "8px" }
+                      style: { "background": "var(--panel)", "border": "1px solid var(--line)", "border-radius": "10px", "padding": "10px 12px", "margin-top": "8px" }
                     }, [
                       createBaseVNode("div", _hoisted_78, toDisplayString(c.category) + " · " + toDisplayString(c.agreed), 1),
                       c.quote ? (openBlock(), createElementBlock("div", _hoisted_79, "你写的「" + toDisplayString(c.quote) + "」", 1)) : createCommentVNode("", true),
@@ -18052,11 +18052,11 @@ const _sfc_main$9 = {
                   (openBlock(true), createElementBlock(Fragment, null, renderList(panelJudges.value, (j) => {
                     return openBlock(), createElementBlock("div", {
                       key: j.name,
-                      style: { "background": "#fff", "border": "1px solid #edeff5", "border-radius": "10px", "padding": "10px 12px", "margin-top": "8px" }
+                      style: { "background": "var(--panel)", "border": "1px solid var(--line)", "border-radius": "10px", "padding": "10px 12px", "margin-top": "8px" }
                     }, [
                       createBaseVNode("div", _hoisted_83, [
                         createBaseVNode("b", {
-                          style: normalizeStyle([{ "font-size": "12.5px" }, { color: PANEL_COLORS[j.name] || "#3A63FF" }])
+                          style: normalizeStyle([{ "font-size": "12.5px" }, { color: PANEL_COLORS[j.name] || "var(--judge-1)" }])
                         }, toDisplayString(j.name), 5),
                         createBaseVNode("span", _hoisted_84, toDisplayString(j.score) + " 分 · " + toDisplayString(j.lens), 1)
                       ]),
@@ -18064,14 +18064,14 @@ const _sfc_main$9 = {
                         (openBlock(true), createElementBlock(Fragment, null, renderList(j.scoringPoints, (s, i) => {
                           return openBlock(), createElementBlock("div", {
                             key: i,
-                            style: { "font-size": "12px", "color": "#0e9f6e" }
+                            style: { "font-size": "12px", "color": "var(--ok)" }
                           }, "＋ " + toDisplayString(s), 1);
                         }), 128))
                       ])) : createCommentVNode("", true),
                       (openBlock(true), createElementBlock(Fragment, null, renderList((j.weaknesses || []).slice(0, 2), (w, i) => {
                         return openBlock(), createElementBlock("div", {
                           key: "w" + i,
-                          style: { "margin-top": "6px", "font-size": "12px", "color": "#4a5568" }
+                          style: { "margin-top": "6px", "font-size": "12px", "color": "var(--text-2)" }
                         }, [
                           createTextVNode(" － " + toDisplayString(w.why) + " ", 1),
                           createBaseVNode("span", _hoisted_86, "（" + toDisplayString((w.fix || "").slice(0, 40)) + "）", 1)
@@ -18118,7 +18118,7 @@ const _sfc_main$9 = {
     };
   }
 };
-const ReviewView = /* @__PURE__ */ _export_sfc(_sfc_main$9, [["__scopeId", "data-v-6b31aa6e"]]);
+const ReviewView = /* @__PURE__ */ _export_sfc(_sfc_main$9, [["__scopeId", "data-v-464c3573"]]);
 const _hoisted_1$8 = {
   class: "grid g3",
   style: { "max-width": "1000px" }
@@ -18151,7 +18151,7 @@ const _hoisted_16$6 = {
   class: "peek-err"
 };
 const _hoisted_17$6 = { class: "card" };
-const _hoisted_18$6 = { style: { "font-size": "12.5px", "color": "#4a5568", "line-height": "2", "margin-top": "8px" } };
+const _hoisted_18$6 = { style: { "font-size": "12.5px", "color": "var(--text-2)", "line-height": "2", "margin-top": "8px" } };
 const _hoisted_19$5 = { class: "mono" };
 const _hoisted_20$5 = { style: { "flex": "1", "margin": "0 8px", "overflow": "hidden", "text-overflow": "ellipsis", "white-space": "nowrap" } };
 const _hoisted_21$5 = ["onClick"];
@@ -18174,10 +18174,10 @@ const _hoisted_28$5 = ["disabled"];
 const _hoisted_29$5 = {
   key: 0,
   class: "card",
-  style: { "margin-bottom": "12px", "border-color": "#d6e0ff", "background": "#fbfcfe", "display": "flex", "align-items": "center", "gap": "12px", "flex-wrap": "wrap" }
+  style: { "margin-bottom": "12px", "border-color": "var(--line)", "background": "var(--panel-3)", "display": "flex", "align-items": "center", "gap": "12px", "flex-wrap": "wrap" }
 };
 const _hoisted_30$5 = { style: { "flex": "1", "min-width": "200px" } };
-const _hoisted_31$5 = { style: { "font-size": "11.5px", "color": "#8a909c", "margin-top": "3px" } };
+const _hoisted_31$5 = { style: { "font-size": "11.5px", "color": "var(--muted)", "margin-top": "3px" } };
 const _hoisted_32$5 = ["disabled"];
 const _hoisted_33$5 = {
   class: "card",
@@ -18189,17 +18189,17 @@ const _hoisted_34$5 = {
 };
 const _hoisted_35$5 = {
   class: "mono",
-  style: { "font-size": "16px", "letter-spacing": "2px", "color": "#2f5bea", "background": "#edf1fe", "border-radius": "7px", "padding": "3px 10px" }
+  style: { "font-size": "16px", "letter-spacing": "2px", "color": "var(--accent)", "background": "var(--accent-weak)", "border-radius": "7px", "padding": "3px 10px" }
 };
 const _hoisted_36$5 = {
   class: "card",
   style: { "margin-bottom": "12px", "display": "flex", "align-items": "center", "gap": "10px", "flex-wrap": "wrap" }
 };
-const _hoisted_37$4 = { style: { "font-size": "12.5px", "color": "#4a5568" } };
-const _hoisted_38$4 = { style: { "font-size": "11.5px", "color": "#8a909c" } };
+const _hoisted_37$4 = { style: { "font-size": "12.5px", "color": "var(--text-2)" } };
+const _hoisted_38$4 = { style: { "font-size": "11.5px", "color": "var(--muted)" } };
 const _hoisted_39$3 = { class: "strip" };
 const _hoisted_40$3 = { class: "nm" };
-const _hoisted_41$2 = { class: "rl" };
+const _hoisted_41$3 = { class: "rl" };
 const _hoisted_42$2 = { class: "card" };
 const _hoisted_43$2 = {
   class: "t",
@@ -18212,7 +18212,7 @@ const _hoisted_45$1 = {
 };
 const _hoisted_46$1 = {
   key: 2,
-  style: { "color": "#a8adb8" }
+  style: { "color": "var(--muted-3)" }
 };
 const _hoisted_47$1 = {
   key: 0,
@@ -18614,7 +18614,7 @@ const _sfc_main$8 = {
           createBaseVNode("div", _hoisted_1$8, [
             createBaseVNode("div", _hoisted_2$8, [
               _cache[11] || (_cache[11] = createBaseVNode("b", { style: { "font-size": "13px" } }, "① 创建房间", -1)),
-              _cache[12] || (_cache[12] = createBaseVNode("p", { style: { "font-size": "12px", "color": "#8a909c", "margin": "8px 0 10px" } }, "随机抽一道题，选一个位置坐下（房主免准备，空位由 AI 补）。", -1)),
+              _cache[12] || (_cache[12] = createBaseVNode("p", { style: { "font-size": "12px", "color": "var(--muted)", "margin": "8px 0 10px" } }, "随机抽一道题，选一个位置坐下（房主免准备，空位由 AI 补）。", -1)),
               createBaseVNode("div", _hoisted_3$8, [
                 (openBlock(), createElementBlock(Fragment, null, renderList(HOST_SEATS, (s) => {
                   return createBaseVNode("button", {
@@ -18700,7 +18700,7 @@ const _sfc_main$8 = {
                     createBaseVNode("span", _hoisted_19$5, toDisplayString(x.code), 1),
                     createBaseVNode("span", _hoisted_20$5, toDisplayString(x.topic_title), 1),
                     createBaseVNode("a", {
-                      style: { "color": "#2f5bea", "cursor": "pointer" },
+                      style: { "color": "var(--accent)", "cursor": "pointer" },
                       onClick: ($event) => doJoin(x.code)
                     }, "加入", 8, _hoisted_21$5)
                   ]);
@@ -18769,7 +18769,7 @@ const _sfc_main$8 = {
                 onClick: _cache[4] || (_cache[4] = ($event) => openShare())
               }, "复制邀请链接")
             ]),
-            _cache[23] || (_cache[23] = createBaseVNode("div", { style: { "margin-top": "6px", "font-size": "11.5px", "color": "#8a909c" } }, " 队友点邀请链接进来后，会先看到空位面板，自己选一席坐下 ", -1))
+            _cache[23] || (_cache[23] = createBaseVNode("div", { style: { "margin-top": "6px", "font-size": "11.5px", "color": "var(--muted)" } }, " 队友点邀请链接进来后，会先看到空位面板，自己选一席坐下 ", -1))
           ]),
           createBaseVNode("div", _hoisted_36$5, [
             _cache[24] || (_cache[24] = createBaseVNode("b", { style: { "font-size": "12.5px" } }, "费用", -1)),
@@ -18793,7 +18793,7 @@ const _sfc_main$8 = {
                       class: normalizeClass(roleTag(s).cls)
                     }, toDisplayString(roleTag(s).text), 3)) : createCommentVNode("", true)
                   ]),
-                  createBaseVNode("div", _hoisted_41$2, toDisplayString(s.side === "A" ? "正方" : "反方") + toDisplayString(s.role) + toDisplayString(s.ready ? " · 已准备" : ""), 1)
+                  createBaseVNode("div", _hoisted_41$3, toDisplayString(s.side === "A" ? "正方" : "反方") + toDisplayString(s.role) + toDisplayString(s.ready ? " · 已准备" : ""), 1)
                 ])
               ], 2);
             }), 128))
@@ -18932,7 +18932,7 @@ const _sfc_main$8 = {
     };
   }
 };
-const RoomView = /* @__PURE__ */ _export_sfc(_sfc_main$8, [["__scopeId", "data-v-aa24dd19"]]);
+const RoomView = /* @__PURE__ */ _export_sfc(_sfc_main$8, [["__scopeId", "data-v-a021c324"]]);
 const _hoisted_1$7 = {
   class: "mv-tabs",
   role: "tablist"
@@ -19273,7 +19273,7 @@ const _sfc_main$7 = {
     };
   }
 };
-const MatchesView = /* @__PURE__ */ _export_sfc(_sfc_main$7, [["__scopeId", "data-v-b25e885b"]]);
+const MatchesView = /* @__PURE__ */ _export_sfc(_sfc_main$7, [["__scopeId", "data-v-3a06a8cb"]]);
 function esc(s) {
   return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
@@ -19411,36 +19411,36 @@ const _hoisted_2$5 = { class: "page-desc" };
 const _hoisted_3$5 = { style: { "max-height": "52vh", "overflow": "auto", "margin-top": "12px" } };
 const _hoisted_4$5 = {
   key: 0,
-  style: { "padding": "28px 0", "text-align": "center", "color": "#86909c", "font-size": "13px" }
+  style: { "padding": "28px 0", "text-align": "center", "color": "var(--muted)", "font-size": "13px" }
 };
 const _hoisted_5$5 = {
   key: 1,
-  style: { "padding": "28px 0", "text-align": "center", "color": "#86909c", "font-size": "13px" }
+  style: { "padding": "28px 0", "text-align": "center", "color": "var(--muted)", "font-size": "13px" }
 };
-const _hoisted_6$5 = { style: { "display": "flex", "align-items": "center", "gap": "8px", "font-size": "12.5px", "color": "#86909c" } };
+const _hoisted_6$5 = { style: { "display": "flex", "align-items": "center", "gap": "8px", "font-size": "12.5px", "color": "var(--muted)" } };
 const _hoisted_7$5 = { class: "mini-tag" };
 const _hoisted_8$4 = { style: { "margin-left": "auto" } };
-const _hoisted_9$4 = { style: { "margin-top": "6px", "font-size": "13.5px", "color": "#1d2129" } };
+const _hoisted_9$4 = { style: { "margin-top": "6px", "font-size": "13.5px", "color": "var(--text)" } };
 const _hoisted_10$4 = {
   key: 0,
-  style: { "margin-top": "4px", "font-size": "12.5px", "color": "#86909c" }
+  style: { "margin-top": "4px", "font-size": "12.5px", "color": "var(--muted)" }
 };
 const _hoisted_11$4 = { style: { "margin-top": "6px", "font-size": "12.5px" } };
 const _hoisted_12$4 = {
   key: 0,
-  style: { "color": "#b8740a" }
+  style: { "color": "var(--warn-ink)" }
 };
 const _hoisted_13$4 = {
   key: 1,
-  style: { "color": "#86909c" }
+  style: { "color": "var(--muted)" }
 };
 const _hoisted_14$4 = {
   key: 2,
-  style: { "color": "#00b42a" }
+  style: { "color": "var(--ok)" }
 };
 const _hoisted_15$4 = {
   key: 3,
-  style: { "color": "#a9aeb8" }
+  style: { "color": "var(--muted-3)" }
 };
 const _hoisted_16$4 = { class: "cm-modal-foot" };
 const _hoisted_17$4 = ["disabled"];
@@ -19477,7 +19477,7 @@ const _sfc_main$5 = {
             (openBlock(true), createElementBlock(Fragment, null, renderList(data.value && data.value.items || [], (r) => {
               return openBlock(), createElementBlock("div", {
                 key: r.id,
-                style: { "padding": "12px 0", "border-bottom": "1px solid #f2f3f5" }
+                style: { "padding": "12px 0", "border-bottom": "1px solid var(--line-soft)" }
               }, [
                 createBaseVNode("div", _hoisted_6$5, [
                   createBaseVNode("span", _hoisted_7$5, toDisplayString(r.targetType === "POST" ? "帖子" : "评论"), 1),
@@ -19522,7 +19522,7 @@ const _hoisted_3$4 = { class: "page-desc" };
 const _hoisted_4$4 = { style: { "display": "flex", "gap": "8px", "align-items": "center" } };
 const _hoisted_5$4 = {
   key: 0,
-  style: { "display": "flex", "align-items": "center", "gap": "10px", "background": "#fff7e8", "border": "1px solid #ffe4ba", "color": "#b8740a", "border-radius": "10px", "padding": "10px 14px", "margin-bottom": "14px", "font-size": "13px" }
+  style: { "display": "flex", "align-items": "center", "gap": "10px", "background": "var(--warn-weak)", "border": "1px solid var(--warn)", "color": "var(--warn-ink)", "border-radius": "10px", "padding": "10px 14px", "margin-bottom": "14px", "font-size": "13px" }
 };
 const _hoisted_6$4 = { class: "comm" };
 const _hoisted_7$4 = { class: "comm-main" };
@@ -19541,51 +19541,60 @@ const _hoisted_11$3 = {
 };
 const _hoisted_12$3 = { style: { "display": "flex", "gap": "12px", "flex-wrap": "wrap", "align-items": "center" } };
 const _hoisted_13$3 = { class: "sbox" };
-const _hoisted_14$3 = { class: "tabs" };
-const _hoisted_15$3 = ["onClick"];
-const _hoisted_16$3 = { style: { "display": "flex", "gap": "12px", "flex-wrap": "wrap", "align-items": "center", "margin-top": "12px", "padding-top": "12px", "border-top": "1px dashed #f2f3f5" } };
-const _hoisted_17$3 = { class: "tabs" };
-const _hoisted_18$3 = ["onClick"];
-const _hoisted_19$3 = ["value"];
+const _hoisted_14$3 = {
+  viewBox: "0 0 24 24",
+  width: "15",
+  height: "15",
+  fill: "none",
+  style: { "stroke": "var(--muted)" },
+  "stroke-width": "2",
+  "stroke-linecap": "round"
+};
+const _hoisted_15$3 = { class: "tabs" };
+const _hoisted_16$3 = ["onClick"];
+const _hoisted_17$3 = { style: { "display": "flex", "gap": "12px", "flex-wrap": "wrap", "align-items": "center", "margin-top": "12px", "padding-top": "12px", "border-top": "1px dashed var(--line-soft)" } };
+const _hoisted_18$3 = { class: "tabs" };
+const _hoisted_19$3 = ["onClick"];
 const _hoisted_20$3 = ["value"];
 const _hoisted_21$3 = ["value"];
 const _hoisted_22$3 = ["value"];
-const _hoisted_23$3 = { style: { "font-size": "12.5px", "color": "#86909c" } };
-const _hoisted_24$3 = { style: { "display": "flex", "gap": "7px", "flex-wrap": "wrap", "align-items": "center" } };
-const _hoisted_25$3 = ["onClick"];
-const _hoisted_26$3 = {
+const _hoisted_23$3 = ["value"];
+const _hoisted_24$3 = { style: { "font-size": "12.5px", "color": "var(--muted)" } };
+const _hoisted_25$3 = { style: { "display": "flex", "gap": "7px", "flex-wrap": "wrap", "align-items": "center" } };
+const _hoisted_26$3 = ["onClick"];
+const _hoisted_27$3 = {
   key: 0,
   class: "ccard",
-  style: { "padding": "48px", "text-align": "center", "color": "#86909c" }
+  style: { "padding": "48px", "text-align": "center", "color": "var(--muted)" }
 };
-const _hoisted_27$3 = {
+const _hoisted_28$3 = {
   key: 2,
   class: "empty-box"
 };
-const _hoisted_28$3 = {
+const _hoisted_29$3 = {
   key: 3,
   class: "pager"
 };
-const _hoisted_29$3 = ["disabled"];
 const _hoisted_30$3 = ["disabled"];
-const _hoisted_31$3 = { class: "comm-side" };
-const _hoisted_32$3 = {
+const _hoisted_31$3 = ["disabled"];
+const _hoisted_32$3 = { class: "comm-side" };
+const _hoisted_33$3 = {
   class: "ccard",
   style: { "padding": "16px 18px", "margin-bottom": "14px" }
 };
-const _hoisted_33$3 = { class: "cm-stat" };
 const _hoisted_34$3 = { class: "cm-stat" };
-const _hoisted_35$3 = { style: { "color": "#00b42a" } };
-const _hoisted_36$3 = { class: "cm-stat" };
-const _hoisted_37$2 = { style: { "color": "#165dff" } };
-const _hoisted_38$2 = {
+const _hoisted_35$3 = { class: "cm-stat" };
+const _hoisted_36$3 = { style: { "color": "var(--ok)" } };
+const _hoisted_37$2 = { class: "cm-stat" };
+const _hoisted_38$2 = { style: { "color": "var(--accent)" } };
+const _hoisted_39$2 = {
   class: "ccard",
   style: { "padding": "16px 18px", "margin-bottom": "14px" }
 };
-const _hoisted_39$2 = ["onClick"];
-const _hoisted_40$2 = {
+const _hoisted_40$2 = ["onClick"];
+const _hoisted_41$2 = {
   key: 1,
-  style: { "font-size": "12.5px", "color": "#a9aeb8" }
+  style: { "font-size": "12.5px", "color": "var(--muted-3)" }
 };
 const _sfc_main$4 = {
   __name: "CommunityView",
@@ -19831,22 +19840,14 @@ const _sfc_main$4 = {
             createBaseVNode("div", _hoisted_11$3, [
               createBaseVNode("div", _hoisted_12$3, [
                 createBaseVNode("div", _hoisted_13$3, [
-                  _cache[15] || (_cache[15] = createBaseVNode("svg", {
-                    viewBox: "0 0 24 24",
-                    width: "15",
-                    height: "15",
-                    fill: "none",
-                    stroke: "#86909C",
-                    "stroke-width": "2",
-                    "stroke-linecap": "round"
-                  }, [
+                  (openBlock(), createElementBlock("svg", _hoisted_14$3, [..._cache[15] || (_cache[15] = [
                     createBaseVNode("circle", {
                       cx: "11",
                       cy: "11",
                       r: "7"
-                    }),
-                    createBaseVNode("path", { d: "M20 20l-3.6-3.6" })
-                  ], -1)),
+                    }, null, -1),
+                    createBaseVNode("path", { d: "M20 20l-3.6-3.6" }, null, -1)
+                  ])])),
                   withDirectives(createBaseVNode("input", {
                     "onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => q.value = $event),
                     placeholder: "搜索帖子标题…"
@@ -19859,24 +19860,24 @@ const _sfc_main$4 = {
                     onClick: _cache[3] || (_cache[3] = ($event) => q.value = "")
                   }, "✕")) : createCommentVNode("", true)
                 ]),
-                createBaseVNode("div", _hoisted_14$3, [
+                createBaseVNode("div", _hoisted_15$3, [
                   (openBlock(true), createElementBlock(Fragment, null, renderList(unref(CM_TYPES), (t) => {
                     return openBlock(), createElementBlock("button", {
                       key: t.k,
                       class: normalizeClass(["tab", { active: type.value === t.k }]),
                       onClick: ($event) => setFilter("type", t.k)
-                    }, toDisplayString(t.n), 11, _hoisted_15$3);
+                    }, toDisplayString(t.n), 11, _hoisted_16$3);
                   }), 128))
                 ])
               ]),
-              createBaseVNode("div", _hoisted_16$3, [
-                createBaseVNode("div", _hoisted_17$3, [
+              createBaseVNode("div", _hoisted_17$3, [
+                createBaseVNode("div", _hoisted_18$3, [
                   (openBlock(true), createElementBlock(Fragment, null, renderList(unref(CM_SORTS), (s) => {
                     return openBlock(), createElementBlock("button", {
                       key: s.k,
                       class: normalizeClass(["tab", { active: sort.value === s.k }]),
                       onClick: ($event) => setFilter("sort", s.k)
-                    }, toDisplayString(s.n), 11, _hoisted_18$3);
+                    }, toDisplayString(s.n), 11, _hoisted_19$3);
                   }), 128))
                 ]),
                 createBaseVNode("select", {
@@ -19888,9 +19889,9 @@ const _sfc_main$4 = {
                     return openBlock(), createElementBlock("option", {
                       key: r.k,
                       value: r.k
-                    }, toDisplayString(r.n), 9, _hoisted_20$3);
+                    }, toDisplayString(r.n), 9, _hoisted_21$3);
                   }), 128))
-                ], 40, _hoisted_19$3),
+                ], 40, _hoisted_20$3),
                 createBaseVNode("select", {
                   class: "sel",
                   value: topicId.value,
@@ -19901,11 +19902,11 @@ const _sfc_main$4 = {
                     return openBlock(), createElementBlock("option", {
                       key: t.id,
                       value: String(t.id)
-                    }, toDisplayString(t.title), 9, _hoisted_22$3);
+                    }, toDisplayString(t.title), 9, _hoisted_23$3);
                   }), 128))
-                ], 40, _hoisted_21$3),
-                createBaseVNode("span", _hoisted_23$3, "共 " + toDisplayString(total.value) + " 篇", 1),
-                createBaseVNode("div", _hoisted_24$3, [
+                ], 40, _hoisted_22$3),
+                createBaseVNode("span", _hoisted_24$3, "共 " + toDisplayString(total.value) + " 篇", 1),
+                createBaseVNode("div", _hoisted_25$3, [
                   (openBlock(true), createElementBlock(Fragment, null, renderList(chips.value, (c) => {
                     return openBlock(), createElementBlock("span", {
                       key: c[0],
@@ -19914,7 +19915,7 @@ const _sfc_main$4 = {
                       createBaseVNode("b", null, toDisplayString(c[1]), 1),
                       createBaseVNode("i", {
                         onClick: ($event) => removeFilter(c[0])
-                      }, "✕", 8, _hoisted_25$3)
+                      }, "✕", 8, _hoisted_26$3)
                     ]);
                   }), 128))
                 ]),
@@ -19925,7 +19926,7 @@ const _sfc_main$4 = {
                 }, "清除全部")
               ])
             ]),
-            loading.value ? (openBlock(), createElementBlock("div", _hoisted_26$3, "正在加载…")) : posts.value.length ? (openBlock(true), createElementBlock(Fragment, { key: 1 }, renderList(posts.value, (p2) => {
+            loading.value ? (openBlock(), createElementBlock("div", _hoisted_27$3, "正在加载…")) : posts.value.length ? (openBlock(true), createElementBlock(Fragment, { key: 1 }, renderList(posts.value, (p2) => {
               return openBlock(), createBlock(_sfc_main$6, {
                 key: p2.id,
                 post: p2,
@@ -19933,7 +19934,7 @@ const _sfc_main$4 = {
                 onOpen: openPost,
                 onTag: setTag
               }, null, 8, ["post", "q"]);
-            }), 128)) : (openBlock(), createElementBlock("div", _hoisted_27$3, [
+            }), 128)) : (openBlock(), createElementBlock("div", _hoisted_28$3, [
               createTextVNode(" 没有匹配的帖子" + toDisplayString(q.value ? "：搜索「" + q.value + "」" : "") + toDisplayString(tagId.value ? "（标签筛选下）" : "") + " ", 1),
               _cache[17] || (_cache[17] = createBaseVNode("br", null, null, -1)),
               createBaseVNode("button", {
@@ -19942,40 +19943,40 @@ const _sfc_main$4 = {
                 onClick: clearFilters
               }, "清除筛选条件")
             ])),
-            pages.value > 1 ? (openBlock(), createElementBlock("div", _hoisted_28$3, [
+            pages.value > 1 ? (openBlock(), createElementBlock("div", _hoisted_29$3, [
               createBaseVNode("button", {
                 class: "btn btn-sm",
                 disabled: page.value <= 1,
                 onClick: _cache[6] || (_cache[6] = ($event) => goPage(page.value - 1))
-              }, "上一页", 8, _hoisted_29$3),
+              }, "上一页", 8, _hoisted_30$3),
               createBaseVNode("span", null, "第 " + toDisplayString(page.value) + " / " + toDisplayString(pages.value) + " 页", 1),
               createBaseVNode("button", {
                 class: "btn btn-sm",
                 disabled: page.value >= pages.value,
                 onClick: _cache[7] || (_cache[7] = ($event) => goPage(page.value + 1))
-              }, "下一页", 8, _hoisted_30$3)
+              }, "下一页", 8, _hoisted_31$3)
             ])) : createCommentVNode("", true)
           ]),
-          createBaseVNode("div", _hoisted_31$3, [
-            createBaseVNode("div", _hoisted_32$3, [
+          createBaseVNode("div", _hoisted_32$3, [
+            createBaseVNode("div", _hoisted_33$3, [
               _cache[21] || (_cache[21] = createBaseVNode("div", { style: { "font-size": "13px", "font-weight": "600", "margin-bottom": "12px" } }, "社区概览", -1)),
-              createBaseVNode("div", _hoisted_33$3, [
+              createBaseVNode("div", _hoisted_34$3, [
                 _cache[18] || (_cache[18] = createBaseVNode("span", null, "帖子总数", -1)),
                 createBaseVNode("b", null, toDisplayString(total.value), 1)
               ]),
-              createBaseVNode("div", _hoisted_34$3, [
+              createBaseVNode("div", _hoisted_35$3, [
                 _cache[19] || (_cache[19] = createBaseVNode("span", null, "本页今日新增", -1)),
-                createBaseVNode("b", _hoisted_35$3, "＋" + toDisplayString(todayNew.value), 1)
+                createBaseVNode("b", _hoisted_36$3, "＋" + toDisplayString(todayNew.value), 1)
               ]),
-              createBaseVNode("div", _hoisted_36$3, [
+              createBaseVNode("div", _hoisted_37$2, [
                 _cache[20] || (_cache[20] = createBaseVNode("span", null, "本页浏览合计", -1)),
-                createBaseVNode("b", _hoisted_37$2, toDisplayString(viewsSum.value), 1)
+                createBaseVNode("b", _hoisted_38$2, toDisplayString(viewsSum.value), 1)
               ])
             ]),
-            createBaseVNode("div", _hoisted_38$2, [
+            createBaseVNode("div", _hoisted_39$2, [
               _cache[22] || (_cache[22] = createBaseVNode("div", { style: { "font-size": "13px", "font-weight": "600", "margin-bottom": "11px" } }, [
                 createTextVNode(" 热门辩题 "),
-                createBaseVNode("span", { style: { "font-size": "11.5px", "color": "#a9aeb8", "font-weight": "400" } }, "点击筛选")
+                createBaseVNode("span", { style: { "font-size": "11.5px", "color": "var(--muted-3)", "font-weight": "400" } }, "点击筛选")
               ], -1)),
               createBaseVNode("div", null, [
                 hotTopicIds.value.length ? (openBlock(true), createElementBlock(Fragment, { key: 0 }, renderList(hotTopicIds.value, (id) => {
@@ -19983,8 +19984,8 @@ const _sfc_main$4 = {
                     key: id,
                     class: normalizeClass(["htag", { on: String(topicId.value) === String(id) }]),
                     onClick: ($event) => setFilter("topicId", String(id))
-                  }, toDisplayString(topicName(id) || id), 11, _hoisted_39$2);
-                }), 128)) : (openBlock(), createElementBlock("span", _hoisted_40$2, "当前列表没有关联辩题的帖子"))
+                  }, toDisplayString(topicName(id) || id), 11, _hoisted_40$2);
+                }), 128)) : (openBlock(), createElementBlock("span", _hoisted_41$2, "当前列表没有关联辩题的帖子"))
               ])
             ]),
             _cache[23] || (_cache[23] = createBaseVNode("div", {
@@ -19992,7 +19993,7 @@ const _sfc_main$4 = {
               style: { "padding": "16px 18px" }
             }, [
               createBaseVNode("div", { style: { "font-size": "13px", "font-weight": "600", "margin-bottom": "10px" } }, "发帖须知"),
-              createBaseVNode("div", { style: { "font-size": "12.5px", "color": "#86909c", "line-height": "1.85" } }, [
+              createBaseVNode("div", { style: { "font-size": "12.5px", "color": "var(--muted)", "line-height": "1.85" } }, [
                 createTextVNode(" 只显示昵称，不显示段位 / 积分 / 场次。"),
                 createBaseVNode("br"),
                 createTextVNode(" 搜索只匹配标题。"),
@@ -20021,7 +20022,7 @@ const _hoisted_1$3 = ["data-cid"];
 const _hoisted_2$3 = { class: "reply-av" };
 const _hoisted_3$3 = { class: "reply-body" };
 const _hoisted_4$3 = { class: "reply-head" };
-const _hoisted_5$3 = { style: { "color": "#1d2129", "font-weight": "600" } };
+const _hoisted_5$3 = { style: { "color": "var(--text)", "font-weight": "600" } };
 const _hoisted_6$3 = {
   key: 0,
   class: "ai-badge"
@@ -20041,12 +20042,12 @@ const _hoisted_15$2 = ["data-cid"];
 const _hoisted_16$2 = { class: "reply-av" };
 const _hoisted_17$2 = { class: "reply-body" };
 const _hoisted_18$2 = { class: "reply-head" };
-const _hoisted_19$2 = { style: { "color": "#1d2129", "font-weight": "600" } };
+const _hoisted_19$2 = { style: { "color": "var(--text)", "font-weight": "600" } };
 const _hoisted_20$2 = {
   key: 0,
   class: "ai-badge"
 };
-const _hoisted_21$2 = { style: { "color": "#4e5969", "font-weight": "600" } };
+const _hoisted_21$2 = { style: { "color": "var(--text-2)", "font-weight": "600" } };
 const _hoisted_22$2 = { class: "reply-time" };
 const _hoisted_23$2 = ["innerHTML"];
 const _hoisted_24$2 = { class: "reply-like" };
@@ -20197,7 +20198,7 @@ const _sfc_main$3 = {
                 createBaseVNode("div", _hoisted_18$2, [
                   createBaseVNode("b", _hoisted_19$2, toDisplayString(r.authorName), 1),
                   r.isBot ? (openBlock(), createElementBlock("span", _hoisted_20$2, "AI")) : createCommentVNode("", true),
-                  _cache[11] || (_cache[11] = createBaseVNode("span", { style: { "color": "#86909c" } }, "回复了", -1)),
+                  _cache[11] || (_cache[11] = createBaseVNode("span", { style: { "color": "var(--muted)" } }, "回复了", -1)),
                   createBaseVNode("b", _hoisted_21$2, toDisplayString(r.replyObjectUserName || ""), 1),
                   createBaseVNode("span", _hoisted_22$2, toDisplayString(unref(fmt)(r.createdAt)), 1)
                 ]),
@@ -20252,7 +20253,7 @@ const _sfc_main$3 = {
           }), 128)),
           !__props.comment.expanded && moreCount.value > 0 ? (openBlock(), createElementBlock("div", {
             key: 1,
-            style: { "margin-top": "9px", "font-size": "12px", "color": "#165dff", "cursor": "pointer" },
+            style: { "margin-top": "9px", "font-size": "12px", "color": "var(--accent)", "cursor": "pointer" },
             onClick: _cache[10] || (_cache[10] = ($event) => emit2("expand", __props.comment.id))
           }, " 展开全部 " + toDisplayString(total.value) + " 条回复 ", 1)) : createCommentVNode("", true)
         ]),
@@ -20386,15 +20387,15 @@ const _hoisted_4$1 = {
   key: 0,
   style: { "display": "flex", "align-items": "center", "gap": "10px" }
 };
-const _hoisted_5$1 = { style: { "font-size": "12.5px", "color": "#86909c" } };
+const _hoisted_5$1 = { style: { "font-size": "12.5px", "color": "var(--muted)" } };
 const _hoisted_6$1 = {
   key: 0,
-  style: { "display": "flex", "align-items": "center", "gap": "10px", "background": "#fff7e8", "border": "1px solid #ffe4ba", "color": "#b8740a", "border-radius": "10px", "padding": "10px 14px", "margin-bottom": "14px", "font-size": "13px" }
+  style: { "display": "flex", "align-items": "center", "gap": "10px", "background": "var(--warn-weak)", "border": "1px solid var(--warn)", "color": "var(--warn-ink)", "border-radius": "10px", "padding": "10px 14px", "margin-bottom": "14px", "font-size": "13px" }
 };
 const _hoisted_7$1 = {
   key: 1,
   class: "ccard",
-  style: { "padding": "48px", "text-align": "center", "color": "#86909c" }
+  style: { "padding": "48px", "text-align": "center", "color": "var(--muted)" }
 };
 const _hoisted_8$1 = {
   key: 2,
@@ -20406,13 +20407,13 @@ const _hoisted_10$1 = {
   style: { "padding": "24px 26px" }
 };
 const _hoisted_11$1 = { style: { "font-size": "20px", "font-weight": "700", "line-height": "1.5", "margin-bottom": "16px" } };
-const _hoisted_12$1 = { style: { "display": "flex", "align-items": "center", "gap": "10px", "padding-bottom": "16px", "border-bottom": "1px solid #f2f3f5", "margin-bottom": "18px" } };
+const _hoisted_12$1 = { style: { "display": "flex", "align-items": "center", "gap": "10px", "padding-bottom": "16px", "border-bottom": "1px solid var(--line-soft)", "margin-bottom": "18px" } };
 const _hoisted_13$1 = {
   class: "reply-av",
   style: { "width": "34px", "height": "34px", "border-radius": "9px" }
 };
 const _hoisted_14$1 = { style: { "font-size": "13px", "font-weight": "600" } };
-const _hoisted_15$1 = { style: { "font-size": "11.5px", "color": "#a9aeb8", "margin-top": "1px" } };
+const _hoisted_15$1 = { style: { "font-size": "11.5px", "color": "var(--muted-3)", "margin-top": "1px" } };
 const _hoisted_16$1 = {
   key: 0,
   style: { "margin-left": "auto", "display": "flex", "gap": "8px" }
@@ -20425,16 +20426,16 @@ const _hoisted_18$1 = {
   style: { "margin-top": "16px" }
 };
 const _hoisted_19$1 = ["data-tag-id", "onClick"];
-const _hoisted_20$1 = { style: { "display": "flex", "gap": "10px", "margin-top": "22px", "padding-top": "18px", "border-top": "1px solid #f2f3f5" } };
+const _hoisted_20$1 = { style: { "display": "flex", "gap": "10px", "margin-top": "22px", "padding-top": "18px", "border-top": "1px solid var(--line-soft)" } };
 const _hoisted_21$1 = {
   class: "ccard",
   style: { "padding": "20px 24px", "margin-top": "16px" }
 };
 const _hoisted_22$1 = { style: { "font-size": "14px", "font-weight": "600", "margin-bottom": "6px" } };
-const _hoisted_23$1 = { style: { "color": "#86909c", "font-size": "12.5px", "font-weight": "400" } };
+const _hoisted_23$1 = { style: { "color": "var(--muted)", "font-size": "12.5px", "font-weight": "400" } };
 const _hoisted_24$1 = {
   key: 1,
-  style: { "padding": "26px 0", "text-align": "center", "color": "#86909c", "font-size": "13px" }
+  style: { "padding": "26px 0", "text-align": "center", "color": "var(--muted)", "font-size": "13px" }
 };
 const _hoisted_25$1 = {
   key: 2,
@@ -20452,7 +20453,7 @@ const _hoisted_29$1 = {
 };
 const _hoisted_30$1 = { class: "fchip" };
 const _hoisted_31$1 = { style: { "display": "flex", "align-items": "center", "justify-content": "space-between", "margin-top": "12px" } };
-const _hoisted_32$1 = { style: { "font-size": "11.5px", "color": "#a9aeb8" } };
+const _hoisted_32$1 = { style: { "font-size": "11.5px", "color": "var(--muted-3)" } };
 const _hoisted_33$1 = { class: "comm-side" };
 const _hoisted_34$1 = {
   class: "ccard",
@@ -20469,7 +20470,7 @@ const _hoisted_39$1 = ["onClick"];
 const _hoisted_40$1 = { style: { "flex": "1" } };
 const _hoisted_41$1 = {
   key: 1,
-  style: { "font-size": "12.5px", "color": "#a9aeb8" }
+  style: { "font-size": "12.5px", "color": "var(--muted-3)" }
 };
 const _hoisted_42$1 = ["onMousedown"];
 const _hoisted_43$1 = {
@@ -20848,7 +20849,7 @@ const _sfc_main$1 = {
                 "onUpdate:modelValue": _cache[4] || (_cache[4] = ($event) => draft.value = $event),
                 maxlength: "1000",
                 placeholder: "说说你的看法…（输入 @ 可以 @ 人）",
-                style: { "width": "100%", "min-height": "96px", "border": "1px solid #e5e6eb", "border-radius": "9px", "padding": "12px 14px", "font-size": "14px", "line-height": "1.7", "outline": "none", "resize": "vertical", "font-family": "inherit" },
+                style: { "width": "100%", "min-height": "96px", "border": "1px solid var(--line)", "border-radius": "9px", "padding": "12px 14px", "font-size": "14px", "line-height": "1.7", "outline": "none", "resize": "vertical", "font-family": "inherit" },
                 onInput: _cache[5] || (_cache[5] = (...args) => unref(mention).onInput && unref(mention).onInput(...args)),
                 onKeydown: _cache[6] || (_cache[6] = (...args) => unref(mention).onKey && unref(mention).onKey(...args)),
                 onBlur: _cache[7] || (_cache[7] = ($event) => _ctx.setTimeout(unref(mention).close, 120))
@@ -21007,7 +21008,7 @@ const _hoisted_37 = {
 const _hoisted_38 = {
   key: 1,
   class: "vcard",
-  style: { "color": "#e5484d" }
+  style: { "color": "var(--danger)" }
 };
 const _hoisted_39 = {
   key: 2,
@@ -21021,7 +21022,7 @@ const _hoisted_44 = { class: "vcard" };
 const _hoisted_45 = { class: "vkv" };
 const _hoisted_46 = { class: "vkv" };
 const _hoisted_47 = { class: "vkv" };
-const _hoisted_48 = { style: { "color": "#e8b279" } };
+const _hoisted_48 = { style: { "color": "var(--warn)" } };
 const _hoisted_49 = { class: "vkv" };
 const _hoisted_50 = {
   class: "vrow",
@@ -21035,8 +21036,8 @@ const _hoisted_52 = {
 const _hoisted_53 = ["onClick"];
 const _hoisted_54 = { style: { "flex": "1", "min-width": "0" } };
 const _hoisted_55 = { style: { "display": "block", "overflow": "hidden", "text-overflow": "ellipsis", "white-space": "nowrap" } };
-const _hoisted_56 = { style: { "font-size": "12px", "color": "#9aa0ae", "margin-top": "3px" } };
-const _hoisted_57 = { style: { "font-size": "12px", "color": "#9aa0ae" } };
+const _hoisted_56 = { style: { "font-size": "12px", "color": "var(--muted)", "margin-top": "3px" } };
+const _hoisted_57 = { style: { "font-size": "12px", "color": "var(--muted)" } };
 const _hoisted_58 = {
   key: 0,
   class: "vempty"
@@ -21632,12 +21633,12 @@ const _sfc_main = {
                   createBaseVNode("div", _hoisted_63, [
                     createBaseVNode("button", {
                       class: "btn sm",
-                      style: { "background": "#0e9f6e", "color": "#fff" },
+                      style: { "background": "var(--ok)", "color": "var(--text-on-accent)" },
                       onClick: _cache[9] || (_cache[9] = ($event) => decide(auditDetail.value.video.id, "PASS"))
                     }, "通过"),
                     createBaseVNode("button", {
                       class: "btn sm",
-                      style: { "background": "#e5484d", "color": "#fff" },
+                      style: { "background": "var(--danger)", "color": "var(--text-on-accent)" },
                       onClick: _cache[10] || (_cache[10] = ($event) => decide(auditDetail.value.video.id, "REJECT"))
                     }, "驳回"),
                     createBaseVNode("button", {
@@ -21656,7 +21657,7 @@ const _sfc_main = {
                   }, null, 512), [
                     [vModelText, auditReason.value]
                   ]),
-                  _cache[41] || (_cache[41] = createBaseVNode("b", { style: { "font-size": "12.5px", "color": "#9aa0ae", "display": "block", "margin-top": "14px" } }, "审核记录（可追溯）", -1)),
+                  _cache[41] || (_cache[41] = createBaseVNode("b", { style: { "font-size": "12.5px", "color": "var(--muted)", "display": "block", "margin-top": "14px" } }, "审核记录（可追溯）", -1)),
                   createBaseVNode("div", _hoisted_64, [
                     (openBlock(true), createElementBlock(Fragment, null, renderList(auditDetail.value.list || [], (a, i) => {
                       return openBlock(), createElementBlock("div", {
@@ -21721,39 +21722,39 @@ const routes = [
   {
     path: "/admin",
     meta: { bare: true },
-    component: () => __vitePreload(() => import("./AdminLayout-Cc4sjZVX.js"), true ? __vite__mapDeps([0,1,2,3,4,5,6]) : void 0, import.meta.url),
+    component: () => __vitePreload(() => import("./AdminLayout-DuMKOpvW.js"), true ? __vite__mapDeps([0,1,2,3,4,5,6]) : void 0, import.meta.url),
     children: [
       { path: "", redirect: "/admin/dashboard" },
-      { path: "login", name: "admin-login", component: () => __vitePreload(() => import("./AdminLogin-7P7ISzD0.js"), true ? [] : void 0, import.meta.url), meta: { guest: true } },
+      { path: "login", name: "admin-login", component: () => __vitePreload(() => import("./AdminLogin-K8R_Bl9N.js"), true ? [] : void 0, import.meta.url), meta: { guest: true } },
       // 首登 / 重置密码后强制改密：这条路由**不受 mustChangePwd 拦截**（否则就是死锁）
       {
         path: "change-password",
         name: "admin-change-password",
-        component: () => __vitePreload(() => import("./ChangePasswordView-Dy7gquvI.js"), true ? __vite__mapDeps([7,8]) : void 0, import.meta.url),
+        component: () => __vitePreload(() => import("./ChangePasswordView-eqR_3No-.js"), true ? __vite__mapDeps([7,8]) : void 0, import.meta.url),
         meta: { title: "修改密码", pwdChangeAllowed: true }
       },
-      { path: "dashboard", name: "admin-dashboard", component: () => __vitePreload(() => import("./DashboardView-BlhJUkSp.js"), true ? __vite__mapDeps([9,10,11,12]) : void 0, import.meta.url), meta: { title: "概览", perm: "analytics:read" } },
-      { path: "analytics", name: "admin-analytics", component: () => __vitePreload(() => import("./AnalyticsView-ZWcvYpYf.js"), true ? __vite__mapDeps([13,10,11,14,15]) : void 0, import.meta.url), meta: { title: "报表分析", perm: "analytics:read" } },
+      { path: "dashboard", name: "admin-dashboard", component: () => __vitePreload(() => import("./DashboardView-yg6YBRNi.js"), true ? __vite__mapDeps([9,10,11,12]) : void 0, import.meta.url), meta: { title: "概览", perm: "analytics:read" } },
+      { path: "analytics", name: "admin-analytics", component: () => __vitePreload(() => import("./AnalyticsView-DaLPHTYn.js"), true ? __vite__mapDeps([13,10,11,14,15]) : void 0, import.meta.url), meta: { title: "报表分析", perm: "analytics:read" } },
       {
         path: "reports",
         name: "admin-reports",
-        component: () => __vitePreload(() => import("./ReportsView-BjWASyq7.js"), true ? __vite__mapDeps([16,3,2,17]) : void 0, import.meta.url),
+        component: () => __vitePreload(() => import("./ReportsView-BMvFPWyk.js"), true ? __vite__mapDeps([16,3,2,17]) : void 0, import.meta.url),
         meta: { title: "举报处理", badge: "pendingReports", perm: "report:read" }
       },
-      { path: "users", name: "admin-users", component: () => __vitePreload(() => import("./UsersView-BShgaCCx.js"), true ? __vite__mapDeps([18,3,19,20]) : void 0, import.meta.url), meta: { title: "用户管理", perm: "user:read" } },
-      { path: "content/posts", name: "admin-content-posts", component: () => __vitePreload(() => import("./ContentPostsView-BWQi_fWR.js"), true ? __vite__mapDeps([21,4,5,19,20,3,2,22]) : void 0, import.meta.url), meta: { title: "帖子管理", perm: "content:read" } },
-      { path: "content/comments", name: "admin-content-comments", component: () => __vitePreload(() => import("./ContentCommentsView-Bxfd_FSl.js"), true ? __vite__mapDeps([23,4,5,19,20,3,2,24]) : void 0, import.meta.url), meta: { title: "评论管理", perm: "content:read" } },
-      { path: "tags", name: "admin-tags", component: () => __vitePreload(() => import("./TagsView-Dsjj0Sht.js"), true ? __vite__mapDeps([25,26]) : void 0, import.meta.url), meta: { title: "标签管理", perm: "content:moderate" } },
-      { path: "alerts", name: "admin-alerts", component: () => __vitePreload(() => import("./AlertsView-UJMabUIP.js"), true ? __vite__mapDeps([27,1,3,2,28]) : void 0, import.meta.url), meta: { title: "告警", perm: "analytics:read" } },
-      { path: "video-audit", name: "admin-video-audit", component: () => __vitePreload(() => import("./VideoAuditView-oFXo_W7H.js"), true ? __vite__mapDeps([29,3,30]) : void 0, import.meta.url), meta: { title: "视频复核", perm: "video:read" } },
-      { path: "topics", name: "admin-topics", component: () => __vitePreload(() => import("./TopicReviewView-B_ka08BC.js"), true ? __vite__mapDeps([31,32]) : void 0, import.meta.url), meta: { title: "辩题审核", perm: "topic:read" } },
-      { path: "audit", name: "admin-audit", component: () => __vitePreload(() => import("./AuditView-Da2OscCt.js"), true ? __vite__mapDeps([33,3,2,34]) : void 0, import.meta.url), meta: { title: "处理记录", perm: "audit:read" } },
-      { path: "admins", name: "admin-admins", component: () => __vitePreload(() => import("./AdminsView-C6PvMUFk.js"), true ? __vite__mapDeps([35,36]) : void 0, import.meta.url), meta: { title: "管理员管理", perm: "admin:manage" } },
+      { path: "users", name: "admin-users", component: () => __vitePreload(() => import("./UsersView-B8cc9sFK.js"), true ? __vite__mapDeps([18,3,19,20]) : void 0, import.meta.url), meta: { title: "用户管理", perm: "user:read" } },
+      { path: "content/posts", name: "admin-content-posts", component: () => __vitePreload(() => import("./ContentPostsView-DbOShgBw.js"), true ? __vite__mapDeps([21,4,5,19,20,3,2,22]) : void 0, import.meta.url), meta: { title: "帖子管理", perm: "content:read" } },
+      { path: "content/comments", name: "admin-content-comments", component: () => __vitePreload(() => import("./ContentCommentsView-Dwl7M5xN.js"), true ? __vite__mapDeps([23,4,5,19,20,3,2,24]) : void 0, import.meta.url), meta: { title: "评论管理", perm: "content:read" } },
+      { path: "tags", name: "admin-tags", component: () => __vitePreload(() => import("./TagsView-DKyeBzmF.js"), true ? __vite__mapDeps([25,26]) : void 0, import.meta.url), meta: { title: "标签管理", perm: "content:moderate" } },
+      { path: "alerts", name: "admin-alerts", component: () => __vitePreload(() => import("./AlertsView-DlmvXg88.js"), true ? __vite__mapDeps([27,1,3,2,28]) : void 0, import.meta.url), meta: { title: "告警", perm: "analytics:read" } },
+      { path: "video-audit", name: "admin-video-audit", component: () => __vitePreload(() => import("./VideoAuditView-DYDcGHAg.js"), true ? __vite__mapDeps([29,3,30]) : void 0, import.meta.url), meta: { title: "视频复核", perm: "video:read" } },
+      { path: "topics", name: "admin-topics", component: () => __vitePreload(() => import("./TopicReviewView-DB2WZf7x.js"), true ? __vite__mapDeps([31,32]) : void 0, import.meta.url), meta: { title: "辩题审核", perm: "topic:read" } },
+      { path: "audit", name: "admin-audit", component: () => __vitePreload(() => import("./AuditView-Exj_B5H2.js"), true ? __vite__mapDeps([33,3,2,34]) : void 0, import.meta.url), meta: { title: "处理记录", perm: "audit:read" } },
+      { path: "admins", name: "admin-admins", component: () => __vitePreload(() => import("./AdminsView-DYHSNWeF.js"), true ? __vite__mapDeps([35,36]) : void 0, import.meta.url), meta: { title: "管理员管理", perm: "admin:manage" } },
       // 参数管理（第一批 10 项）：与管理员管理同一档权限 —— 参数影响钱与功能开关，只给超管
-      { path: "config", name: "admin-config", component: () => __vitePreload(() => import("./ConfigView-dvb3YA1z.js"), true ? __vite__mapDeps([37,38]) : void 0, import.meta.url), meta: { title: "参数管理", perm: "admin:manage" } },
+      { path: "config", name: "admin-config", component: () => __vitePreload(() => import("./ConfigView-2BUIg8-J.js"), true ? __vite__mapDeps([37,38]) : void 0, import.meta.url), meta: { title: "参数管理", perm: "admin:manage" } },
       // 屏蔽词（W3）：审核员就能改（content:moderate），改完立即重建内存词表，不用重启
-      { path: "words", name: "admin-words", component: () => __vitePreload(() => import("./WordsView-BIoVb6d6.js"), true ? __vite__mapDeps([39,14,40]) : void 0, import.meta.url), meta: { title: "屏蔽词", perm: "content:moderate" } },
-      { path: "settings", name: "admin-settings", component: () => __vitePreload(() => import("./SettingsView-BWkM91py.js"), true ? __vite__mapDeps([41,42]) : void 0, import.meta.url), meta: { title: "设置" } }
+      { path: "words", name: "admin-words", component: () => __vitePreload(() => import("./WordsView-qCC4l4vf.js"), true ? __vite__mapDeps([39,14,40]) : void 0, import.meta.url), meta: { title: "屏蔽词", perm: "content:moderate" } },
+      { path: "settings", name: "admin-settings", component: () => __vitePreload(() => import("./SettingsView-CRYGhliz.js"), true ? __vite__mapDeps([41,42]) : void 0, import.meta.url), meta: { title: "设置" } }
     ]
   },
   // 兜底：未知路径回 /me（同样不能回落到旧页，否则等于把人赶走）
