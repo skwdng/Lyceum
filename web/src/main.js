@@ -2,6 +2,9 @@ import { createApp } from 'vue';
 import { createPinia } from 'pinia';
 import App from './App.vue';
 import router from './router.js';
+// tokens.css 必须**第一个**引入：皮肤（themes.css）只给值，语义 token 在这里定义。
+// 顺序有意义 —— 先 tokens 再基础样式再皮肤，后者才能覆盖前者的同名变量。
+import './assets/tokens.css';
 import './style.css';
 import './chat.css';       // 批 2 的聊天样式（旧 .soc-chat 那套）
 import './debate.css';     // 批 2 的辩论样式（对局舞台 / 选座位 / 复盘）

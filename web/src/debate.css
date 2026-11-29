@@ -7,34 +7,34 @@
  */
 
 /* ---------- 辩题卡 ---------- */
-.topic { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px; cursor: pointer; transition: 0.15s; }
-.topic:hover { border-color: #9db4f5; box-shadow: 0 8px 22px rgba(47, 91, 234, 0.1); transform: translateY(-2px); }
+.topic { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; cursor: pointer; transition: 0.15s; }
+.topic:hover { border-color: var(--accent-line); box-shadow: 0 8px 22px rgba(47, 91, 234, 0.1); transform: translateY(-2px); }
 .topic h3 { font-size: 14.5px; line-height: 1.5; margin-bottom: 9px; min-height: 44px; }
-.topic .meta { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--sub); margin-top: 10px; }
-.topic .go { color: var(--blue); font-weight: 600; }
+.topic .meta { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-top: 10px; }
+.topic .go { color: var(--accent); font-weight: 600; }
 
 /* ---------- 热辩榜小列表 ---------- */
 .hot { display: flex; flex-direction: column; gap: 6px; }
-.hitem { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 9px; background: #fbfaf7; cursor: pointer; }
-.hitem:hover { background: #fff; box-shadow: 0 4px 14px rgba(47, 91, 234, 0.08); }
+.hitem { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 9px; background: var(--panel-2); cursor: pointer; }
+.hitem:hover { background: var(--panel); box-shadow: 0 4px 14px rgba(47, 91, 234, 0.08); }
 .hitem .rk {
-  width: 22px; height: 22px; border-radius: 6px; background: #f1efe9; color: #6b7280;
+  width: 22px; height: 22px; border-radius: 6px; background: var(--track); color: var(--muted);
   font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
-.hitem.top1 .rk { background: #fff3d6; color: #b7791f; }
+.hitem.top1 .rk { background: var(--warn-weak); color: var(--warn); }
 .hitem .tt { flex: 1; min-width: 0; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hitem .sc { font: 12px ui-monospace, monospace; color: var(--blue); font-weight: 600; }
+.hitem .sc { font: 12px ui-monospace, monospace; color: var(--accent); font-weight: 600; }
 
 /* ---------- 席位条 ---------- */
-.strip { display: flex; gap: 6px; overflow-x: auto; padding: 10px; background: #fff; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 12px; }
-.sp { display: flex; gap: 6px; align-items: center; padding: 5px 9px; border-radius: 8px; background: #f6f4ef; flex-shrink: 0; border: 1px solid transparent; }
-.sp.me { background: var(--blue-w); border-color: #b9c9f7; }
-.sp.cur { box-shadow: 0 0 0 2px var(--blue) inset; }
-.sp .av { width: 22px; height: 22px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff; }
-.sp .av.a { background: var(--blue); }
-.sp .av.b { background: var(--org); }
+.strip { display: flex; gap: 6px; overflow-x: auto; padding: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 12px; }
+.sp { display: flex; gap: 6px; align-items: center; padding: 5px 9px; border-radius: 8px; background: var(--bg); flex-shrink: 0; border: 1px solid transparent; }
+.sp.me { background: var(--accent-weak); border-color: var(--accent-line); }
+.sp.cur { box-shadow: 0 0 0 2px var(--accent) inset; }
+.sp .av { width: 22px; height: 22px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: var(--text-inverse); }
+.sp .av.a { background: var(--accent); }
+.sp .av.b { background: var(--warn); }
 .sp .nm { font-size: 11.5px; font-weight: 600; line-height: 1.2; }
-.sp .rl { font-size: 10px; color: var(--sub); line-height: 1.2; }
+.sp .rl { font-size: 10px; color: var(--muted); line-height: 1.2; }
 
 /* ---------- 对局舞台 ---------- */
 .stage { display: grid; grid-template-columns: 1fr 288px; gap: 14px; align-items: stretch; }
@@ -62,7 +62,7 @@
 /* 漏洞卡不该被拉伸 */
 .stage > div:first-child > .card { flex: 0 0 auto; }
 .chat {
-  background: #fbfaf7;
+  background: var(--panel-2);
   border: 1px solid var(--line);
   border-radius: 12px;
   /* 高度交给外层 flex：聊天区吃掉剩余空间，输入框才会贴住页面底部。
@@ -79,65 +79,65 @@
   to { opacity: 1; transform: none; }
 }
 .msg.b { flex-direction: row-reverse; }
-.msg .ava { width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; font-weight: 700; }
-.msg .ava.a { background: var(--blue); }
-.msg .ava.b { background: var(--org); }
+.msg .ava { width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--text-inverse); font-size: 12px; font-weight: 700; }
+.msg .ava.a { background: var(--accent); }
+.msg .ava.b { background: var(--warn); }
 .msg .ava.me { background: #2a2f3a; }
 .msg .bd { max-width: 76%; }
 .msg.b .bd { text-align: right; }
-.msg .hd { font-size: 11px; color: var(--sub); margin-bottom: 3px; display: flex; gap: 6px; }
+.msg .hd { font-size: 11px; color: var(--muted); margin-bottom: 3px; display: flex; gap: 6px; }
 .msg.b .hd { justify-content: flex-end; }
-.msg .hd b { color: #3a4150; }
-.bub { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 9px 13px; font-size: 13.5px; line-height: 1.75; display: inline-block; text-align: left; white-space: pre-wrap; }
-.msg.me .bub { background: #2a2f3a; color: #fff; border-color: #2a2f3a; }
-.msg.b:not(.me) .bub { background: #fff8f2; border-color: #f3dfcc; }
-.bub .pending { color: #b9bec8; }
+.msg .hd b { color: var(--text-2); }
+.bub { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 9px 13px; font-size: 13.5px; line-height: 1.75; display: inline-block; text-align: left; white-space: pre-wrap; }
+.msg.me .bub { background: #2a2f3a; color: var(--text-inverse); border-color: #2a2f3a; }
+.msg.b:not(.me) .bub { background: var(--warn-weak); border-color: var(--warn); }
+.bub .pending { color: var(--muted-3); }
 /* FE-1：排队待打的发言不再整条隐藏，先给一个灰底占位气泡（打字机串行，它早晚会轮到） */
 .msg .bub.is-pending {
-  background: #f6f5f2; border-style: dashed; color: #b9bec8;
+  background: var(--panel-2); border-style: dashed; color: var(--muted-3);
   min-width: 42px; min-height: 20px; padding: 7px 12px;
 }
 .msg .bub.is-pending .pending { letter-spacing: 2px; }
-.msg.b:not(.me) .bub.is-pending { background: #faf6f1; border-color: #e3d9cc; }
+.msg.b:not(.me) .bub.is-pending { background: var(--panel-2); border-color: var(--warn); }
 .sys { text-align: center; margin: 9px 0 13px; }
-.sys span { font-size: 11.5px; color: var(--sub); background: #fff; border: 1px dashed var(--line); border-radius: 6px; padding: 4px 12px; }
+.sys span { font-size: 11.5px; color: var(--muted); background: var(--panel); border: 1px dashed var(--line); border-radius: 6px; padding: 4px 12px; }
 
 /* ---------- 输入区 ---------- */
-.composer { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 12px; }
-.composer .hint { font-size: 11.5px; color: var(--sub); margin-bottom: 8px; display: flex; justify-content: space-between; }
-.composer textarea { width: 100%; min-height: 66px; resize: vertical; border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; outline: none; background: #fcfbf8; }
-.composer textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(47, 91, 234, 0.1); }
-.waiting { text-align: center; padding: 14px; color: var(--sub); font-size: 13px; }
+.composer { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 12px; }
+.composer .hint { font-size: 11.5px; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; }
+.composer textarea { width: 100%; min-height: 66px; resize: vertical; border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; outline: none; background: var(--panel-3); }
+.composer textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(47, 91, 234, 0.1); }
+.waiting { text-align: center; padding: 14px; color: var(--muted); font-size: 13px; }
 
 /* ---------- 赛制进度 ---------- */
 .steps { font-size: 12px; max-height: 230px; overflow: auto; }
-.st { display: flex; gap: 8px; padding: 3px 0; color: #8a909c; }
+.st { display: flex; gap: 8px; padding: 3px 0; color: var(--muted); }
 .st .no { width: 16px; text-align: right; font-family: ui-monospace, monospace; font-size: 11px; }
-.st.done { color: #4a5568; }
-.st.cur { color: var(--blue); font-weight: 600; }
+.st.done { color: var(--text-2); }
+.st.cur { color: var(--accent); font-weight: 600; }
 
 /* ---------- 复盘 ---------- */
-.ev { background: #fbfaf7; border: 1px solid var(--line); border-radius: 10px; padding: 13px 15px; font-size: 13px; line-height: 1.85; margin-top: 14px; }
-.ev .k { color: var(--sub); font-size: 11.5px; margin-bottom: 2px; }
-.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--grn); display: inline-block; margin-right: 5px; }
+.ev { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 13px 15px; font-size: 13px; line-height: 1.85; margin-top: 14px; }
+.ev .k { color: var(--muted); font-size: 11.5px; margin-bottom: 2px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); display: inline-block; margin-right: 5px; }
 
 /* ---------- 选座位面板 ---------- */
 .panel h2 { font-size: 17px; margin-bottom: 6px; }
-.panel .desc { font-size: 12.5px; color: var(--sub); margin-bottom: 16px; }
+.panel .desc { font-size: 12.5px; color: var(--muted); margin-bottom: 16px; }
 .seats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .seat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
-.seat { border: 1px solid var(--line); border-radius: 9px; padding: 9px 6px; text-align: center; cursor: pointer; background: #fcfbf8; }
-.seat:hover { border-color: #9db4f5; }
-.seat.on { background: var(--blue-w); border-color: var(--blue); box-shadow: 0 0 0 2px rgba(47, 91, 234, 0.12); }
-.seat .k { font: 10.5px ui-monospace, monospace; color: var(--sub); }
+.seat { border: 1px solid var(--line); border-radius: 9px; padding: 9px 6px; text-align: center; cursor: pointer; background: var(--panel-3); }
+.seat:hover { border-color: var(--accent-line); }
+.seat.on { background: var(--accent-weak); border-color: var(--accent); box-shadow: 0 0 0 2px rgba(47, 91, 234, 0.12); }
+.seat .k { font: 10.5px ui-monospace, monospace; color: var(--muted); }
 .seat .r { font-size: 12.5px; font-weight: 600; }
-.seat .n { font-size: 10.5px; color: var(--sub); }
+.seat .n { font-size: 10.5px; color: var(--muted); }
 .presets { display: flex; gap: 7px; margin: 14px 0 2px; flex-wrap: wrap; }
-.preset { font-size: 12px; border: 1px solid var(--line); border-radius: 20px; padding: 4px 12px; color: var(--sub); }
-.preset:hover { border-color: var(--blue); color: var(--blue); }
-.preset.on { border-color: var(--blue); color: var(--blue); background: var(--blue-w); }
-.sum { margin-top: 14px; background: #fbfaf7; border: 1px dashed var(--line); border-radius: 9px; padding: 11px 13px; font-size: 12.5px; }
-.sum b { color: var(--blue); }
+.preset { font-size: 12px; border: 1px solid var(--line); border-radius: 20px; padding: 4px 12px; color: var(--muted); }
+.preset:hover { border-color: var(--accent); color: var(--accent); }
+.preset.on { border-color: var(--accent); color: var(--accent); background: var(--accent-weak); }
+.sum { margin-top: 14px; background: var(--panel-2); border: 1px dashed var(--line); border-radius: 9px; padding: 11px 13px; font-size: 12.5px; }
+.sum b { color: var(--accent); }
 
 /* 手机端：舞台单列 */
 @media (max-width: 860px) {

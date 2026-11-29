@@ -8,131 +8,79 @@
  * · 动效全部包在 prefers-reduced-motion 之外。
  * ============================================================ */
 
-/* ---------------- Tokens ---------------- */
+/* ---------------- Tokens ----------------
+ * 皮肤只给**值**，语义留在 tokens.css。
+ *
+ * 2026-11-29：以前这里只覆盖 --ink/--card 那 12 个基础色，组件里的硬编码
+ * （#1d2129 / #fff / #86909c …）压根不跟着变 —— 于是「皮肤换一半」。
+ * 现在四套皮肤都把语义 token 全部赋值；组件只写 var(--text)/var(--panel)… 。
+ * ⚠️ 基础色（--ink/--blue/--card …）的值一个字没动，只新增语义别名。
+ * -------------------------------------------------------------------------- */
 html[data-skin='chamber'] {
+  /* 基础色（原样保留） */
   --ink: #ece2d4; --sub: #a99a86; --line: #3a3029; --bg: #1b1714; --card: #241e19;
   --blue: #c9a227; --blue-w: #332a1c; --org: #b7791f; --org-w: #3a2c14;
   --grn: #7aa86a; --grn-w: #22301f; --red: #8c2f39; --red-w: #33161a;
+  /* 语义别名 */
+  --panel: var(--card); --panel-2: #2b241e; --panel-3: #241e19;
+  --panel-hover: #2f2721; --panel-on: #332a22;
+  --line-soft: rgba(255, 255, 255, 0.06); --line-strong: rgba(255, 255, 255, 0.28);
+  --track: rgba(255, 255, 255, 0.08);
+  --text: var(--ink); --text-2: var(--sub); --muted: var(--sub); --muted-3: rgba(236, 226, 212, 0.55);
+  --accent: var(--blue); --accent-weak: var(--blue-w); --accent-line: rgba(201, 162, 39, 0.45);
+  --accent-hover: #d8b23a; --accent-ring: rgba(201, 162, 39, 0.35);
+  /* 深色底上「语义色当文字」必须提亮：--red/--org 原值在 #241e19 上不到 3:1 */
+  --ok: #9ecf8b; --ok-weak: rgba(122, 168, 106, 0.16); --ok-ink: #9ecf8b;
+  --warn: #e2b25e; --warn-weak: rgba(183, 121, 31, 0.18); --warn-ink: #e2b25e;
+  --danger: #e88a93; --danger-weak: rgba(140, 47, 57, 0.28); --danger-ink: #e88a93;
+  --text-inverse: #ffffff; --text-on-accent: #241e19; --text-on-dark: #d6deeb;
+  --judge-1: #8aa4ff; --judge-2: #e88a93; --judge-3: #9ecf8b; --judge-4: #e2b25e;
 }
 html[data-skin='paper'] {
   --ink: #221d17; --sub: #7a6f60; --line: #e2d8c4; --bg: #f4eee2; --card: #fffdf6;
   --blue: #b93b2e; --blue-w: #f6e4dc; --org: #a8641c; --org-w: #f7ead9;
   --grn: #3f7a4f; --grn-w: #e7f2e7; --red: #b93b2e; --red-w: #f8e3df;
+  --panel: var(--card); --panel-2: #faf4e8; --panel-3: #fdf9f0;
+  --panel-hover: #f7efe1; --panel-on: #f0e6d5;
+  --line-soft: #f0e8d8; --line-strong: #b9a888;
+  --track: #eee3cf;
+  --text: var(--ink); --text-2: #5b5245; --muted: var(--sub); --muted-3: #8c8070;
+  --accent: var(--blue); --accent-weak: var(--blue-w); --accent-line: #e5b8ae;
+  --accent-hover: #8f2f24; --accent-ring: rgba(185, 59, 46, 0.30);
+  --ok: #3f7a4f; --ok-weak: var(--grn-w); --ok-ink: #2f5f3c;
+  --warn: #a8641c; --warn-weak: var(--org-w); --warn-ink: #8a4f14;
+  --danger: var(--red); --danger-weak: var(--red-w); --danger-ink: #a12e22;
+  --text-inverse: #ffffff; --text-on-accent: #ffffff; --text-on-dark: #d6deeb;
+  --judge-1: #b93b2e; --judge-2: #8f2f24; --judge-3: #3f7a4f; --judge-4: #a8641c;
 }
 html[data-skin='radio'] {
   --ink: #eef0fb; --sub: #9aa0c3; --line: rgba(255, 255, 255, 0.10); --bg: #0d0f1e; --card: #1c2038;
   --blue: #ffb347; --blue-w: rgba(255, 179, 71, 0.15); --org: #ffb347; --org-w: rgba(255, 179, 71, 0.12);
   --grn: #6ee7b7; --grn-w: rgba(110, 231, 183, 0.12); --red: #ff6b6b; --red-w: rgba(255, 107, 107, 0.12);
+  --panel: var(--card); --panel-2: #171a2e; --panel-3: #151728;
+  --panel-hover: #232847; --panel-on: #262b4a;
+  --line-soft: rgba(255, 255, 255, 0.08); --line-strong: rgba(255, 255, 255, 0.32);
+  --track: rgba(255, 255, 255, 0.08);
+  --text: var(--ink); --text-2: #b9bfdc; --muted: var(--sub); --muted-3: rgba(238, 240, 251, 0.55);
+  --accent: var(--blue); --accent-weak: var(--blue-w); --accent-line: rgba(255, 179, 71, 0.45);
+  --accent-hover: #ffc46a; --accent-ring: rgba(255, 179, 71, 0.32);
+  --ok: var(--grn); --ok-weak: var(--grn-w); --ok-ink: var(--grn);
+  --warn: var(--org); --warn-weak: var(--org-w); --warn-ink: #ffcf80;
+  --danger: var(--red); --danger-weak: var(--red-w); --danger-ink: var(--red);
+  --text-inverse: #ffffff; --text-on-accent: #231604; --text-on-dark: #d6deeb;
+  --judge-1: #8aa4ff; --judge-2: #ff9b9b; --judge-3: #6ee7b7; --judge-4: #ffcf80;
 }
 
-/* ---------------- 共用表层 ---------------- */
-html[data-skin] body { background: var(--bg); color: var(--ink); }
-
-html[data-skin] .sb { background: var(--card) !important; border-right-color: var(--line) !important; }
-html[data-skin] .logo .m { background: var(--blue); color: #fff; }
-html[data-skin] .logo b { color: var(--ink); }
-html[data-skin] .logo span,
-html[data-skin] .nav .g,
-html[data-skin] .sub,
-html[data-skin] .desc,
-html[data-skin] .empty { color: var(--sub) !important; }
-html[data-skin] .nav a { color: var(--sub); }
-html[data-skin] .nav a:hover { background: var(--blue-w); color: var(--ink); }
-html[data-skin] .nav a.on { background: var(--blue-w); color: var(--blue); }
-
-html[data-skin] .card,
-html[data-skin] .panel,
-html[data-skin] .auth-card,
-html[data-skin] .sum,
-html[data-skin] .codebox {
-  background: var(--card) !important;
-  border-color: var(--line) !important;
-  color: var(--ink) !important;
-}
-html[data-skin] .card b,
-html[data-skin] .card strong { color: var(--ink); }
-html[data-skin] .panel h2,
-html[data-skin] .card h2,
-html[data-skin] .card h3 { color: var(--ink); }
-
-html[data-skin] .btn {
-  white-space: nowrap;
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--ink);
-  border-radius: 10px;
-}
-html[data-skin] .btn:hover { background: var(--blue-w); }
-html[data-skin] .btn.primary { background: var(--blue) !important; color: #fff !important; border-color: transparent !important; }
-html[data-skin] .btn.primary:hover { filter: brightness(1.06); }
-html[data-skin] .btn.ghost { color: var(--sub); }
-
-html[data-skin] input, html[data-skin] textarea, html[data-skin] select {
-  background: var(--card);
-  border: 1px solid var(--line);
-  color: var(--ink);
-  border-radius: 10px;
-}
-html[data-skin] input::placeholder, html[data-skin] textarea::placeholder { color: var(--sub); }
-html[data-skin] table th { color: var(--sub); border-bottom-color: var(--line); }
-html[data-skin] table td { border-bottom-color: var(--line); }
-html[data-skin] .tag { background: var(--blue-w); color: var(--blue); }
-html[data-skin] .heatbar i, html[data-skin] .heatbar > i { background: var(--blue) !important; }
-
-html[data-skin] .chat .msg .bub,
-html[data-skin] .msg .bub {
-  background: var(--card) !important;
-  color: var(--ink) !important;
-  border: 1px solid var(--line) !important;
-}
-html[data-skin] .chat .msg.b .bub { background: var(--blue-w) !important; }
-html[data-skin] .composer { background: var(--card) !important; border-color: var(--line) !important; }
-/* 发言框在皮肤下也必须「看得出是输入区」：给底色 + 边框，别写透明 */
-html[data-skin] .composer textarea { background: var(--card) !important; border: 1.5px solid var(--line) !important; }
-html[data-skin] .strip .sp { background: var(--card); border-color: var(--line); color: var(--sub); }
-html[data-skin] .strip .sp.on, html[data-skin] .strip .sp.cur { border-color: var(--blue); color: var(--ink); }
-html[data-skin] .mask { background: rgba(0, 0, 0, 0.45); }
-html[data-skin] .chat {
-  background: var(--card) !important;
-  border-color: var(--line) !important;
-}
-html[data-skin] .strip {
-  background: var(--card) !important;
-  border-color: var(--line) !important;
-}
-html[data-skin] .topic,
-html[data-skin] .hitem {
-  background: var(--card) !important;
-  border-color: var(--line) !important;
-  color: var(--ink);
-}
-html[data-skin] .hitem:hover { background: var(--blue-w) !important; }
-html[data-skin] .sys span {
-  background: var(--card) !important;
-  border-color: var(--line) !important;
-  color: var(--sub);
-}
-html[data-skin] .plan { color: var(--sub); }
-html[data-skin] .plan .cur,
-html[data-skin] .plan b { color: var(--ink); }
-html[data-skin] .assist-hint {
-  background: var(--card) !important;
-  border-color: var(--line) !important;
-  color: var(--ink) !important;
-}
-html[data-skin] .assist-hint,
-html[data-skin] .assist-hint * { color: var(--ink) !important; }
-html[data-skin] .assist-hint:hover { background: var(--blue-w) !important; }
-html[data-skin] .assist-hint .basis,
-html[data-skin] .assist-hint .src,
-html[data-skin] .assist-hint .meta { color: var(--sub) !important; }
-html[data-skin] .seg {
-  background: var(--card) !important;
-  border-color: var(--line) !important;
-  color: var(--ink) !important;
-}
-html[data-skin] .segs-hd { color: var(--sub) !important; }
-html[data-skin] .sp.aux.on { background: var(--blue-w) !important; }
+/* ---------------- 共用表层（只剩「非配色」的东西）----------------
+ * 2026-11-29：原来这一整段是**补丁**：给 .card/.btn/input/table/.tag/.chat/.strip…
+ * 逐个 !important 覆写背景与颜色，本质是在给组件里的硬编码擦屁股。
+ * 组件现在全部走语义 token，这段只剩「body 底 + logo 主色块」两件事。
+ * -------------------------------------------------------------------------- */
+html[data-skin] body { background: var(--bg); color: var(--text); }
+html[data-skin] .logo .m { background: var(--accent); color: var(--logo-ink, var(--text-inverse)); }
+/* 深色皮肤的 logo 主色块是浅色（黄铜/琥珀），白字压不住 → 用深色字（4.5:1 以上） */
+html[data-skin='chamber'] { --logo-ink: #241e19; }
+html[data-skin='radio'] { --logo-ink: #231604; }
 
 /* ============================================================
  * A 庭辩现场：铜牌席位 + 稿纸 + 判词
@@ -185,7 +133,8 @@ html[data-skin='chamber'] .chat .msg .bub {
   box-shadow: inset 0 0 0 1px rgba(201, 162, 39, 0.10);
 }
 html[data-skin='chamber'] .btn.primary {
-  background: linear-gradient(180deg, #d9b239, #b3901f) !important;
+  background-color: #c9a227;
+  background-image: linear-gradient(180deg, #d9b239, #b3901f) !important;
   color: #1b1714 !important;
   border-radius: 3px !important;
   letter-spacing: 0.1em;
@@ -260,7 +209,7 @@ html[data-skin='paper'] .chat .msg .bub {
 }
 html[data-skin='paper'] .chat .msg.b .bub { transform: rotate(0.15deg); }
 html[data-skin='paper'] .btn.primary {
-  background: var(--blue) !important;
+  background-color: var(--accent) !important;
   color: #fff !important;
   border-radius: 3px !important;
   font-family: "Kaiti SC", "STKaiti", serif;
@@ -339,7 +288,8 @@ html[data-skin='radio'] .strip .sp.on {
   color: #fff;
 }
 html[data-skin='radio'] .btn.primary {
-  background: linear-gradient(180deg, #ffc46a, #f39a25) !important;
+  background-color: #f39a25;
+  background-image: linear-gradient(180deg, #ffc46a, #f39a25) !important;
   color: #231604 !important;
   box-shadow: 0 0 18px rgba(255, 179, 71, 0.35);
 }
