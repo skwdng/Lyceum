@@ -95,7 +95,7 @@ const center = computed(() => {
         <svg :width="box" :height="box" role="img" aria-label="环形图">
           <g :transform="`rotate(-90 ${cx} ${cy})`">
             <!-- 底环：没有数据段时也能看出形状 -->
-            <circle :cx="cx" :cy="cy" :r="R" fill="none" stroke="#F2F3F5" :stroke-width="16" />
+            <circle :cx="cx" :cy="cy" :r="R" fill="none" style="stroke: var(--line-soft)" :stroke-width="16" />
             <circle
               v-for="(s, i) in slices"
               :key="s.label + i"
@@ -148,20 +148,20 @@ const center = computed(() => {
 .ch-slice { cursor: pointer; transition: stroke-dasharray 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), stroke-width 0.15s, opacity 0.15s; }
 .ch-slice.dim { opacity: 0.45; }
 .ch-donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
-.ch-donut-value { font-size: 22px; font-weight: 700; color: #1D2129; line-height: 1.2; }
-.ch-donut-label { font-size: 12px; color: #4E5969; margin-top: 2px; }
-.ch-donut-sub { font-size: 11px; color: #A8ADB8; margin-top: 1px; }
+.ch-donut-value { font-size: 22px; font-weight: 700; color: var(--text); line-height: 1.2; }
+.ch-donut-label { font-size: 12px; color: var(--text-2); margin-top: 2px; }
+.ch-donut-sub { font-size: 11px; color: var(--muted-3); margin-top: 1px; }
 .ch-donut-legend { list-style: none; margin: 0; padding: 0; flex: 1; min-width: 180px; }
 .ch-donut-legend li {
-  display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #4E5969;
+  display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-2);
   padding: 5px 8px; border-radius: 7px; cursor: pointer;
 }
-.ch-donut-legend li.on { background: #F7F8FA; }
+.ch-donut-legend li.on { background: var(--panel-hover); }
 .ch-donut-legend i { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
 .ch-donut-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ch-donut-pct { color: #A8ADB8; width: 48px; text-align: right; }
+.ch-donut-pct { color: var(--muted-3); width: 48px; text-align: right; }
 .ch-empty {
   display: flex; align-items: center; justify-content: center; width: 100%;
-  color: #A8ADB8; font-size: 12.5px; background: #FAFBFC; border-radius: 8px;
+  color: var(--muted-3); font-size: 12.5px; background: var(--panel-3); border-radius: 8px;
 }
 </style>

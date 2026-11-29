@@ -123,7 +123,7 @@ watch(matchId, (v, old) => {
 
 <template>
   <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px">
-    <a style="font-size: 13px; color: #165dff; cursor: pointer" @click="back">← 辩论记录</a>
+    <a style="font-size: 13px; color: var(--accent); cursor: pointer" @click="back">← 辩论记录</a>
   </div>
 
   <div v-if="loading" class="card"><div class="empty">加载中…</div></div>
@@ -135,13 +135,13 @@ watch(matchId, (v, old) => {
       <div style="font-size: 18px; font-weight: 600; line-height: 1.5">
         {{ (match && match.topic_title) || '（无辩题）' }}
       </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 18px; margin-top: 12px; font-size: 13px; color: #4e5969">
-        <span>结束时间 <b style="color: #1d2129">{{ endedAt }}</b></span>
-        <span>我方席位 <b class="mono" style="color: #1d2129">{{ mySeats.length ? mySeats.join('、') : '—' }}</b></span>
+      <div style="display: flex; flex-wrap: wrap; gap: 18px; margin-top: 12px; font-size: 13px; color: var(--text-2)">
+        <span>结束时间 <b style="color: var(--text)">{{ endedAt }}</b></span>
+        <span>我方席位 <b class="mono" style="color: var(--text)">{{ mySeats.length ? mySeats.join('、') : '—' }}</b></span>
         <span>
-          得分 <b style="color: #1d2129; font-size: 16px">{{ scoreTotal }}</b>
+          得分 <b style="color: var(--text); font-size: 16px">{{ scoreTotal }}</b>
           <!-- 必须写明白：列表页那个分是落库快照，这里是按当前口径重算的 -->
-          <span style="color: #8a909c; font-size: 12px; margin-left: 6px">按当前评分口径重算</span>
+          <span style="color: var(--muted); font-size: 12px; margin-left: 6px">按当前评分口径重算</span>
         </span>
       </div>
     </div>
@@ -150,7 +150,7 @@ watch(matchId, (v, old) => {
     <div class="card">
       <div style="font-size: 14px; font-weight: 600; margin-bottom: 12px">
         整场逐句
-        <span style="color: #8a909c; font-size: 12.5px; font-weight: 400">（{{ turns.length }} 句）</span>
+        <span style="color: var(--muted); font-size: 12.5px; font-weight: 400">（{{ turns.length }} 句）</span>
       </div>
 
       <div v-if="!turns.length" class="empty">这一场没有逐句记录</div>
@@ -160,19 +160,19 @@ watch(matchId, (v, old) => {
           v-for="(t, i) in turns"
           :key="i"
           style="padding: 12px 0"
-          :style="{ borderTop: i === 0 ? 'none' : '1px solid #f2f3f5' }"
+          :style="{ borderTop: i === 0 ? 'none' : '1px solid var(--line-soft)' }"
         >
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12.5px; color: #86909c">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted)">
             <span class="mono">第 {{ t.step }} 步</span>
-            <span v-if="t.seg" style="color: #4e5969">{{ t.seg }}</span>
-            <b :style="{ color: seatLabel(t).mine ? '#165dff' : '#1d2129', fontWeight: 600 }">{{ seatLabel(t).text }}</b>
+            <span v-if="t.seg" style="color: var(--text-2)">{{ t.seg }}</span>
+            <b :style="{ color: seatLabel(t).mine ? 'var(--accent)' : 'var(--text)', fontWeight: 600 }">{{ seatLabel(t).text }}</b>
             <span v-if="seatLabel(t).ai" class="ai-badge" :title="seatLabel(t).aiReason || 'AI 代打'">AI</span>
-            <span v-if="statusNote(t)" style="color: #c9cdd4">{{ statusNote(t) }}</span>
-            <span style="color: #c9cdd4">{{ fmtTime(t.created_at) }}</span>
+            <span v-if="statusNote(t)" style="color: var(--muted-3)">{{ statusNote(t) }}</span>
+            <span style="color: var(--muted-3)">{{ fmtTime(t.created_at) }}</span>
           </div>
           <div
             class="rec-turn-body"
-            :style="{ color: statusNote(t) ? '#a9aeb8' : '#1d2129' }"
+            :style="{ color: statusNote(t) ? 'var(--muted-3)' : 'var(--text)' }"
           >{{ t.content }}</div>
         </div>
       </div>

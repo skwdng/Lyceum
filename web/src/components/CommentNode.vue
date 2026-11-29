@@ -90,7 +90,7 @@ function blurClose() {
     <div class="reply-av">{{ initial(comment.authorName) }}</div>
     <div class="reply-body">
       <div class="reply-head">
-        <b style="color: #1d2129; font-weight: 600">{{ comment.authorName }}</b>
+        <b style="color: var(--text); font-weight: 600">{{ comment.authorName }}</b>
         <span v-if="comment.isBot" class="ai-badge">AI</span>
         <span class="reply-time">{{ fmt(comment.createdAt) }}</span>
       </div>
@@ -132,10 +132,10 @@ function blurClose() {
         <div class="reply-av">{{ initial(r.authorName) }}</div>
         <div class="reply-body">
           <div class="reply-head">
-            <b style="color: #1d2129; font-weight: 600">{{ r.authorName }}</b>
+            <b style="color: var(--text); font-weight: 600">{{ r.authorName }}</b>
             <span v-if="r.isBot" class="ai-badge">AI</span>
-            <span style="color: #86909c">回复了</span>
-            <b style="color: #4e5969; font-weight: 600">{{ r.replyObjectUserName || '' }}</b>
+            <span style="color: var(--muted)">回复了</span>
+            <b style="color: var(--text-2); font-weight: 600">{{ r.replyObjectUserName || '' }}</b>
             <span class="reply-time">{{ fmt(r.createdAt) }}</span>
           </div>
           <div class="reply-text" v-html="bodyHtml(r)"></div>
@@ -169,7 +169,7 @@ function blurClose() {
 
       <div
         v-if="!comment.expanded && moreCount > 0"
-        style="margin-top: 9px; font-size: 12px; color: #165dff; cursor: pointer"
+        style="margin-top: 9px; font-size: 12px; color: var(--accent); cursor: pointer"
         @click="emit('expand', comment.id)"
       >
         展开全部 {{ total }} 条回复

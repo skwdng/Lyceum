@@ -259,7 +259,7 @@ function onSaved(info) {
     <!-- 禁言黄条 -->
     <div
       v-if="ban && ban.banned"
-      style="display: flex; align-items: center; gap: 10px; background: #fff7e8; border: 1px solid #ffe4ba; color: #b8740a; border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: 13px"
+      style="display: flex; align-items: center; gap: 10px; background: var(--warn-weak); border: 1px solid var(--warn); color: var(--warn-ink); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: 13px"
     >
       <b>你已被禁言</b>
       <span>至 {{ ban.until ? new Date(ban.until).toLocaleString() : '' }}{{ ban.reason ? ' · 原因：' + ban.reason : '' }}</span>
@@ -286,7 +286,7 @@ function onSaved(info) {
         <div class="ccard" style="padding: 14px 16px; margin-bottom: 14px">
           <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center">
             <div class="sbox">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#86909C" stroke-width="2" stroke-linecap="round">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" style="stroke: var(--muted)" stroke-width="2" stroke-linecap="round">
                 <circle cx="11" cy="11" r="7" /><path d="M20 20l-3.6-3.6" />
               </svg>
               <input v-model="q" placeholder="搜索帖子标题…">
@@ -305,7 +305,7 @@ function onSaved(info) {
             </div>
           </div>
 
-          <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 12px; padding-top: 12px; border-top: 1px dashed #f2f3f5">
+          <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line-soft)">
             <div class="tabs">
               <button
                 v-for="s in CM_SORTS"
@@ -324,7 +324,7 @@ function onSaved(info) {
               <option value="">全部辩题</option>
               <option v-for="t in meta.topics" :key="t.id" :value="String(t.id)">{{ t.title }}</option>
             </select>
-            <span style="font-size: 12.5px; color: #86909c">共 {{ total }} 篇</span>
+            <span style="font-size: 12.5px; color: var(--muted)">共 {{ total }} 篇</span>
             <div style="display: flex; gap: 7px; flex-wrap: wrap; align-items: center">
               <span v-for="c in chips" :key="c[0]" class="fchip">
                 <b>{{ c[1] }}</b><i @click="removeFilter(c[0])">✕</i>
@@ -334,7 +334,7 @@ function onSaved(info) {
           </div>
         </div>
 
-        <div v-if="loading" class="ccard" style="padding: 48px; text-align: center; color: #86909c">正在加载…</div>
+        <div v-if="loading" class="ccard" style="padding: 48px; text-align: center; color: var(--muted)">正在加载…</div>
         <template v-else-if="posts.length">
           <CommunityPostCard v-for="p in posts" :key="p.id" :post="p" :q="q" @open="openPost" @tag="setTag" />
         </template>
@@ -355,13 +355,13 @@ function onSaved(info) {
         <div class="ccard" style="padding: 16px 18px; margin-bottom: 14px">
           <div style="font-size: 13px; font-weight: 600; margin-bottom: 12px">社区概览</div>
           <div class="cm-stat"><span>帖子总数</span><b>{{ total }}</b></div>
-          <div class="cm-stat"><span>本页今日新增</span><b style="color: #00b42a">＋{{ todayNew }}</b></div>
-          <div class="cm-stat"><span>本页浏览合计</span><b style="color: #165dff">{{ viewsSum }}</b></div>
+          <div class="cm-stat"><span>本页今日新增</span><b style="color: var(--ok)">＋{{ todayNew }}</b></div>
+          <div class="cm-stat"><span>本页浏览合计</span><b style="color: var(--accent)">{{ viewsSum }}</b></div>
         </div>
 
         <div class="ccard" style="padding: 16px 18px; margin-bottom: 14px">
           <div style="font-size: 13px; font-weight: 600; margin-bottom: 11px">
-            热门辩题 <span style="font-size: 11.5px; color: #a9aeb8; font-weight: 400">点击筛选</span>
+            热门辩题 <span style="font-size: 11.5px; color: var(--muted-3); font-weight: 400">点击筛选</span>
           </div>
           <div>
             <template v-if="hotTopicIds.length">
@@ -375,13 +375,13 @@ function onSaved(info) {
                 {{ topicName(id) || id }}
               </span>
             </template>
-            <span v-else style="font-size: 12.5px; color: #a9aeb8">当前列表没有关联辩题的帖子</span>
+            <span v-else style="font-size: 12.5px; color: var(--muted-3)">当前列表没有关联辩题的帖子</span>
           </div>
         </div>
 
         <div class="ccard" style="padding: 16px 18px">
           <div style="font-size: 13px; font-weight: 600; margin-bottom: 10px">发帖须知</div>
-          <div style="font-size: 12.5px; color: #86909c; line-height: 1.85">
+          <div style="font-size: 12.5px; color: var(--muted); line-height: 1.85">
             只显示昵称，不显示段位 / 积分 / 场次。<br>
             搜索只匹配标题。<br>
             正文支持 Markdown，图片只能用外链。<br>

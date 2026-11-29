@@ -8,7 +8,8 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 
 /** 默认调色板：与 style.css 的 --blue/--grn/--org/--red 同色系，看起来是同一个产品。 */
-export const PALETTE = ['#165DFF', '#00B42A', '#FF7D00', '#F53F3F', '#722ED1', '#0FC6C2', '#F7BA1E', '#86909C'];
+// 2026-11-29：调色板走语义 token（原来是字面色值，深色皮肤下整块发白）
+export const PALETTE = ['var(--accent)', 'var(--ok)', 'var(--warn)', 'var(--danger)', 'var(--judge-1)', 'var(--accent-line)', 'var(--warn)', 'var(--muted)'];
 
 /**
  * y 轴刻度：返回 { max, step, count }，步长取 1/2/5 × 10^n。

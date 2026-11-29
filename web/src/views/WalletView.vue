@@ -118,10 +118,10 @@ async function testLlm() {
       <div class="card">
         <div style="margin: 4px 0 6px">
           <div class="big" style="font-size: 34px">¥{{ money(info.balanceCents) }}</div>
-          <div style="font-size: 12px; color: #8a909c">当前余额</div>
+          <div style="font-size: 12px; color: var(--muted)">当前余额</div>
         </div>
 
-        <div class="card" style="margin-top: 10px; padding: 12px; background: #fbfcf8">
+        <div class="card" style="margin-top: 10px; padding: 12px; background: var(--panel-3)">
           <div class="kv"><span>一场费用</span><b>约 ¥{{ money(info.estimateCents) }}</b></div>
           <div class="kv"><span>模型成本</span><b>{{ info.centsPer1kTokens || 0 }} 分 / 千 token（按实际用量）</b></div>
           <div class="kv"><span>服务费</span><b>{{ info.serviceFeeCents || 0 }} 分 / 场</b></div>
@@ -149,7 +149,7 @@ async function testLlm() {
           <template v-else-if="tx.length">
             <div v-for="(x, i) in tx" :key="i" class="kv" style="font-size: 12px">
               <span>{{ x.note || x.kind }}</span>
-              <b :style="{ color: x.amount_cents >= 0 ? '#0E9F6E' : '#C0392B' }">
+              <b :style="{ color: x.amount_cents >= 0 ? 'var(--ok)' : 'var(--danger)' }">
                 {{ x.amount_cents >= 0 ? '+' : '' }}{{ money(x.amount_cents) }} 元
               </b>
             </div>
@@ -162,9 +162,9 @@ async function testLlm() {
     <div class="card" style="align-self: start">
       <div class="row" style="justify-content: space-between; align-items: center">
         <b style="font-size: 12.5px">用自己的 API</b>
-        <span style="font-size: 11.5px; color: #8a909c">{{ llm.state }}</span>
+        <span style="font-size: 11.5px; color: var(--muted)">{{ llm.state }}</span>
       </div>
-      <div style="font-size: 11.5px; color: #a8adb8; margin: 4px 0 10px">
+      <div style="font-size: 11.5px; color: var(--muted-3); margin: 4px 0 10px">
         填自己的 key 或本地模型地址跑对局：完全免费，平台一分不收。
       </div>
 
@@ -186,7 +186,7 @@ async function testLlm() {
         <button class="btn sm ghost" @click="saveLlm(false)">停用</button>
         <button class="btn sm ghost" @click="testLlm">测试连通</button>
       </div>
-      <div v-if="llm.msg" style="font-size: 11.5px; margin-top: 8px; color: #8a909c">{{ llm.msg }}</div>
+      <div v-if="llm.msg" style="font-size: 11.5px; margin-top: 8px; color: var(--muted)">{{ llm.msg }}</div>
     </div>
   </div>
 

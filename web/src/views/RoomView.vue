@@ -424,7 +424,7 @@ function roleTag(s) {
     <div class="grid g3" style="max-width: 1000px">
       <div class="card">
         <b style="font-size: 13px">① 创建房间</b>
-        <p style="font-size: 12px; color: #8a909c; margin: 8px 0 10px">随机抽一道题，选一个位置坐下（房主免准备，空位由 AI 补）。</p>
+        <p style="font-size: 12px; color: var(--muted); margin: 8px 0 10px">随机抽一道题，选一个位置坐下（房主免准备，空位由 AI 补）。</p>
         <div class="row" style="flex-wrap: wrap; gap: 6px; margin-bottom: 10px">
           <button
             v-for="s in HOST_SEATS"
@@ -486,13 +486,13 @@ function roleTag(s) {
 
       <div class="card">
         <b style="font-size: 13px">③ 公开房间</b>
-        <div style="font-size: 12.5px; color: #4a5568; line-height: 2; margin-top: 8px">
+        <div style="font-size: 12.5px; color: var(--text-2); line-height: 2; margin-top: 8px">
           <div v-for="x in rooms" :key="x.code" class="row" style="justify-content: space-between">
             <span class="mono">{{ x.code }}</span>
             <span style="flex: 1; margin: 0 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">
               {{ x.topic_title }}
             </span>
-            <a style="color: #2f5bea; cursor: pointer" @click="doJoin(x.code)">加入</a>
+            <a style="color: var(--accent); cursor: pointer" @click="doJoin(x.code)">加入</a>
           </div>
           <div v-if="!rooms.length" class="empty">现在没有公开房间</div>
         </div>
@@ -526,11 +526,11 @@ function roleTag(s) {
     <div
       v-if="canContinue"
       class="card"
-      style="margin-bottom: 12px; border-color: #d6e0ff; background: #fbfcfe; display: flex; align-items: center; gap: 12px; flex-wrap: wrap"
+      style="margin-bottom: 12px; border-color: var(--line); background: var(--panel-3); display: flex; align-items: center; gap: 12px; flex-wrap: wrap"
     >
       <div style="flex: 1; min-width: 200px">
         <b style="font-size: 12.5px">这一场还能接着打</b>
-        <div style="font-size: 11.5px; color: #8a909c; margin-top: 3px">
+        <div style="font-size: 11.5px; color: var(--muted); margin-top: 3px">
           房间已开局 · 你坐 {{ mySeat }} · 继续后其余席位自动由 AI 补齐
         </div>
       </div>
@@ -544,13 +544,13 @@ function roleTag(s) {
         <b style="font-size: 12.5px">房间号</b>
         <span
           class="mono"
-          style="font-size: 16px; letter-spacing: 2px; color: #2f5bea; background: #edf1fe; border-radius: 7px; padding: 3px 10px"
+          style="font-size: 16px; letter-spacing: 2px; color: var(--accent); background: var(--accent-weak); border-radius: 7px; padding: 3px 10px"
         >
           {{ roomCode }}
         </span>
         <button class="btn sm ghost" @click="openShare(true)">复制邀请链接</button>
       </div>
-      <div style="margin-top: 6px; font-size: 11.5px; color: #8a909c">
+      <div style="margin-top: 6px; font-size: 11.5px; color: var(--muted)">
         队友点邀请链接进来后，会先看到空位面板，自己选一席坐下
       </div>
     </div>
@@ -558,8 +558,8 @@ function roleTag(s) {
     <!-- 多人房的计费口径：整场记在房主名下（后端 payer_user_id = 房主），档位取房间设置，默认 PRO -->
     <div class="card" style="margin-bottom: 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
       <b style="font-size: 12.5px">费用</b>
-      <span style="font-size: 12.5px; color: #4a5568">本场费用由房主承担 · 档位 高级版({{ roomTier }})</span>
-      <span style="font-size: 11.5px; color: #8a909c">
+      <span style="font-size: 12.5px; color: var(--text-2)">本场费用由房主承担 · 档位 高级版({{ roomTier }})</span>
+      <span style="font-size: 11.5px; color: var(--muted)">
         其余席位不扣费；账单记在房主名下{{ room && room.isHost ? '（你是房主）' : '' }}
       </span>
     </div>
@@ -598,7 +598,7 @@ function roleTag(s) {
                 <span v-if="s.seat_key === mySeat" class="tag">你</span>
               </template>
               <template v-else-if="s.occupant === 'AI'">AI</template>
-              <span v-else style="color: #a8adb8">空位（开局补 AI）</span>
+              <span v-else style="color: var(--muted-3)">空位（开局补 AI）</span>
             </td>
             <td>
               <span v-if="s.occupant === 'AI'" class="tag g">就绪</span>
@@ -688,35 +688,35 @@ function roleTag(s) {
 .peek { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
 .peek-hd {
   display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
-  font-size: 12.5px; color: var(--ink); margin-bottom: 8px;
+  font-size: 12.5px; color: var(--text); margin-bottom: 8px;
 }
-.peek-hd .mono { font-size: 11.5px; color: var(--sub); }
+.peek-hd .mono { font-size: 11.5px; color: var(--muted); }
 .peek-mine {
-  font-size: 12.5px; color: var(--ink);
-  background: var(--blue-w); border-radius: 10px;
+  font-size: 12.5px; color: var(--text);
+  background: var(--accent-weak); border-radius: 10px;
   padding: 8px 10px; margin-bottom: 8px;
 }
 .seatgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .seatcard {
   display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
   min-height: 64px; padding: 8px 10px; text-align: left;
-  border: 1px solid var(--line); border-radius: 12px; background: var(--card);
-  color: var(--ink); font: inherit; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--panel);
+  color: var(--text); font: inherit; cursor: pointer;
 }
-.seatcard:hover:not(:disabled) { border-color: var(--accent, var(--blue)); background: var(--blue-w); }
+.seatcard:hover:not(:disabled) { border-color: var(--accent, var(--accent)); background: var(--accent-weak); }
 .seatcard:disabled { cursor: not-allowed; opacity: 0.72; }
 .seatcard.taken { background: var(--bg); }
-.seatcard.mine { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue) inset; }
+.seatcard.mine { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
 .seatcard .sk { font-size: 13px; font-weight: 700; }
-.seatcard .sr { font-size: 11px; color: var(--sub); }
-.seatcard .so { font-size: 11.5px; color: var(--sub); }
-.seatcard.ai .so { color: var(--org); }
-.peek-tip { margin-top: 8px; font-size: 11.5px; color: var(--sub); }
-.peek-err { margin-top: 10px; font-size: 12px; color: var(--danger, #c0392b); }
+.seatcard .sr { font-size: 11px; color: var(--muted); }
+.seatcard .so { font-size: 11.5px; color: var(--muted); }
+.seatcard.ai .so { color: var(--warn); }
+.peek-tip { margin-top: 8px; font-size: 11.5px; color: var(--muted); }
+.peek-err { margin-top: 10px; font-size: 12px; color: var(--danger, var(--danger)); }
 
 /* 分享弹层 */
 .sh-box {
-  background: var(--card); border-radius: 16px; padding: 18px;
+  background: var(--panel); border-radius: 16px; padding: 18px;
   width: min(520px, 100%); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2);
 }
 .sh-row {
@@ -724,13 +724,13 @@ function roleTag(s) {
   border: 1px solid var(--line); border-radius: 12px;
   padding: 8px 10px; margin-bottom: 8px;
 }
-.sh-k { flex: 0 0 64px; font-size: 12px; color: var(--sub); }
+.sh-k { flex: 0 0 64px; font-size: 12px; color: var(--muted); }
 .sh-v {
-  flex: 1; min-width: 0; font-size: 12.5px; color: var(--ink);
+  flex: 1; min-width: 0; font-size: 12.5px; color: var(--text);
   word-break: break-all;
 }
-.sh-err { font-size: 11.5px; color: var(--org); margin-top: 4px; }
-.sh-tip { font-size: 11.5px; color: var(--sub); margin-top: 10px; }
+.sh-err { font-size: 11.5px; color: var(--warn); margin-top: 4px; }
+.sh-tip { font-size: 11.5px; color: var(--muted); margin-top: 10px; }
 
 @media (max-width: 860px) {
   .seatgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

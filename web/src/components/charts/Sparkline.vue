@@ -79,8 +79,8 @@ const trendUp = computed(() => {
         :cx="geometry.last.x"
         :cy="geometry.last.y"
         r="2.6"
-        :fill="trendUp ? '#00B42A' : '#F53F3F'"
-        stroke="#fff"
+        :style="{ fill: trendUp ? 'var(--ok)' : 'var(--danger)' }"
+        style="stroke: var(--panel)"
         stroke-width="1"
       />
     </svg>
@@ -92,5 +92,5 @@ const trendUp = computed(() => {
 .ch-spark svg { display: block; }
 .ch-spark-path { stroke-dasharray: 2000; stroke-dashoffset: 2000; animation: ch-spark-draw 0.8s ease-out forwards; }
 @keyframes ch-spark-draw { to { stroke-dashoffset: 0; } }
-.ch-spark-empty { font-size: 12.5px; color: #A8ADB8; line-height: 1; }
+.ch-spark-empty { font-size: 12.5px; color: var(--muted-3); line-height: 1; }
 </style>

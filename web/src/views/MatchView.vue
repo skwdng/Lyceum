@@ -181,10 +181,10 @@ const cdText = computed(() => {
   return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
 });
 const cdColor = computed(() => {
-  if (debate.unlimited) return '#0E9F6E';
-  if (debate.remaining <= 30) return '#C0392B';
-  if (debate.remaining <= 60) return '#C2671E';
-  return '#6B7280';
+  if (debate.unlimited) return 'var(--ok)';
+  if (debate.remaining <= 30) return 'var(--danger)';
+  if (debate.remaining <= 60) return 'var(--warn)';
+  return 'var(--muted)';
 });
 
 /* ==================== 辅助库（原「论据卡」） ====================
@@ -806,7 +806,7 @@ const verdictOf = (t) => (t.typing ? '' : '');
             <div
               v-for="(c, i) in debate.brief.case || []"
               :key="i"
-              style="font-size: 12.5px; margin: 4px 0; padding-left: 10px; border-left: 2px solid #E6E3DC"
+              style="font-size: 12.5px; margin: 4px 0; padding-left: 10px; border-left: 2px solid var(--line)"
             >
               {{ c }}
             </div>
@@ -827,16 +827,16 @@ const verdictOf = (t) => (t.typing ? '' : '');
             <div
               v-for="(c, i) in debate.brief.evidence || []"
               :key="i"
-              style="border: 1px solid #efede6; border-radius: 8px; padding: 7px 9px; margin-bottom: 6px; cursor: pointer"
+              style="border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; margin-bottom: 6px; cursor: pointer"
               @click="insertCard(c)"
             >
               <div style="font-size: 11.5px; line-height: 1.6">{{ c.claim }}</div>
-              <div style="font-size: 10.5px; color: #a8adb8; margin-top: 2px">{{ c.source }} {{ c.year || '' }}</div>
+              <div style="font-size: 10.5px; color: var(--muted-3); margin-top: 2px">{{ c.source }} {{ c.year || '' }}</div>
             </div>
             <div v-if="!(debate.brief.evidence || []).length" class="empty">这道题暂无卡片</div>
           </div>
 
-          <div style="font-size: 11.5px; color: #a8adb8; margin-top: 10px">
+          <div style="font-size: 11.5px; color: var(--muted-3); margin-top: 10px">
             材料只给结构，句子还是你自己组织——照抄会被抓漏洞。
           </div>
         </template>
@@ -917,7 +917,7 @@ const verdictOf = (t) => (t.typing ? '' : '');
         <div
           v-if="flawReady"
           class="card"
-          style="margin-top: 12px; border-color: #e3c08a; background: #fff9f0"
+          style="margin-top: 12px; border-color: var(--warn); background: var(--warn-weak)"
         >
           <div class="row" style="justify-content: space-between">
             <b style="font-size: 12.5px">对方那句有逻辑问题 —— 你抓到了吗？<span v-if="flawTarget" class="tag" style="margin-left:8px">{{ flawTarget }}</span></b>
@@ -932,7 +932,7 @@ const verdictOf = (t) => (t.typing ? '' : '');
             >
               {{ o }}
             </button>
-            <button class="btn sm ghost" style="color: #a8adb8" @click="debate.flawOffer = null">跳过</button>
+            <button class="btn sm ghost" style="color: var(--muted-3)" @click="debate.flawOffer = null">跳过</button>
           </div>
         </div>
 
@@ -1030,11 +1030,11 @@ const verdictOf = (t) => (t.typing ? '' : '');
           ></textarea>
           <div class="count">
             <span :class="{ warn: totalLen > MAX_DRAFT }">{{ totalLen }} / {{ MAX_DRAFT }} 字</span>
-            <span v-if="totalLen > MAX_DRAFT" style="color: #C0392B">超出上限，结束发言时会截断</span>
+            <span v-if="totalLen > MAX_DRAFT" style="color: var(--danger)">超出上限，结束发言时会截断</span>
           </div>
 
           <div class="row composer-acts" style="margin-top: 8px">
-            <span class="tools-d" style="font-size: 11.5px; color: #a8adb8">
+            <span class="tools-d" style="font-size: 11.5px; color: var(--muted-3)">
               {{ debate.waiting ? (debate.extendUsed ? '已自动续命 ' + debate.extendUsed + ' 次' : '打字时会自动续时') : '先写好，轮到你就能结束发言' }}
             </span>
             <button
@@ -1074,7 +1074,7 @@ const verdictOf = (t) => (t.typing ? '' : '');
         <div class="card">
           <div class="row" style="justify-content: space-between; margin-bottom: 8px">
             <b style="font-size: 12.5px">赛制进度</b>
-            <span style="font-size: 11.5px; color: #8a909c">{{ debate.stepNo }}/{{ debate.totalSteps }}</span>
+            <span style="font-size: 11.5px; color: var(--muted)">{{ debate.stepNo }}/{{ debate.totalSteps }}</span>
           </div>
           <div class="steps">
             <div
@@ -1102,7 +1102,7 @@ const verdictOf = (t) => (t.typing ? '' : '');
               </button>
             </span>
           </div>
-          <div style="font-size: 11.5px; color: #8a909c; margin-bottom: 8px">
+          <div style="font-size: 11.5px; color: var(--muted); margin-bottom: 8px">
             点一条提示插入发言框；标「需核实」的来源请自己查证再用。
           </div>
 
@@ -1198,7 +1198,7 @@ const verdictOf = (t) => (t.typing ? '' : '');
 
           <template v-else-if="sheet === 'assist'">
             <div class="row" style="justify-content: space-between; margin-bottom: 8px">
-              <span style="font-size: 12px; color: #8a909c">
+              <span style="font-size: 12px; color: var(--muted)">
                 辅助 · AI 席位{{ assistGeneratedBy ? ' · ' + (assistGeneratedBy === 'ai' ? 'AI 生成' : '规则生成') : '' }}
               </span>
               <button class="btn sm ghost" :disabled="assistBusy" @click="loadAssist(true)">
@@ -1293,7 +1293,7 @@ const verdictOf = (t) => (t.typing ? '' : '');
   width: min(520px, 100%);
   max-height: 80vh;
   overflow-y: auto;
-  background: var(--card);
+  background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 16px 16px 14px;
@@ -1303,17 +1303,17 @@ const verdictOf = (t) => (t.typing ? '' : '');
 .check-av {
   flex: 0 0 36px;
   width: 36px; height: 36px; border-radius: 11px;
-  background: var(--org-w);
-  color: var(--org);
+  background: var(--warn-weak);
+  color: var(--warn);
   display: flex; align-items: center; justify-content: center;
   font-size: 14px; font-weight: 800;
 }
 .check-who { flex: 1; min-width: 0; }
-.check-who b { font-size: 14px; color: var(--ink); }
-.check-sub { font-size: 11.5px; color: var(--sub); margin-top: 2px; }
+.check-who b { font-size: 14px; color: var(--text); }
+.check-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
 .check-x {
   width: 44px; height: 44px; border-radius: 12px;
-  color: var(--sub); font-size: 15px;
+  color: var(--muted); font-size: 15px;
 }
 .check-list { list-style: none; margin: 12px 0 0; padding: 0; }
 .check-item {
@@ -1321,18 +1321,18 @@ const verdictOf = (t) => (t.typing ? '' : '');
   border-radius: 12px;
   padding: 10px 12px;
   margin-bottom: 8px;
-  background: var(--card);
+  background: var(--panel);
 }
-.check-msg { font-size: 13px; line-height: 1.6; color: var(--ink); }
+.check-msg { font-size: 13px; line-height: 1.6; color: var(--text); }
 .check-fix {
-  font-size: 12.5px; line-height: 1.6; color: var(--ok-ink, #087a52);
+  font-size: 12.5px; line-height: 1.6; color: var(--ok-ink, var(--ok-ink));
   margin-top: 4px;
   overflow-wrap: anywhere;
 }
-.check-tips { font-size: 12px; color: var(--sub); margin: 6px 0 0; line-height: 1.6; }
+.check-tips { font-size: 12px; color: var(--muted); margin: 6px 0 0; line-height: 1.6; }
 .check-acts { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
 .check-acts .btn { flex: 1 1 120px; }
-.check-note { font-size: 11.5px; color: var(--sub); margin-top: 8px; }
+.check-note { font-size: 11.5px; color: var(--muted); margin-top: 8px; }
 @media (max-width: 520px) {
   .check-mask { align-items: flex-end; padding: 0; }
   .check-panel {
@@ -1344,7 +1344,7 @@ const verdictOf = (t) => (t.typing ? '' : '');
 }
 
 /* 对方还没准备好时的灰文案（不是按钮，点了没反应） */
-.thinking-wait { font-size: 11.5px; color: var(--sub); margin-left: 10px; }
+.thinking-wait { font-size: 11.5px; color: var(--muted); margin-left: 10px; }
 /* ---------- 发言框：单独一条边框（深色/纸感皮肤下也不再和卡片糊在一起） ----------
  * 1.5px 实线 var(--line)；focus 变主色 + 1px 外发光；圆角 10px。
  * 三套皮肤都靠 --line/--blue/--card 这三个变量，换皮肤自动跟着变。 */
@@ -1354,13 +1354,13 @@ const verdictOf = (t) => (t.typing ? '' : '');
      这里必须是最终生效的那一条，否则深色皮肤下输入区又和卡片糊在一起 */
   border: 1.5px solid var(--line) !important;
   border-radius: 10px !important;
-  background: var(--card) !important;
+  background: var(--panel) !important;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .composer textarea:focus {
   outline: none;
-  border-color: var(--blue) !important;
-  box-shadow: 0 0 0 1px var(--blue);
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 1px var(--accent);
 }
 .composer textarea:disabled { opacity: 0.8; }
 /* ---------- B 方气泡：预留最终宽度，左边缘定住 ----------
@@ -1413,34 +1413,34 @@ const verdictOf = (t) => (t.typing ? '' : '');
 
 /* ---------- 本场结束卡片 + 结束后的输入区灰态 ---------- */
 .finish-card {
-  border-color: var(--blue);
-  background: var(--blue-w);
+  border-color: var(--accent);
+  background: var(--accent-weak);
   margin-bottom: 12px;
 }
 .fin-top { display: flex; align-items: flex-start; gap: 12px; justify-content: space-between; }
 .fin-main { min-width: 0; flex: 1; }
-.fin-title { font-size: 15px; color: var(--ink); }
+.fin-title { font-size: 15px; color: var(--text); }
 .fin-sub {
-  font-size: 12.5px; color: var(--sub); margin-top: 2px;
+  font-size: 12.5px; color: var(--muted); margin-top: 2px;
   overflow-wrap: anywhere;
 }
 .fin-score { flex: 0 0 auto; text-align: right; }
-.fin-score b { font-size: 28px; font-weight: 800; color: var(--blue); letter-spacing: -1px; }
-.fin-score small { font-size: 12px; color: var(--sub); margin-left: 2px; }
+.fin-score b { font-size: 28px; font-weight: 800; color: var(--accent); letter-spacing: -1px; }
+.fin-score small { font-size: 12px; color: var(--muted); margin-left: 2px; }
 .fin-meta {
   display: flex; gap: 10px 14px; flex-wrap: wrap;
-  margin-top: 8px; font-size: 12px; color: var(--sub);
+  margin-top: 8px; font-size: 12px; color: var(--muted);
 }
 .fin-acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-.fin-tip { margin-top: 8px; font-size: 11.5px; color: var(--sub); }
+.fin-tip { margin-top: 8px; font-size: 11.5px; color: var(--muted); }
 
 /* 结束后：输入区置灰、不可编辑（对话仍可往上翻）。
  * 注意**不要**给整个 .composer 设 opacity —— 它是吸底的，半透明会把后面的气泡透出来，
  * 看起来像「输入区和聊天叠在一起」。改成只灰化输入框与按钮。 */
-.composer.is-finished { background: var(--card); }
+.composer.is-finished { background: var(--panel); }
 .composer.is-finished textarea {
   background: var(--bg) !important;
-  color: var(--sub) !important;
+  color: var(--muted) !important;
   border-color: var(--line) !important;
   cursor: not-allowed;
 }
@@ -1464,7 +1464,7 @@ const verdictOf = (t) => (t.typing ? '' : '');
   }
   .mv-sub {
     font-size: 11.5px !important;
-    color: var(--sub);
+    color: var(--muted);
     margin-top: 2px !important;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
@@ -1472,7 +1472,7 @@ const verdictOf = (t) => (t.typing ? '' : '');
   .mv-head-acts .tag { display: none; }
   .mv-exit { width: 44px; min-height: 44px; padding: 0; }
   .mv-exit-t { display: none; }
-  .mv-exit-i { font-size: 16px; color: var(--sub); }
+  .mv-exit-i { font-size: 16px; color: var(--muted); }
 
   /* ---- 席位条：横向 chips + 两侧渐隐 ---- */
   .strip {
@@ -1492,7 +1492,7 @@ const verdictOf = (t) => (t.typing ? '' : '');
     padding: 6px 10px;
     min-height: 44px;
   }
-  .strip .sp.cur { border-color: var(--blue); box-shadow: none; }
+  .strip .sp.cur { border-color: var(--accent); box-shadow: none; }
   .strip .sp.aux { min-height: 44px; }
 
   /* ---- 两栏 → 单栏：右侧栏收进抽屉 ---- */
@@ -1519,7 +1519,7 @@ const verdictOf = (t) => (t.typing ? '' : '');
     padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
     border-radius: 16px 16px 0 0;
     box-shadow: 0 -6px 20px rgba(26, 29, 36, 0.08);
-    background: var(--card);
+    background: var(--panel);
   }
   .composer .hint { font-size: 12px; }
 
@@ -1535,8 +1535,8 @@ const verdictOf = (t) => (t.typing ? '' : '');
     padding: 0 14px;
     border-radius: 12px;
     border: 1px solid var(--line);
-    background: var(--card);
-    color: var(--sub);
+    background: var(--panel);
+    color: var(--muted);
     font-size: 12.5px;
   }
   .tool:disabled { opacity: 0.5; }
@@ -1548,14 +1548,14 @@ const verdictOf = (t) => (t.typing ? '' : '');
     padding: 0 14px;
     border-radius: 999px;
     border: 1px solid var(--line);
-    background: var(--card);
-    color: var(--sub);
+    background: var(--panel);
+    color: var(--muted);
     font-size: 12px;
     display: inline-flex;
     align-items: center;
     gap: 4px;
   }
-  .pill.on { border-color: var(--org); color: var(--org); }
+  .pill.on { border-color: var(--warn); color: var(--warn); }
 
   /* 输入框与按钮 */
   .composer textarea { min-height: 76px; font-size: 14px; line-height: 1.7; }
@@ -1575,7 +1575,7 @@ const verdictOf = (t) => (t.typing ? '' : '');
   .sheet {
     position: absolute; left: 0; right: 0; bottom: 0;
     max-height: 72dvh;
-    background: var(--card);
+    background: var(--panel);
     border-radius: 18px 18px 0 0;
     border-top: 1px solid var(--line);
     padding: 8px 14px calc(16px + env(safe-area-inset-bottom));
@@ -1591,10 +1591,10 @@ const verdictOf = (t) => (t.typing ? '' : '');
     display: flex; align-items: center; justify-content: space-between;
     margin-bottom: 8px;
   }
-  .sheet-hd b { font-size: 15px; color: var(--ink); }
+  .sheet-hd b { font-size: 15px; color: var(--text); }
   .sheet-x {
     width: 44px; height: 44px; border-radius: 12px;
-    color: var(--sub); font-size: 15px;
+    color: var(--muted); font-size: 15px;
   }
   .sheet-bd { overflow-y: auto; -webkit-overflow-scrolling: touch; min-height: 0; }
 }
@@ -1605,22 +1605,22 @@ const verdictOf = (t) => (t.typing ? '' : '');
   font: inherit;
   color: inherit;
   cursor: pointer;
-  background: #fff;
+  background: var(--panel);
   border-style: dashed;
   text-align: left;
 }
 .sp.aux:hover,
-.sp.aux.on { border-color: #9db4f5; background: #f4f7ff; }
-.sp.aux .aux-av { background: #6b7280; }
+.sp.aux.on { border-color: var(--accent-line); background: var(--accent-weak); }
+.sp.aux .aux-av { background: var(--muted); }
 
 /* ---------- 辅助库面板 ---------- */
 .assist-card { min-width: 0; }
-.assist-meta { font-size: 11.5px; color: #8a909c; margin-bottom: 8px; }
+.assist-meta { font-size: 11.5px; color: var(--muted); margin-bottom: 8px; }
 .assist-group { margin-bottom: 10px; }
 .assist-kind {
   font-size: 11px;
   font-weight: 700;
-  color: #8a909c;
+  color: var(--muted);
   letter-spacing: 0.5px;
   margin-bottom: 4px;
 }
@@ -1629,33 +1629,33 @@ const verdictOf = (t) => (t.typing ? '' : '');
   width: 100%;
   text-align: left;
   font: inherit;
-  background: #fff;
-  border: 1px solid #efede6;
+  background: var(--panel);
+  border: 1px solid var(--line);
   border-radius: 8px;
   padding: 7px 9px;
   margin-bottom: 6px;
   cursor: pointer;
 }
-.assist-hint:hover { border-color: #9db4f5; background: #f8faff; }
-.assist-tx { display: block; font-size: 11.5px; line-height: 1.6; color: #1a1d24; }
-.assist-basis { display: block; font-size: 10.5px; color: #a8adb8; margin-top: 3px; }
+.assist-hint:hover { border-color: var(--accent-line); background: var(--accent-weak); }
+.assist-tx { display: block; font-size: 11.5px; line-height: 1.6; color: var(--text); }
+.assist-basis { display: block; font-size: 10.5px; color: var(--muted-3); margin-top: 3px; }
 .assist-src {
-  border: 1px solid #efede6;
+  border: 1px solid var(--line);
   border-radius: 8px;
   padding: 7px 9px;
   margin-bottom: 6px;
   font-size: 11.5px;
-  color: #4a5568;
+  color: var(--text-2);
 }
 .assist-src-t { margin-right: 6px; }
-.assist-src-n { font-size: 10.5px; color: #a8adb8; margin-top: 3px; }
-.assist-err { font-size: 12.5px; color: #c0392b; padding: 10px 0; }
-.assist-err-d { font-size: 11.5px; color: #a8adb8; margin-top: 4px; overflow-wrap: anywhere; }
+.assist-src-n { font-size: 10.5px; color: var(--muted-3); margin-top: 3px; }
+.assist-err { font-size: 12.5px; color: var(--danger); padding: 10px 0; }
+.assist-err-d { font-size: 11.5px; color: var(--muted-3); margin-top: 4px; overflow-wrap: anywhere; }
 .assist-sk i {
   display: block;
   height: 12px;
   border-radius: 6px;
-  background: #f1efe9;
+  background: var(--track);
   margin-bottom: 8px;
   animation: assistPulse 1.2s ease-in-out infinite;
 }
@@ -1666,7 +1666,7 @@ const verdictOf = (t) => (t.typing ? '' : '');
 .segs {
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: #fbfcfe;
+  background: var(--panel-3);
   padding: 8px 10px 10px;
   margin-bottom: 8px;
 }
@@ -1676,15 +1676,15 @@ const verdictOf = (t) => (t.typing ? '' : '');
   gap: 8px;
   flex-wrap: wrap;
   font-size: 11.5px;
-  color: #8a909c;
+  color: var(--muted);
   margin-bottom: 6px;
 }
-.segs-hd b { font-size: 12.5px; color: #1a1d24; }
+.segs-hd b { font-size: 12.5px; color: var(--text); }
 .seg {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  background: #fff;
+  background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 7px 9px;
@@ -1696,8 +1696,8 @@ const verdictOf = (t) => (t.typing ? '' : '');
   flex: 0 0 18px;
   height: 18px;
   border-radius: 5px;
-  background: var(--blue-w);
-  color: var(--blue);
+  background: var(--accent-weak);
+  color: var(--accent);
   font-size: 11px;
   font-weight: 700;
   display: flex;
@@ -1709,7 +1709,7 @@ const verdictOf = (t) => (t.typing ? '' : '');
   min-width: 0;
   font-size: 12.5px;
   line-height: 1.65;
-  color: #4a5568;
+  color: var(--text-2);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -1719,10 +1719,10 @@ const verdictOf = (t) => (t.typing ? '' : '');
   height: 22px;
   line-height: 1;
   border-radius: 6px;
-  color: #a8adb8;
+  color: var(--muted-3);
   font-size: 15px;
 }
-.seg-del:hover { background: var(--red-w); color: var(--red); }
+.seg-del:hover { background: var(--danger-weak); color: var(--danger); }
 @media (max-width: 520px) {
   .seg-tx { font-size: 12px; }
 }

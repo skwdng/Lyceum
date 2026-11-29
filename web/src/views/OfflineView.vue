@@ -114,7 +114,7 @@ function backOnline() {
     <div class="card" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
       <div style="flex:1;min-width:200px">
         <b style="font-size:13px">当前环节：{{ finished ? '已打完' : seg }}</b>
-        <div style="font-size:11.5px;color:#8A909C;margin-top:3px">
+        <div style="font-size:11.5px;color: var(--muted);margin-top:3px">
           进度 {{ Math.min(segIdx + 1, SEGS.length) }} / {{ SEGS.length }}
         </div>
       </div>
@@ -125,15 +125,15 @@ function backOnline() {
     <div ref="chatEl" class="card" style="margin-top:12px;max-height:52vh;overflow:auto">
       <div v-if="!log.length" class="empty">还没有发言。写下你的第一段立论试试。</div>
       <div v-for="(x, i) in log" :key="i" style="margin:10px 0">
-        <div v-if="x.who === 'coach'" style="background:#FBF7EC;border:1px solid #EFE6D2;border-radius:10px;padding:9px 12px">
-          <b style="font-size:11.5px;color:#9A7B2E">教练提示</b>
-          <div style="font-size:12px;color:#6B5B33;white-space:pre-wrap;margin-top:3px">{{ x.text }}</div>
+        <div v-if="x.who === 'coach'" style="background: var(--warn-weak);border:1px solid var(--warn);border-radius:10px;padding:9px 12px">
+          <b style="font-size:11.5px;color: var(--warn-ink)">教练提示</b>
+          <div style="font-size:12px;color: var(--warn-ink);white-space:pre-wrap;margin-top:3px">{{ x.text }}</div>
         </div>
         <div v-else>
-          <div style="font-size:11.5px;color:#8A909C;margin-bottom:2px">
+          <div style="font-size:11.5px;color: var(--muted);margin-bottom:2px">
             {{ x.who === 'me' ? '你' : '对手（模板）' }} · {{ x.seg }}
           </div>
-          <div class="bub" :style="x.who === 'me' ? 'background:#EEF3FF' : ''">{{ x.text }}</div>
+          <div class="bub" :style="x.who === 'me' ? 'background: var(--accent-weak)' : ''">{{ x.text }}</div>
         </div>
       </div>
     </div>
@@ -142,18 +142,18 @@ function backOnline() {
       <textarea
         v-model="draft"
         placeholder="写下这一轮要说的话…（Ctrl+Enter 提交）"
-        style="width:100%;min-height:96px;border:1px solid #E6E3DC;border-radius:10px;padding:10px 12px;font-size:13.5px;background:#FCFBF8"
+        style="width:100%;min-height:96px;border: 1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;background: var(--panel-3)"
         @keydown.ctrl.enter="send"
       ></textarea>
       <div class="row" style="justify-content:space-between;align-items:center;margin-top:8px">
-        <span style="font-size:11.5px;color:#A8ADB8">{{ draft.length }} 字 · 离线不校验内容真伪</span>
+        <span style="font-size:11.5px;color: var(--muted-3)">{{ draft.length }} 字 · 离线不校验内容真伪</span>
         <button class="btn primary" @click="send">发言并看反馈</button>
       </div>
     </div>
 
     <div class="card" style="margin-top:12px" v-else>
       <b style="font-size:13px">打完了</b>
-      <div style="font-size:12.5px;color:#4A5568;margin-top:6px">
+      <div style="font-size:12.5px;color: var(--text-2);margin-top:6px">
         五轮都走完了。离线模式只练结构；想要评分、抓漏、评审团，请回在线模式。
       </div>
       <div class="row" style="margin-top:10px">

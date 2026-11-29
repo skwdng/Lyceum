@@ -49,14 +49,14 @@ async function confirmPay() {
 
       <div style="margin: 18px 0 6px">
         <div class="big" style="font-size: 32px">¥{{ money(order.amountCents) }}</div>
-        <div style="font-size: 12px; color: #8a909c">订单 {{ order.orderId }}</div>
+        <div style="font-size: 12px; color: var(--muted)">订单 {{ order.orderId }}</div>
       </div>
 
       <p class="sub" style="margin-bottom: 0">
         这是本地模拟支付，不会真实扣款。真实环境这里会跳转微信 / 支付宝。
       </p>
 
-      <p v-if="err" style="font-size: 12.5px; color: #c0392b">{{ err }}</p>
+      <p v-if="err" style="font-size: 12.5px; color: var(--danger)">{{ err }}</p>
 
       <div class="row" style="margin-top: 16px; gap: 8px">
         <button class="btn primary" :disabled="busy" @click="confirmPay">

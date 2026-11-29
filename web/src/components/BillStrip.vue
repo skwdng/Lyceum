@@ -51,7 +51,7 @@ const show = computed(() => props.billTokens > 0 || !!props.tier);
     <div class="kv"><span>模型成本</span><b>{{ billTokens }} token → {{ isFree ? '免费' : '¥' + money(modelCents) }}</b></div>
     <div class="kv"><span>服务费</span><b>{{ isFree ? '免费' : '¥' + money(feeCents) }}</b></div>
     <div v-if="payer" class="kv"><span>付款人</span><b>{{ payer }}</b></div>
-    <div style="font-size: 11.5px; color: #a8adb8; margin-top: 4px">
+    <div style="font-size: 11.5px; color: var(--muted-3); margin-top: 4px">
       {{ isFree ? '平台零成本，本场不扣费' : '已从钱包扣除' }}；余额 ¥{{ money(info.balanceCents) }}
     </div>
   </div>
@@ -61,8 +61,8 @@ const show = computed(() => props.billTokens > 0 || !!props.tier);
 .bill-strip {
   margin-top: 12px;
   padding: 12px 14px;
-  background: #fbfcfe;
-  border: 1px solid #dce3f5;
+  background: var(--panel-3);
+  border: 1px solid var(--line);
   border-radius: 12px;
 }
 </style>

@@ -178,7 +178,7 @@ const avatarText = computed(() => {
         <div class="av">{{ avatarText }}</div>
         <div style="min-width: 0">
           <div>{{ auth.displayName }}</div>
-          <div style="font-size: 11px; color: #a8adb8">
+          <div style="font-size: 11px; color: var(--muted-3)">
             {{ auth.user ? '@' + auth.user.account : '点击登录' }}
           </div>
         </div>
@@ -244,7 +244,7 @@ const avatarText = computed(() => {
     height: 52px;
     padding: 0 12px;
     z-index: 60;
-    background: color-mix(in srgb, var(--card) 82%, transparent);
+    background: color-mix(in srgb, var(--panel) 82%, transparent);
     -webkit-backdrop-filter: saturate(180%) blur(14px);
     backdrop-filter: saturate(180%) blur(14px);
     border-bottom: 1px solid var(--line);
@@ -254,26 +254,26 @@ const avatarText = computed(() => {
     width: 44px; height: 44px;
     display: flex; align-items: center; justify-content: center;
     border-radius: 12px;
-    color: var(--blue);
+    color: var(--accent);
     background: transparent;
   }
   .tb-back { font-size: 24px; line-height: 1; margin-left: -6px; }
   .tb-brand { flex: 0 0 32px; display: flex; align-items: center; justify-content: center; }
   .tb-m {
     width: 28px; height: 28px; border-radius: 9px;
-    background: var(--blue); color: #fff;
+    background: var(--accent); color: var(--text-inverse);
     display: flex; align-items: center; justify-content: center;
     font-size: 14px; font-weight: 800; font-style: normal;
   }
   .tb-title {
     flex: 1; min-width: 0;
-    font-size: 17px; font-weight: 600; color: var(--ink);
+    font-size: 17px; font-weight: 600; color: var(--text);
     text-align: center;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .tb-av {
     width: 26px; height: 26px; border-radius: 8px;
-    background: var(--ink); color: #fff;
+    background: var(--text); color: var(--text-inverse);
     display: flex; align-items: center; justify-content: center;
     font-size: 12px; font-weight: 700;
   }
@@ -293,7 +293,7 @@ const avatarText = computed(() => {
     position: fixed;
     left: 0; right: 0; bottom: 0;
     z-index: 55;
-    background: color-mix(in srgb, var(--card) 92%, transparent);
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
     -webkit-backdrop-filter: saturate(180%) blur(14px);
     backdrop-filter: saturate(180%) blur(14px);
     border-top: 1px solid var(--line);
@@ -312,13 +312,13 @@ const avatarText = computed(() => {
     border-radius: 14px;
     font-size: 10.5px;
     line-height: 1.1;
-    color: var(--sub);
+    color: var(--muted);
     text-decoration: none;
     position: relative;
   }
   .tabbar a.on {
-    color: var(--blue);
-    background: var(--blue-w);
+    color: var(--accent);
+    background: var(--accent-weak);
     font-weight: 600;
   }
   .tabbar .ti { width: 20px; height: 20px; display: block; }
@@ -331,7 +331,7 @@ const avatarText = computed(() => {
     transform: translateX(14px);
     min-width: 16px; height: 16px; line-height: 16px;
     padding: 0 4px; border-radius: 8px;
-    background: var(--red); color: #fff;
+    background: var(--danger); color: var(--text-inverse);
     font-size: 10px; font-weight: 600; text-align: center;
   }
 }

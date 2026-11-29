@@ -44,15 +44,15 @@ onMounted(async () => {
   <template v-else>
     <div class="grid g3" style="margin-bottom: 14px">
       <div class="card">
-        <div style="font-size: 12px; color: #8a909c">总场次</div>
+        <div style="font-size: 12px; color: var(--muted)">总场次</div>
         <div class="big" style="font-size: 30px">{{ records.length }}</div>
       </div>
       <div class="card">
-        <div style="font-size: 12px; color: #8a909c">平均分</div>
+        <div style="font-size: 12px; color: var(--muted)">平均分</div>
         <div class="big" style="font-size: 30px">{{ avg }}</div>
       </div>
       <div class="card">
-        <div style="font-size: 12px; color: #8a909c">总发言回合</div>
+        <div style="font-size: 12px; color: var(--muted)">总发言回合</div>
         <div class="big" style="font-size: 30px">{{ totalTurns }}</div>
       </div>
     </div>
@@ -88,6 +88,6 @@ onMounted(async () => {
   cursor: pointer;
 }
 .rec-click:hover td {
-  background: #f7f8fa;
+  background: var(--panel-hover);
 }
 </style>

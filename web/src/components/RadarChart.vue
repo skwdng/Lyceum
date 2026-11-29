@@ -85,7 +85,7 @@ watch(() => JSON.stringify(props.dims || {}), grow);
 <template>
   <svg viewBox="0 0 240 240" :style="{ width: '100%', maxWidth: maxWidth + 'px', overflow: 'visible' }">
     <!-- 底网：4 圈 + n 条轴 -->
-    <polygon v-for="(r, i) in rings" :key="'ring' + i" :points="r" fill="none" stroke="#EDEAE3" />
+    <polygon v-for="(r, i) in rings" :key="'ring' + i" :points="r" fill="none" style="stroke: var(--line)" />
     <line
       v-for="(o, i) in outer"
       :key="'axis' + i"
@@ -93,7 +93,7 @@ watch(() => JSON.stringify(props.dims || {}), grow);
       :y1="CY"
       :x2="o[0]"
       :y2="o[1]"
-      stroke="#EDEAE3"
+      style="stroke: var(--line)"
     />
 
     <!-- 数据多边形：整体从中心放大 -->
@@ -109,11 +109,11 @@ watch(() => JSON.stringify(props.dims || {}), grow);
       <polygon
         :points="shape"
         fill="rgba(47,91,234,.18)"
-        stroke="#2F5BEA"
+        style="stroke: var(--accent)"
         stroke-width="2"
         stroke-linejoin="round"
       />
-      <circle v-for="(p, i) in points" :key="'dot' + i" :cx="p.x" :cy="p.y" r="2.6" fill="#2F5BEA" />
+      <circle v-for="(p, i) in points" :key="'dot' + i" :cx="p.x" :cy="p.y" r="2.6" style="fill: var(--accent)" />
     </g>
 
     <!-- 轴名 + 数值 -->
@@ -122,7 +122,7 @@ watch(() => JSON.stringify(props.dims || {}), grow);
         :x="l.x"
         :y="l.y"
         font-size="10.5"
-        fill="#6B7280"
+        style="fill: var(--muted)"
         text-anchor="middle"
         dominant-baseline="middle"
       >
@@ -133,7 +133,7 @@ watch(() => JSON.stringify(props.dims || {}), grow);
         :y="l.y + 12"
         class="radar-val"
         font-size="9.5"
-        fill="#A8ADB8"
+        style="fill: var(--muted-3)"
         text-anchor="middle"
         dominant-baseline="middle"
       >

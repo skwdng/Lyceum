@@ -205,7 +205,7 @@ function goFriends() {
 
       <div v-if="peerBroken" class="chat-warn">
         对方信息异常（可能刚切换过账号），
-        <a style="color: #2f5bea; cursor: pointer" @click="retry">点此重新加载会话</a>
+        <a style="color: var(--accent); cursor: pointer" @click="retry">点此重新加载会话</a>
       </div>
 
       <div ref="msgsEl" class="chat-msgs" @scroll="onScroll">

@@ -5,7 +5,7 @@
  * 受控 props 与设计文档 §7.1 一致：`series / points / height / color / y-format / empty`。
  *
  * <pre>
- * &lt;LineChart :series="[{ name: '对局', color: '#165DFF', points: [{ x: '11-04', y: 3 }] }]"
+ * &lt;LineChart :series="[{ name: '对局', color: 'var(--accent)', points: [{ x: '11-04', y: 3 }] }]"
  *            :height="220" :y-format="v => v + ' 场'" /&gt;
  * </pre>
  *
@@ -178,7 +178,7 @@ function onClick() {
           :cy="yAt(s.points[hover] ? s.points[hover].y : 0)"
           r="3.5"
           :fill="s.color || PALETTE[si % PALETTE.length]"
-          stroke="#fff"
+          style="stroke: var(--panel)"
           stroke-width="1.5"
         />
       </g>
@@ -199,26 +199,26 @@ function onClick() {
 <style scoped>
 .ch-line { position: relative; width: 100%; }
 .ch-svg { display: block; cursor: crosshair; }
-.ch-legend { display: flex; flex-wrap: wrap; gap: 12px; padding: 0 0 6px 4px; font-size: 12px; color: #4E5969; }
+.ch-legend { display: flex; flex-wrap: wrap; gap: 12px; padding: 0 0 6px 4px; font-size: 12px; color: var(--text-2); }
 .ch-legend-item { display: inline-flex; align-items: center; gap: 5px; }
 .ch-legend-item i, .ch-tip-row i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; flex-shrink: 0; }
-.ch-grid line { stroke: #F2F3F5; stroke-width: 1; }
-.ch-axis-text text { font-size: 11px; fill: #86909C; }
-.ch-guide { stroke: #C9CDD4; stroke-width: 1; stroke-dasharray: 3 3; }
+.ch-grid line { stroke: var(--line-soft); stroke-width: 1; }
+.ch-axis-text text { font-size: 11px; fill: var(--muted); }
+.ch-guide { stroke: var(--muted-3); stroke-width: 1; stroke-dasharray: 3 3; }
 .ch-line-path { stroke-dasharray: 2000; stroke-dashoffset: 2000; animation: ch-draw 0.9s ease-out forwards; }
 @keyframes ch-draw { to { stroke-dashoffset: 0; } }
 .ch-empty {
   display: flex; align-items: center; justify-content: center;
-  color: #A8ADB8; font-size: 12.5px; background: #FAFBFC; border-radius: 8px;
+  color: var(--muted-3); font-size: 12.5px; background: var(--panel-3); border-radius: 8px;
 }
 .ch-tip {
   position: absolute; transform: translateX(-50%); pointer-events: none;
-  background: rgba(29, 33, 41, 0.94); color: #fff; border-radius: 8px; padding: 8px 10px;
+  background: rgba(29, 33, 41, 0.94); color: var(--text-inverse); border-radius: 8px; padding: 8px 10px;
   font-size: 12px; line-height: 1.6; min-width: 96px; z-index: 5;
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
 }
-.ch-tip-x { color: #C9CDD4; font-size: 11.5px; margin-bottom: 2px; }
+.ch-tip-x { color: var(--muted-3); font-size: 11.5px; margin-bottom: 2px; }
 .ch-tip-row { display: flex; align-items: center; gap: 6px; }
-.ch-tip-name { color: #C9CDD4; }
+.ch-tip-name { color: var(--muted-3); }
 .ch-tip-row b { margin-left: auto; font-weight: 600; }
 </style>

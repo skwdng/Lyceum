@@ -60,15 +60,15 @@ function openDebate(topicId) {
         </thead>
         <tbody>
           <tr v-for="x in list" :key="x.topicId">
-            <td><b :style="{ color: x.rank <= 3 ? '#B7791F' : '#6B7280' }">{{ x.rank }}</b></td>
+            <td><b :style="{ color: x.rank <= 3 ? 'var(--warn)' : 'var(--muted)' }">{{ x.rank }}</b></td>
             <td>
               <div style="font-size: 13px">{{ x.title }}</div>
-              <div style="font-size: 11px; color: #8a909c">
+              <div style="font-size: 11px; color: var(--muted)">
                 {{ x.source === 'custom' ? '自定义' : '官方' }} · {{ x.topicId }}
               </div>
             </td>
             <td><div class="heatbar"><i :style="{ width: pct(x.score) + '%' }"></i></div></td>
-            <td class="mono" style="color: #2f5bea; font-weight: 600">{{ x.score }}</td>
+            <td class="mono" style="color: var(--accent); font-weight: 600">{{ x.score }}</td>
             <td><button class="btn sm ghost" @click="openDebate(x.topicId)">开辩</button></td>
           </tr>
           <tr v-if="!list.length"><td colspan="5" class="empty">暂无数据</td></tr>
@@ -100,7 +100,7 @@ function openDebate(topicId) {
 .hot-cards { display: none; list-style: none; margin: 0; padding: 0; }
 
 .hc {
-  background: var(--card);
+  background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 12px 13px;
@@ -112,21 +112,21 @@ function openDebate(topicId) {
   flex: 0 0 24px;
   height: 24px;
   border-radius: 8px;
-  background: var(--blue-w);
-  color: var(--sub);
+  background: var(--accent-weak);
+  color: var(--muted);
   font-size: 12px;
   font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.hc-rank.top { background: var(--org-w); color: var(--org); }
+.hc-rank.top { background: var(--warn-weak); color: var(--warn); }
 .hc-tt {
   flex: 1;
   min-width: 0;
   font-size: 14px;
   line-height: 1.5;
-  color: var(--ink);
+  color: var(--text);
   overflow-wrap: anywhere;
 }
 .hc-meta {
@@ -135,9 +135,9 @@ function openDebate(topicId) {
   gap: 8px;
   margin: 6px 0 4px;
   font-size: 12px;
-  color: var(--sub);
+  color: var(--muted);
 }
-.hc-score { color: var(--blue); font-weight: 600; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.hc-score { color: var(--accent); font-weight: 600; font-family: ui-monospace, Menlo, Consolas, monospace; }
 .hc-go { width: auto; min-width: 96px; margin: 10px 0 0 auto; min-height: 40px; display: block; padding: 0 18px; font-size: 13px; }
 
 @media (max-width: 640px) {

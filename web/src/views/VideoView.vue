@@ -438,7 +438,7 @@ function errText(e) {
 
             <div v-if="publishResult" style="margin-top: 12px">
               <div v-if="publishResult.pending" class="vempty">正在机器初审…</div>
-              <div v-else-if="publishResult.error" class="vcard" style="color: #e5484d">{{ publishResult.error }}</div>
+              <div v-else-if="publishResult.error" class="vcard" style="color: var(--danger)">{{ publishResult.error }}</div>
               <div v-else class="vcard">
                 <div class="vkv">
                   <span>审核结果</span>
@@ -455,7 +455,7 @@ function errText(e) {
             <div class="vcard">
               <div class="vkv"><span>视频总数</span><b>{{ auditStats.videos || 0 }}</b></div>
               <div class="vkv"><span>已通过</span><b>{{ auditStats.passed || 0 }}</b></div>
-              <div class="vkv"><span>待处理</span><b style="color: #e8b279">{{ auditStats.pending || 0 }}</b></div>
+              <div class="vkv"><span>待处理</span><b style="color: var(--warn)">{{ auditStats.pending || 0 }}</b></div>
               <div class="vkv"><span>已驳回</span><b>{{ auditStats.rejected || 0 }}</b></div>
             </div>
 
@@ -482,10 +482,10 @@ function errText(e) {
               <div class="vthumb">🎬</div>
               <div style="flex: 1; min-width: 0">
                 <b style="display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ v.title }}</b>
-                <div style="font-size: 12px; color: #9aa0ae; margin-top: 3px">
+                <div style="font-size: 12px; color: var(--muted); margin-top: 3px">
                   {{ v.author || '匿名' }} · <span class="vpill" :class="pill(v.audit_status).cls">{{ pill(v.audit_status).text }}</span>
                 </div>
-                <div style="font-size: 12px; color: #9aa0ae">{{ v.audit_note || '' }}</div>
+                <div style="font-size: 12px; color: var(--muted)">{{ v.audit_note || '' }}</div>
               </div>
             </div>
           </template>
@@ -505,14 +505,14 @@ function errText(e) {
               </div>
 
               <div class="vrow" style="margin: 12px 0">
-                <button class="btn sm" style="background: #0e9f6e; color: #fff" @click="decide(auditDetail.video.id, 'PASS')">通过</button>
-                <button class="btn sm" style="background: #e5484d; color: #fff" @click="decide(auditDetail.video.id, 'REJECT')">驳回</button>
+                <button class="btn sm" style="background: var(--ok); color: var(--text-on-accent)" @click="decide(auditDetail.video.id, 'PASS')">通过</button>
+                <button class="btn sm" style="background: var(--danger); color: var(--text-on-accent)" @click="decide(auditDetail.video.id, 'REJECT')">驳回</button>
                 <button class="btn sm ghost" @click="restore(auditDetail.video.id)">一键恢复</button>
                 <button class="btn sm ghost" @click="sheet = 'audit'">返回队列</button>
               </div>
               <input v-model="auditReason" class="vinput" placeholder="驳回理由（会记进审核记录）">
 
-              <b style="font-size: 12.5px; color: #9aa0ae; display: block; margin-top: 14px">审核记录（可追溯）</b>
+              <b style="font-size: 12.5px; color: var(--muted); display: block; margin-top: 14px">审核记录（可追溯）</b>
               <div style="margin-top: 8px">
                 <div v-for="(a, i) in auditDetail.list || []" :key="i" class="vcmt">
                   <div class="vwho">

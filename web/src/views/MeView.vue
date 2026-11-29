@@ -148,7 +148,7 @@ async function logout() {
 <style scoped>
 /* 改密区与昵称区之间的分隔线：旧版是内联样式，这里收成 scoped 类 */
 .pwd-block {
-  border-top: 1px solid #eff0f1;
+  border-top: 1px solid var(--line-soft);
   margin: 22px -24px 0;
   padding: 18px 24px 0;
 }

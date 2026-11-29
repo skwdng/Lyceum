@@ -32,36 +32,36 @@ onMounted(() => load(1));
       <div class="page-desc">共 {{ (data && data.total) || 0 }} 条 · 处理结果由管理员决定</div>
 
       <div style="max-height: 52vh; overflow: auto; margin-top: 12px">
-        <div v-if="!data" style="padding: 28px 0; text-align: center; color: #86909c; font-size: 13px">
+        <div v-if="!data" style="padding: 28px 0; text-align: center; color: var(--muted); font-size: 13px">
           加载中…
         </div>
         <div
           v-else-if="!(data.items || []).length"
-          style="padding: 28px 0; text-align: center; color: #86909c; font-size: 13px"
+          style="padding: 28px 0; text-align: center; color: var(--muted); font-size: 13px"
         >
           还没有举报记录
         </div>
         <div
           v-for="r in (data && data.items) || []"
           :key="r.id"
-          style="padding: 12px 0; border-bottom: 1px solid #f2f3f5"
+          style="padding: 12px 0; border-bottom: 1px solid var(--line-soft)"
         >
-          <div style="display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #86909c">
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted)">
             <span class="mini-tag">{{ r.targetType === 'POST' ? '帖子' : '评论' }}</span>
             <span>{{ reasonName(r.reason) }}</span>
             <span style="margin-left: auto">{{ fmt(r.createdAt) }}</span>
           </div>
-          <div style="margin-top: 6px; font-size: 13.5px; color: #1d2129">
+          <div style="margin-top: 6px; font-size: 13.5px; color: var(--text)">
             {{ r.targetSummary || '（内容已删除）' }}
           </div>
-          <div v-if="r.detail" style="margin-top: 4px; font-size: 12.5px; color: #86909c">
+          <div v-if="r.detail" style="margin-top: 4px; font-size: 12.5px; color: var(--muted)">
             补充：{{ r.detail }}
           </div>
           <div style="margin-top: 6px; font-size: 12.5px">
-            <b v-if="r.status === 'PENDING'" style="color: #b8740a">待处理</b>
-            <b v-else-if="r.status === 'REJECTED'" style="color: #86909c">已驳回</b>
-            <b v-else style="color: #00b42a">已处理{{ r.action ? '（' + actionName(r.action) + '）' : '' }}</b>
-            <span v-if="r.handledAt" style="color: #a9aeb8"> · {{ fmt(r.handledAt) }}</span>
+            <b v-if="r.status === 'PENDING'" style="color: var(--warn-ink)">待处理</b>
+            <b v-else-if="r.status === 'REJECTED'" style="color: var(--muted)">已驳回</b>
+            <b v-else style="color: var(--ok)">已处理{{ r.action ? '（' + actionName(r.action) + '）' : '' }}</b>
+            <span v-if="r.handledAt" style="color: var(--muted-3)"> · {{ fmt(r.handledAt) }}</span>
           </div>
         </div>
       </div>

@@ -139,13 +139,13 @@ watch(() => auth.user && auth.user.id, (id) => {
   <div v-else-if="isEmpty" class="card" style="text-align: center; padding: 44px 24px">
     <div style="font-size: 34px; margin-bottom: 8px">📊</div>
     <b style="font-size: 14px">还没有数据</b>
-    <div style="font-size: 12.5px; color: #8a909c; margin: 8px 0 16px; line-height: 1.8">
+    <div style="font-size: 12.5px; color: var(--muted); margin: 8px 0 16px; line-height: 1.8">
       打满 1 场就能看到六维雷达；<br>打满 3 场后曲线才有参考价值。
     </div>
     <button class="btn primary" @click="goSolo">去打第一场</button>
   </div>
 
-  <div v-else-if="loading && !diag" class="card" style="text-align: center; padding: 40px; color: #86909c">
+  <div v-else-if="loading && !diag" class="card" style="text-align: center; padding: 40px; color: var(--muted)">
     正在分析…
   </div>
 
@@ -187,15 +187,15 @@ watch(() => auth.user && auth.user.id, (id) => {
               ></i>
             </div>
             <b class="dim-num">{{ shown[d.k] == null ? 0 : shown[d.k] }}</b>
-            <span v-if="d.d > 0" style="color: #0e9f6e; font-size: 11.5px">↑{{ d.d }}</span>
-            <span v-else-if="d.d < 0" style="color: #c0392b; font-size: 11.5px">↓{{ -d.d }}</span>
-            <span v-else style="color: #a8adb8; font-size: 11.5px">—</span>
+            <span v-if="d.d > 0" style="color: var(--ok); font-size: 11.5px">↑{{ d.d }}</span>
+            <span v-else-if="d.d < 0" style="color: var(--danger); font-size: 11.5px">↓{{ -d.d }}</span>
+            <span v-else style="color: var(--muted-3); font-size: 11.5px">—</span>
           </div>
           <div v-if="!dimList.length" class="empty">还没有数据，打一场就有了</div>
         </div>
       </div>
 
-      <div style="font-size: 11.5px; color: #8a909c; margin-top: 8px; line-height: 1.7">
+      <div style="font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.7">
         箭头 = 本场 vs 当前窗口均值。样本少于 3 场时曲线波动大，别急着下结论。<br>
         协同维度只在和真人队友配合时计分；没有真人队友时按中性 60 记。
       </div>
@@ -207,12 +207,12 @@ watch(() => auth.user && auth.user.id, (id) => {
           <b style="font-size: 13px">练习连续性</b>
           <span class="tag g">连续 {{ streak }} 天</span>
         </div>
-        <div style="font-size: 12px; color: #8a909c; margin-top: 8px">中断即归零，不和别人比。</div>
+        <div style="font-size: 12px; color: var(--muted); margin-top: 8px">中断即归零，不和别人比。</div>
       </div>
 
       <div class="card" style="margin-top: 12px">
         <b style="font-size: 13px">漏洞统计（错题本）</b>
-        <div style="font-size: 11.5px; color: #8a909c; margin: 4px 0 6px">命中即记一次，不是写死的示例数据。</div>
+        <div style="font-size: 11.5px; color: var(--muted); margin: 4px 0 6px">命中即记一次，不是写死的示例数据。</div>
         <table class="t" style="margin-top: 6px">
           <tbody>
             <tr v-for="[k, v] in flawList" :key="k">

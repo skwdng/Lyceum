@@ -10,7 +10,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { useDebateStore } from '../stores/debate.js';
 import { useAuthStore } from '../stores/auth.js';
 import { debateApi } from '../api.js';
-import '../assets/tokens.css';   // 设计 tokens（--warn-ink / --accent-weak / --muted-3 …）：新样式只写 var()
+// tokens.css 现在由 main.js 全局引入（2026-11-29），这里不再重复 import
 import BillStrip from '../components/BillStrip.vue';
 import PostEditorModal from '../components/PostEditorModal.vue';
 
@@ -179,7 +179,8 @@ function toggleRubric() {
   rubricOpen.value = !rubricOpen.value;
 }
 
-const PANEL_COLORS = { 结构裁判: '#3A63FF', 交锋裁判: '#C0392B', 表达裁判: '#0E9F6E', 论据裁判: '#C2671E' };
+// 2026-11-29：改成 CSS 变量字符串（塞进 :style 用）。别混：这里只放 var()，不再放字面色值。
+const PANEL_COLORS = { 结构裁判: 'var(--judge-1)', 交锋裁判: 'var(--judge-2)', 表达裁判: 'var(--judge-3)', 论据裁判: 'var(--judge-4)' };
 
 const panelJudges = computed(() => {
   const p = debate.panel;
@@ -342,7 +343,7 @@ function onPosted(e) {
           </div>
           <div v-if="r.collab" class="dim">
             <span class="lb">协同</span>
-            <div class="dbar"><i :style="{ width: r.collab * 8 + '%', background: '#0E9F6E' }"></i></div>
+            <div class="dbar"><i :style="{ width: r.collab * 8 + '%', background: 'var(--ok)' }"></i></div>
             <b>+{{ r.collab }}</b>
           </div>
         </div>
@@ -351,7 +352,7 @@ function onPosted(e) {
       <!-- 多席位拆分 -->
       <div v-if="seatKeys.length > 1" style="margin-top: 14px">
         <b style="font-size: 12.5px">按席位看</b>
-        <span style="font-size: 11.5px; color: #8a909c; margin-left: 6px">
+        <span style="font-size: 11.5px; color: var(--muted); margin-left: 6px">
           你占了 {{ seatKeys.length }} 个位置，分开算
         </span>
         <div v-for="k in seatKeys" :key="k" class="card" style="margin-top: 8px; padding: 10px 12px">
@@ -359,7 +360,7 @@ function onPosted(e) {
             <b style="font-size: 12.5px">{{ k }} 席位</b>
             <span style="font-size: 13px"><b>{{ seatScores[k].total }}</b> 分 · 发言 {{ seatScores[k].turns }} 次</span>
           </div>
-          <div class="row" style="gap: 14px; margin-top: 6px; font-size: 11.5px; color: #6b7280; flex-wrap: wrap">
+          <div class="row" style="gap: 14px; margin-top: 6px; font-size: 11.5px; color: var(--muted); flex-wrap: wrap">
             <span>立论 {{ seatScores[k].matter }}</span>
             <span>论证 {{ seatScores[k].method }}</span>
             <span>表达 {{ seatScores[k].manner }}</span>
@@ -370,14 +371,14 @@ function onPosted(e) {
       </div>
 
       <div v-if="Object.keys(r.flaws || {}).length" class="row" style="gap: 8px; margin-top: 10px; flex-wrap: wrap">
-        <span style="font-size: 12.5px; color: #6b7280">本场检出：</span>
+        <span style="font-size: 12.5px; color: var(--muted)">本场检出：</span>
         <span v-for="([k, v]) in Object.entries(r.flaws)" :key="k" class="tag o">{{ k }} × {{ v }}</span>
       </div>
 
       <div v-if="r.flawTries" class="row" style="gap: 8px; margin-top: 10px">
-        <span style="font-size: 12.5px; color: #6b7280">抓漏：</span>
-        <b :style="{ color: r.flawHits > 0 ? '#0E9F6E' : '#C0392B' }">{{ r.flawHits }}/{{ r.flawTries }}</b>
-        <span style="font-size: 11.5px; color: #8a909c">对方故意埋的逻辑漏洞，你抓对了几处</span>
+        <span style="font-size: 12.5px; color: var(--muted)">抓漏：</span>
+        <b :style="{ color: r.flawHits > 0 ? 'var(--ok)' : 'var(--danger)' }">{{ r.flawHits }}/{{ r.flawTries }}</b>
+        <span style="font-size: 11.5px; color: var(--muted)">对方故意埋的逻辑漏洞，你抓对了几处</span>
       </div>
 
       <!-- 抓漏明细（2026-11-28）：逐条列出「哪一步、什么环节、什么雷、抓没抓到、**那句原句**」。
@@ -459,7 +460,7 @@ function onPosted(e) {
                 <td>{{ p.seg }}</td>
                 <td class="mono">{{ p.chars }}</td>
                 <td><span class="tag" :class="verdictClass(p.verdict)">{{ p.verdict }}</span></td>
-                <td style="font-size: 12px; color: #4a5568">{{ p.note }}</td>
+                <td style="font-size: 12px; color: var(--text-2)">{{ p.note }}</td>
               </tr>
             </tbody>
           </table>
@@ -471,35 +472,35 @@ function onPosted(e) {
         <div class="k">证据（你的原句）</div>
         <div>{{ r.quote || '（本轮未发言）' }}</div>
         <div class="row" style="gap: 20px; margin-top: 10px; font-size: 12.5px">
-          <div>引用论据：<b :style="{ color: r.cited > 0 ? '#0E9F6E' : '#C0392B' }">{{ r.cited }} 条</b></div>
+          <div>引用论据：<b :style="{ color: r.cited > 0 ? 'var(--ok)' : 'var(--danger)' }">{{ r.cited }} 条</b></div>
           <div>
-            编造数字：<b :style="{ color: (r.fabricated || []).length ? '#C0392B' : '#0E9F6E' }">
+            编造数字：<b :style="{ color: (r.fabricated || []).length ? 'var(--danger)' : 'var(--ok)' }">
               {{ (r.fabricated || []).length }} 处
             </b>
-            <span v-if="(r.fabricated || []).length" style="color: #c0392b">（{{ (r.fabricated || []).join('、') }}）</span>
+            <span v-if="(r.fabricated || []).length" style="color: var(--danger)">（{{ (r.fabricated || []).join('、') }}）</span>
           </div>
         </div>
         <div class="k" style="margin-top: 10px">问题</div>
-        <div style="color: #c0392b">{{ r.problem }}</div>
+        <div style="color: var(--danger)">{{ r.problem }}</div>
         <div class="k" style="margin-top: 10px">改成这样</div>
-        <div style="color: #0e9f6e">{{ r.improve }}</div>
+        <div style="color: var(--ok)">{{ r.improve }}</div>
       </div>
 
       <!-- AI 评审团 -->
-      <div class="card" style="margin-top: 14px; border-color: #dce3f5; background: #fbfcfe">
+      <div class="card" style="margin-top: 14px; border-color: var(--line); background: var(--panel-3)">
         <div class="row" style="justify-content: space-between; align-items: center">
           <div>
             <b style="font-size: 13.5px">AI 评审团</b>
-            <span style="font-size: 11.5px; color: #8a909c; margin-left: 8px">4 位裁判独立打分 · 取平均</span>
+            <span style="font-size: 11.5px; color: var(--muted); margin-left: 8px">4 位裁判独立打分 · 取平均</span>
           </div>
           <div>
-            <span v-if="debate.panelBusy" style="font-size: 12px; color: #a8adb8">评审中…</span>
+            <span v-if="debate.panelBusy" style="font-size: 12px; color: var(--muted-3)">评审中…</span>
             <button v-else class="btn sm ghost" @click="debate.runPanel()">
               {{ debate.panel ? '重新评一次' : '让裁判点评' }}
             </button>
           </div>
         </div>
-        <div style="font-size: 11.5px; color: #a8adb8; margin-top: 6px">
+        <div style="font-size: 11.5px; color: var(--muted-3); margin-top: 6px">
           结构 / 交锋 / 表达 / 论据 四个视角各评一次，找出「多位裁判都提到」的问题——那才是真问题。约 5–8 秒，一次约 0.02 元。
         </div>
 
@@ -511,7 +512,7 @@ function onPosted(e) {
           <div style="display: flex; align-items: flex-end; gap: 18px; flex-wrap: wrap; margin-top: 14px">
             <div>
               <div class="big" style="font-size: 38px">{{ debate.panel.average }}<small>分</small></div>
-              <div style="font-size: 11.5px; color: #8a909c">
+              <div style="font-size: 11.5px; color: var(--muted)">
                 裁判平均 · 区间 {{ debate.panel.min }}–{{ debate.panel.max }}
               </div>
             </div>
@@ -519,28 +520,28 @@ function onPosted(e) {
               <div v-for="j in panelJudges" :key="j.name" class="dim">
                 <span class="lb" :title="j.lens || ''">{{ j.name }}</span>
                 <div class="dbar">
-                  <i :style="{ width: j.score + '%', background: PANEL_COLORS[j.name] || '#3A63FF' }"></i>
+                  <i :style="{ width: j.score + '%', background: PANEL_COLORS[j.name] || 'var(--judge-1)' }"></i>
                 </div>
                 <b>{{ j.score }}</b>
               </div>
             </div>
           </div>
-          <div style="font-size: 12.5px; color: #4a5568; margin-top: 8px">
+          <div style="font-size: 12.5px; color: var(--text-2); margin-top: 8px">
             {{ debate.panel.summary }}
-            <b v-if="debate.panel.max - debate.panel.min >= 20" style="color: #c2671e">（分歧大 = 有争议点，见下）</b>
+            <b v-if="debate.panel.max - debate.panel.min >= 20" style="color: var(--warn)">（分歧大 = 有争议点，见下）</b>
           </div>
 
           <div v-if="(debate.panel.consensus || []).length" style="margin-top: 14px">
-            <b style="font-size: 12.5px; color: #c0392b">多位裁判都提到的问题</b>
+            <b style="font-size: 12.5px; color: var(--danger)">多位裁判都提到的问题</b>
             <div
               v-for="(c, i) in debate.panel.consensus"
               :key="i"
-              style="background: #fff; border: 1px solid #edeff5; border-radius: 10px; padding: 10px 12px; margin-top: 8px"
+              style="background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 8px"
             >
-              <div style="font-size: 11.5px; color: #8a909c">{{ c.category }} · {{ c.agreed }}</div>
-              <div v-if="c.quote" style="font-size: 12.5px; color: #4a5568; margin: 3px 0">你写的「{{ c.quote }}」</div>
-              <div style="font-size: 12.5px; color: #c0392b">{{ c.why }}</div>
-              <div style="font-size: 12.5px; color: #0e9f6e; margin-top: 4px">改成：{{ c.fix }}</div>
+              <div style="font-size: 11.5px; color: var(--muted)">{{ c.category }} · {{ c.agreed }}</div>
+              <div v-if="c.quote" style="font-size: 12.5px; color: var(--text-2); margin: 3px 0">你写的「{{ c.quote }}」</div>
+              <div style="font-size: 12.5px; color: var(--danger)">{{ c.why }}</div>
+              <div style="font-size: 12.5px; color: var(--ok); margin-top: 4px">改成：{{ c.fix }}</div>
             </div>
           </div>
 
@@ -549,20 +550,20 @@ function onPosted(e) {
             <div
               v-for="j in panelJudges"
               :key="j.name"
-              style="background: #fff; border: 1px solid #edeff5; border-radius: 10px; padding: 10px 12px; margin-top: 8px"
+              style="background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 8px"
             >
               <div class="row" style="justify-content: space-between">
-                <b style="font-size: 12.5px" :style="{ color: PANEL_COLORS[j.name] || '#3A63FF' }">{{ j.name }}</b>
-                <span style="font-size: 12px; color: #8a909c">{{ j.score }} 分 · {{ j.lens }}</span>
+                <b style="font-size: 12.5px" :style="{ color: PANEL_COLORS[j.name] || 'var(--judge-1)' }">{{ j.name }}</b>
+                <span style="font-size: 12px; color: var(--muted)">{{ j.score }} 分 · {{ j.lens }}</span>
               </div>
               <div v-if="(j.scoringPoints || []).length" style="margin-top: 6px">
-                <div v-for="(s, i) in j.scoringPoints" :key="i" style="font-size: 12px; color: #0e9f6e">＋ {{ s }}</div>
+                <div v-for="(s, i) in j.scoringPoints" :key="i" style="font-size: 12px; color: var(--ok)">＋ {{ s }}</div>
               </div>
-              <div v-for="(w, i) in (j.weaknesses || []).slice(0, 2)" :key="'w' + i" style="margin-top: 6px; font-size: 12px; color: #4a5568">
+              <div v-for="(w, i) in (j.weaknesses || []).slice(0, 2)" :key="'w' + i" style="margin-top: 6px; font-size: 12px; color: var(--text-2)">
                 － {{ w.why }}
-                <span style="color: #0e9f6e">（{{ (w.fix || '').slice(0, 40) }}）</span>
+                <span style="color: var(--ok)">（{{ (w.fix || '').slice(0, 40) }}）</span>
               </div>
-              <div v-if="j.comment" style="font-size: 11.5px; color: #a8adb8; margin-top: 6px">{{ j.comment }}</div>
+              <div v-if="j.comment" style="font-size: 11.5px; color: var(--muted-3); margin-top: 6px">{{ j.comment }}</div>
             </div>
           </div>
         </template>
@@ -596,7 +597,7 @@ function onPosted(e) {
 /* ---- 抓漏明细（2026-11-28） ---- */
 .flaw-list {
   margin-top: 12px;
-  border-top: 1px solid var(--line, #f2f3f5);
+  border-top: 1px solid var(--line, var(--line-soft));
   padding-top: 10px;
 }
 .flaw-head-line {
@@ -604,15 +605,15 @@ function onPosted(e) {
   align-items: center;
   gap: 10px;
   font-size: 12.5px;
-  color: #6b7280;
+  color: var(--muted);
   margin-bottom: 6px;
 }
 .flaw-count {
-  color: #8a909c;
+  color: var(--muted);
 }
 .flaw-row {
   padding: 7px 0;
-  border-top: 1px dashed var(--line, #f2f3f5);
+  border-top: 1px dashed var(--line, var(--line-soft));
 }
 .flaw-row:first-of-type {
   border-top: none;
@@ -623,16 +624,16 @@ function onPosted(e) {
   align-items: center;
   gap: 8px;
   font-size: 12px;
-  color: #8a909c;
+  color: var(--muted);
 }
 .flaw-seg {
-  color: #4a5568;
+  color: var(--text-2);
 }
 .flaw-type {
   padding: 0 6px;
   border-radius: 4px;
-  background: #fff3e0;
-  color: #b26a00;
+  background: var(--warn-weak);
+  color: var(--warn-ink);
   font-size: 11.5px;
 }
 .flaw-hit {
@@ -641,22 +642,22 @@ function onPosted(e) {
   font-size: 11.5px;
 }
 .flaw-hit.hit {
-  background: #e6f6ee;
-  color: #0e9f6e;
+  background: var(--ok-weak);
+  color: var(--ok);
 }
 .flaw-hit.miss {
-  background: #fdecec;
-  color: #c0392b;
+  background: var(--danger-weak);
+  color: var(--danger);
 }
 .flaw-hit.none {
-  background: #f2f3f5;
-  color: #8a909c;
+  background: var(--panel-on);
+  color: var(--muted);
 }
 .flaw-quote {
   margin-top: 4px;
   font-size: 13px;
   line-height: 1.7;
-  color: #1d2129;
+  color: var(--text);
   word-break: break-word;
 }
 

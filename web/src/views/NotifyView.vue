@@ -81,7 +81,7 @@ function open(item) {
 
   <p class="sub">
     评论、回复、点赞、@ 提及都会出现在这里 · 共 {{ total }} 条<span v-if="unread.notifyCount > 0">
-      · <b style="color: #4c9aff">{{ unread.notifyCount }} 条未读</b></span>
+      · <b style="color: var(--accent)">{{ unread.notifyCount }} 条未读</b></span>
   </p>
 
   <div v-if="error" class="card"><div class="empty">{{ error }}</div></div>

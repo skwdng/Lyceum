@@ -262,27 +262,27 @@ onMounted(load);
   min-height: 44px;
   border-radius: 12px;
   border: 1px solid var(--line);
-  background: var(--card);
-  color: var(--sub);
+  background: var(--panel);
+  color: var(--muted);
   font-size: 13.5px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
 }
-.mv-tab.on { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 600; }
+.mv-tab.on { background: var(--accent); border-color: var(--accent); color: var(--text-inverse); font-weight: 600; }
 .mv-badge {
   min-width: 18px;
   height: 18px;
   line-height: 18px;
   padding: 0 5px;
   border-radius: 9px;
-  background: var(--blue-w);
-  color: var(--blue);
+  background: var(--accent-weak);
+  color: var(--accent);
   font-size: 11px;
   font-weight: 600;
 }
-.mv-tab.on .mv-badge { background: rgba(255, 255, 255, 0.24); color: #fff; }
+.mv-tab.on .mv-badge { background: rgba(255, 255, 255, 0.24); color: var(--text-inverse); }
 
 /* 骨架（加载中） */
 .mv-sk { padding: 14px 0; }
@@ -290,7 +290,7 @@ onMounted(load);
   display: block;
   height: 14px;
   border-radius: 7px;
-  background: var(--track, #f1efe9);
+  background: var(--track, var(--track));
   margin-bottom: 10px;
   animation: mvPulse 1.2s ease-in-out infinite;
 }
@@ -311,14 +311,14 @@ onMounted(load);
   gap: 10px;
   flex-wrap: wrap;
   padding: 11px 2px;
-  border-top: 1px solid #f3f1eb;
+  border-top: 1px solid var(--line-soft);
   min-width: 0;
 }
 .mv-row:first-child { border-top: none; }
 .mv-main { flex: 1; min-width: 180px; }
 .mv-title {
   font-size: 13.5px;
-  color: var(--ink);
+  color: var(--text);
   line-height: 1.55;
   overflow-wrap: anywhere;
   word-break: break-word;
@@ -330,16 +330,16 @@ onMounted(load);
   flex-wrap: wrap;
   margin-top: 3px;
   font-size: 12px;
-  color: var(--sub);
+  color: var(--muted);
 }
 .mv-kv { white-space: nowrap; }
-.mv-time { color: #a8adb8; }
-.mv-score { color: var(--blue); font-weight: 700; }
+.mv-time { color: var(--muted-3); }
+.mv-score { color: var(--accent); font-weight: 700; }
 .mv-acts { display: flex; gap: 8px; flex-shrink: 0; }
 
 .mv-empty { padding: 26px 0; text-align: center; }
-.mv-empty-t { font-size: 13.5px; color: var(--ink); }
-.mv-empty-d { font-size: 12px; color: var(--sub); margin-top: 4px; }
+.mv-empty-t { font-size: 13.5px; color: var(--text); }
+.mv-empty-d { font-size: 12px; color: var(--muted); margin-top: 4px; }
 
 @media (max-width: 520px) {
   .mv-title { font-size: 13px; }

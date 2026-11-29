@@ -170,7 +170,7 @@ function errText(e) {
       <div class="card" style="display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap">
         <div style="flex: 1; min-width: 240px">
           <b style="font-size: 13px">自己出一个辩题 <span class="tag b">AI 审核</span></b>
-          <div style="font-size: 11.5px; color: #8a909c; margin: 4px 0 8px">
+          <div style="font-size: 11.5px; color: var(--muted); margin: 4px 0 8px">
             写一句你关心的问题，会先过可辩性审核
           </div>
           <input
@@ -187,9 +187,9 @@ function errText(e) {
 
       <div class="card">
         <b style="font-size: 13px">当前席位</b>
-        <div style="font-size: 12.5px; color: #4a5568; margin-top: 6px; line-height: 1.8">
-          <b style="color: #2f5bea">{{ debate.mySeats.length ? debate.mySeats.join('、') : '未选择' }}</b> · 本场发言
-          <b style="color: #2f5bea">{{ debate.myTurnCount }}</b> 次
+        <div style="font-size: 12.5px; color: var(--text-2); margin-top: 6px; line-height: 1.8">
+          <b style="color: var(--accent)">{{ debate.mySeats.length ? debate.mySeats.join('、') : '未选择' }}</b> · 本场发言
+          <b style="color: var(--accent)">{{ debate.myTurnCount }}</b> 次
         </div>
         <div class="row" style="margin-top: 8px">
           <button class="btn sm ghost" @click="openSeat(null)">改席位</button>
@@ -225,7 +225,7 @@ function errText(e) {
         <div class="card">
           <div class="row" style="justify-content: space-between; margin-bottom: 10px">
             <b style="font-size: 13px">🔥 热辩榜</b>
-            <a style="font-size: 12px; color: #2f5bea; cursor: pointer" @click="router.push({ name: 'hot' })">
+            <a style="font-size: 12px; color: var(--accent); cursor: pointer" @click="router.push({ name: 'hot' })">
               完整榜单 →
             </a>
           </div>
@@ -245,7 +245,7 @@ function errText(e) {
               <div class="sc">{{ x.score }}</div>
             </div>
           </div>
-          <div style="font-size: 11px; color: #a8adb8; margin-top: 10px">
+          <div style="font-size: 11px; color: var(--muted-3); margin-top: 10px">
             实时热度 · 开辩、发言、打完都会加分，随时间衰减
           </div>
         </div>
@@ -301,7 +301,7 @@ function errText(e) {
       </div>
 
       <div class="row" style="margin-top: 14px; gap: 8px">
-        <span style="font-size: 12.5px; color: #4a5568">节奏</span>
+        <span style="font-size: 12.5px; color: var(--text-2)">节奏</span>
         <button
           v-for="p in [['tight', '紧凑', '赶时间，练单点'], ['normal', '标准', '一次完整论证'], ['loose', '宽松', '慢慢想、写足']]"
           :key="p[0]"
@@ -312,11 +312,11 @@ function errText(e) {
         >
           {{ p[1] }}
         </button>
-        <span style="font-size: 11.5px; color: #8a909c">各环节时长不同：立论 {{ paceHintText }}</span>
+        <span style="font-size: 11.5px; color: var(--muted)">各环节时长不同：立论 {{ paceHintText }}</span>
       </div>
 
       <div class="row" style="margin-top: 10px; gap: 8px">
-        <span style="font-size: 12.5px; color: #4a5568">陪练强度</span>
+        <span style="font-size: 12.5px; color: var(--text-2)">陪练强度</span>
         <button
           v-for="p in [['novice', '新手', '给你台阶，不抓漏洞'], ['pro', '进阶', '正常对抗'], ['contest', '竞赛', '专抓你的漏洞，会埋雷']]"
           :key="p[0]"
@@ -327,13 +327,13 @@ function errText(e) {
         >
           {{ p[1] }}
         </button>
-        <span style="font-size: 11.5px; color: #8a909c">竞赛难度会故意犯逻辑错误，等你抓</span>
+        <span style="font-size: 11.5px; color: var(--muted)">竞赛难度会故意犯逻辑错误，等你抓</span>
       </div>
 
       <!-- AI 档位：基础版未启用时后端 available=false，这里整行不出现（不是置灰） -->
-      <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #f3f1eb">
+      <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line-soft)">
         <div class="row" style="gap: 8px; align-items: center; flex-wrap: wrap">
-          <span style="font-size: 12.5px; color: #4a5568">AI 档位</span>
+          <span style="font-size: 12.5px; color: var(--text-2)">AI 档位</span>
           <button
             v-for="t in tierList"
             :key="t.key"
@@ -345,7 +345,7 @@ function errText(e) {
             {{ t.label }}
           </button>
         </div>
-        <div style="font-size: 11.5px; color: #a8adb8; margin-top: 6px; line-height: 1.6">
+        <div style="font-size: 11.5px; color: var(--muted-3); margin-top: 6px; line-height: 1.6">
           {{ (curTier && curTier.note) || '' }}
         </div>
       </div>
@@ -355,7 +355,7 @@ function errText(e) {
           已选：<b>{{ [...debate.mySeats].sort().join(' ') }}</b> · 本场你将发言
           <b>{{ debate.myTurnCount }}</b> 次 · 节奏 <b>{{ paceName }}</b> · 档位 <b>{{ tierName }}</b>
         </template>
-        <span v-else style="color: #C2671E">还没选席位 —— 点上面的席位卡选一个（可多选）才能进入对局</span>
+        <span v-else style="color: var(--warn)">还没选席位 —— 点上面的席位卡选一个（可多选）才能进入对局</span>
       </div>
 
       <div class="row" style="justify-content: flex-end; margin-top: 16px">
@@ -372,7 +372,7 @@ function errText(e) {
     <div class="panel" style="width: min(560px, 100%)">
       <div class="row" style="gap: 10px; margin-bottom: 6px">
         <span style="font-size: 22px">{{ audit.loading ? '⏳' : audit.result === 'REJECT' ? '⛔' : '✏️' }}</span>
-        <h2 :style="{ margin: 0, color: audit.loading ? '#8A909C' : audit.result === 'REJECT' ? '#C0392B' : '#C2671E' }">
+        <h2 :style="{ margin: 0, color: audit.loading ? 'var(--muted)' : audit.result === 'REJECT' ? 'var(--danger)' : 'var(--warn)' }">
           {{ audit.loading ? 'AI 审核中…' : '需要修改' }}
         </h2>
         <span v-if="audit.cached" class="tag">命中缓存</span>
@@ -382,7 +382,7 @@ function errText(e) {
       <div v-if="audit.loading" class="sum">正在判断：是否可辩 · 正反是否平衡 · 是否合规</div>
       <template v-else>
         <div class="sum"><b>结论：</b>{{ audit.reason }}</div>
-        <div v-if="(audit.suggestions || []).length" style="margin-top: 12px; font-size: 12.5px; color: #6b7280">
+        <div v-if="(audit.suggestions || []).length" style="margin-top: 12px; font-size: 12.5px; color: var(--muted)">
           试试这些改写：
         </div>
         <div v-for="(s, i) in audit.suggestions || []" :key="i" class="row" style="margin-top: 6px">

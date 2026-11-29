@@ -72,19 +72,19 @@ function reset() {
 .skin {
   text-align: left;
   border: 1px solid var(--line);
-  background: var(--card);
+  background: var(--panel);
   border-radius: 12px;
   padding: 12px;
   cursor: pointer;
   transition: box-shadow 0.15s, transform 0.15s;
 }
 .skin:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08); }
-.skin.on { outline: 2px solid var(--blue); outline-offset: 1px; }
+.skin.on { outline: 2px solid var(--accent); outline-offset: 1px; }
 .sw { display: flex; height: 34px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
 .sw i { flex: 1; }
 .nm { margin-top: 9px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
-.ds { margin-top: 3px; font-size: 11.5px; color: var(--sub); line-height: 1.6; }
-code { font-family: Consolas, monospace; font-size: 11px; background: var(--blue-w); padding: 1px 4px; border-radius: 4px; }
+.ds { margin-top: 3px; font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+code { font-family: Consolas, monospace; font-size: 11px; background: var(--accent-weak); padding: 1px 4px; border-radius: 4px; }
 @media (max-width: 860px) {
   .wrap { padding: 16px; min-width: 0; }
   .skins { grid-template-columns: 1fr; gap: 10px; }

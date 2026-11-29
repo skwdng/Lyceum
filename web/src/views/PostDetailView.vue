@@ -324,7 +324,7 @@ function gotoTag(id) {
         <span v-if="post" :class="typeClass(post.type)">{{ typeName(post.type) }}</span>
       </div>
       <div v-if="post" style="display: flex; align-items: center; gap: 10px">
-        <div style="font-size: 12.5px; color: #86909c">
+        <div style="font-size: 12.5px; color: var(--muted)">
           {{ post.viewCount }} 次浏览 · 最后回复 {{ post.lastCommentAt ? fmt(post.lastCommentAt) : '暂无' }}
         </div>
         <button v-if="!isMine" class="btn btn-sm" @click="openReport('POST', post.id)">⋯ 举报</button>
@@ -333,14 +333,14 @@ function gotoTag(id) {
 
     <div
       v-if="ban && ban.banned"
-      style="display: flex; align-items: center; gap: 10px; background: #fff7e8; border: 1px solid #ffe4ba; color: #b8740a; border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: 13px"
+      style="display: flex; align-items: center; gap: 10px; background: var(--warn-weak); border: 1px solid var(--warn); color: var(--warn-ink); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: 13px"
     >
       <b>你已被禁言</b>
       <span>至 {{ ban.until ? new Date(ban.until).toLocaleString() : '' }}{{ ban.reason ? ' · 原因：' + ban.reason : '' }}</span>
       <span style="opacity: 0.75; margin-left: auto">不能发帖 / 评论 / 编辑 / 点赞，浏览正常</span>
     </div>
 
-    <div v-if="loading && !post" class="ccard" style="padding: 48px; text-align: center; color: #86909c">
+    <div v-if="loading && !post" class="ccard" style="padding: 48px; text-align: center; color: var(--muted)">
       正在加载帖子…
     </div>
 
@@ -348,11 +348,11 @@ function gotoTag(id) {
       <div class="comm-main">
         <div class="ccard" style="padding: 24px 26px">
           <h2 style="font-size: 20px; font-weight: 700; line-height: 1.5; margin-bottom: 16px">{{ post.title }}</h2>
-          <div style="display: flex; align-items: center; gap: 10px; padding-bottom: 16px; border-bottom: 1px solid #f2f3f5; margin-bottom: 18px">
+          <div style="display: flex; align-items: center; gap: 10px; padding-bottom: 16px; border-bottom: 1px solid var(--line-soft); margin-bottom: 18px">
             <div class="reply-av" style="width: 34px; height: 34px; border-radius: 9px">{{ initial(post.authorName) }}</div>
             <div>
               <div style="font-size: 13px; font-weight: 600">{{ post.authorName }}</div>
-              <div style="font-size: 11.5px; color: #a9aeb8; margin-top: 1px">
+              <div style="font-size: 11.5px; color: var(--muted-3); margin-top: 1px">
                 发布于 {{ fmt(post.createdAt) }}{{ topic ? ' · 辩题「' + topic + '」' : '' }}
               </div>
             </div>
@@ -375,7 +375,7 @@ function gotoTag(id) {
             >{{ t.name }}</span>
           </div>
 
-          <div style="display: flex; gap: 10px; margin-top: 22px; padding-top: 18px; border-top: 1px solid #f2f3f5">
+          <div style="display: flex; gap: 10px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line-soft)">
             <button class="btn" :class="{ 'btn-primary': post.liked }" @click="toggleLike">
               👍 {{ post.liked ? '已赞' : '点赞' }} {{ post.likeCount }}
             </button>
@@ -384,7 +384,7 @@ function gotoTag(id) {
 
         <div class="ccard" style="padding: 20px 24px; margin-top: 16px">
           <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px">
-            全部回复 <span style="color: #86909c; font-size: 12.5px; font-weight: 400">（{{ post.commentCount }}）</span>
+            全部回复 <span style="color: var(--muted); font-size: 12.5px; font-weight: 400">（{{ post.commentCount }}）</span>
           </div>
           <template v-if="comments.length">
             <CommentNode
@@ -401,7 +401,7 @@ function gotoTag(id) {
               @submit-reply="submitInlineReply"
             />
           </template>
-          <div v-else style="padding: 26px 0; text-align: center; color: #86909c; font-size: 13px">
+          <div v-else style="padding: 26px 0; text-align: center; color: var(--muted); font-size: 13px">
             还没有回复，来抢沙发
           </div>
 
@@ -422,13 +422,13 @@ function gotoTag(id) {
             v-model="draft"
             maxlength="1000"
             placeholder="说说你的看法…（输入 @ 可以 @ 人）"
-            style="width: 100%; min-height: 96px; border: 1px solid #e5e6eb; border-radius: 9px; padding: 12px 14px; font-size: 14px; line-height: 1.7; outline: none; resize: vertical; font-family: inherit"
+            style="width: 100%; min-height: 96px; border: 1px solid var(--line); border-radius: 9px; padding: 12px 14px; font-size: 14px; line-height: 1.7; outline: none; resize: vertical; font-family: inherit"
             @input="mention.onInput"
             @keydown="mention.onKey"
             @blur="setTimeout(mention.close, 120)"
           ></textarea>
           <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 12px">
-            <span style="font-size: 11.5px; color: #a9aeb8">{{ String(draft || '').length }} / 1000</span>
+            <span style="font-size: 11.5px; color: var(--muted-3)">{{ String(draft || '').length }} / 1000</span>
             <button class="btn btn-primary btn-sm" @click="submitReply">发布回复</button>
           </div>
         </div>
@@ -455,7 +455,7 @@ function gotoTag(id) {
               <span style="flex: 1">{{ String(x.title || '').slice(0, 18) }}…</span>
             </div>
           </template>
-          <div v-else style="font-size: 12.5px; color: #a9aeb8">暂无</div>
+          <div v-else style="font-size: 12.5px; color: var(--muted-3)">暂无</div>
         </div>
       </div>
     </div>
