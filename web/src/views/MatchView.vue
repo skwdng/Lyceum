@@ -686,10 +686,28 @@ const flawTarget = computed(() => {
   return t ? t.seat + ' · ' + t.seg : '';
 });
 
+/**
+ * 抓漏作答（2026-12-03 修正）：
+ * 之前这里只弹 toast、不发请求 —— 前端从没调过 /point，导致 sy_flaw.hit 永远 NULL，
+ * 复盘页永远「0/16 已抓到」、评分里的 flawHits 也永远是 0。
+ * 现在把 {step, type} 提交给后端判定：hit=true 抓对、false 抓错（返回 correct 告知真正的雷）。
+ */
 async function answerFlaw(opt) {
-  // 判定由后端在下一轮计分里体现；这里只需要把用户的选择记下并关闭面板
-  toast('已记录你的判断：「' + opt + '」');
-  debate.flawOffer = null;
+  const o = debate.flawOffer;
+  if (!o || !debate.matchId) return;
+  debate.flawOffer = null;                       // 先收面板，避免连点重复提交
+  try {
+    const r = await debateApi.point(debate.matchId, o.step, opt);
+    if (r && r.ok) {
+      toast(r.hit ? '抓对了：「' + opt + '」' : '没抓到，那一处其实是「' + (r.correct || '未知') + '」');
+    } else if (r && r.reason === 'already-answered') {
+      toast('这一轮已经判过了');
+    } else {
+      toast((r && r.reason) || '这一轮没有可抓的漏洞');
+    }
+  } catch (e) {
+    toast((e && e.message) || '提交失败，请重试');
+  }
 }
 
 async function exitMatch() {

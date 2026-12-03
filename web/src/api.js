@@ -218,6 +218,12 @@ export const debateApi = {
   /** 辅助库（对局内的提示/来源）：{seat, stage, hints:[{kind,text,basis}], sources:[{title,note}], generatedBy} */
   assist: (matchId) => http.get('/api/matches/' + matchId + '/assist'),
   buzz: (matchId) => http.post('/api/matches/' + matchId + '/buzz'),
+  /**
+   * 抓漏作答：指出某轮 AI 发言埋的逻辑漏洞。
+   * body {step, type}；返回 { ok, hit, correct, chosen } —— hit=false 表示抓错，correct 是真正的雷类型。
+   * 已在 2026-12-03 接上：此前前端只有 UI、没有这个调用，导致 sy_flaw.hit 永远是 NULL。
+   */
+  point: (matchId, step, type) => http.post('/api/matches/' + matchId + '/point', { step, type }),
   skip: (matchId) => http.post('/api/matches/' + matchId + '/skip'),
   review: (matchId) => http.get('/api/matches/' + matchId + '/review'),
   /** 本场「雷」清单（抓漏面板用）：step / type / hit / content / seg / seat */
