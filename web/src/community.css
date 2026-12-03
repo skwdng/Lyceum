@@ -266,3 +266,14 @@
 .cm .page-head { align-items: center; }
 .cm .page-head > div:first-child { min-width: 0; }
 .cm .page-head > div:last-child { flex-shrink: 0; }
+
+/* 手机端：社区两栏塌成单栏（2026-12-03）。
+ * 原先 .comm 只有桌面两栏写法，.comm-side 固定 262px 会把 .comm-main 挤到 78px，
+ * 卡片里 .post-reply 再占 74px，导致 .post-main 宽度为 0、标题被压成竖条。
+ * DOM 顺序本来就是 main → side，塌成 column 后列表在上、侧栏在下，不需要 order。
+ */
+@media (max-width:860px){
+  .cm .comm{flex-direction:column;gap:12px}
+  .cm .comm-main{width:100%}
+  .cm .comm-side{width:100%}
+}

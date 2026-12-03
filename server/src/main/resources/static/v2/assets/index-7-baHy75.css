@@ -2308,7 +2308,19 @@ table.t tr:last-child td { border-bottom: none; }
 /* 新版补丁：页头右侧操作区固定不换行（旧版 page-head 是 wrap，宽屏会掉到下一行） */
 .cm .page-head { align-items: center; }
 .cm .page-head > div:first-child { min-width: 0; }
-.cm .page-head > div:last-child { flex-shrink: 0; }/* 批 3：视频样式
+.cm .page-head > div:last-child { flex-shrink: 0; }
+
+/* 手机端：社区两栏塌成单栏（2026-12-03）。
+ * 原先 .comm 只有桌面两栏写法，.comm-side 固定 262px 会把 .comm-main 挤到 78px，
+ * 卡片里 .post-reply 再占 74px，导致 .post-main 宽度为 0、标题被压成竖条。
+ * DOM 顺序本来就是 main → side，塌成 column 后列表在上、侧栏在下，不需要 order。
+ */
+@media (max-width:860px){
+  .cm .comm{flex-direction:column;gap:12px}
+  .cm .comm-main{width:100%}
+  .cm .comm-side{width:100%}
+}
+/* 批 3：视频样式
  *
  * 整段从旧 css/app.css 的 L302–L349（视频（辩论短视频）那一段，含它的手机端 media query）原样搬过来，
  * 数值未改。
