@@ -639,6 +639,9 @@ siyige:
 ## 14. 技术实现
 
 > 本章与《思弈阁·项目计划书（技术方案分册）》一致；技术栈按作者已交付项目校准（GitHub `skwdng`：`xiaoc-kuaisong` = Spring Boot + MyBatis + MySQL + Redis + 小程序/Web；`123c` = Java Feed 系统）。
+>
+> ⚠️ **§14.1 是「计划书口径」**（照作者已交付项目校准）。后端实际实现有 **6 处与它不同**（数据访问 / AI 调用 / 鉴权 / 流式 / 房间通道 / 部署），
+> **读技术栈请以 §14.9 为准**；§14.10 另列其他已知文档漂移。
 
 ### 14.1 技术选型
 
@@ -651,34 +654,46 @@ siyige:
 | 层 | 技术 | 版本 | 用途 |
 |---|---|---|---|
 | 运行环境 | Java（LTS） | 17 | 虚拟线程、record 可用 |
-| 应用框架 | Spring Boot | 3.2.x | 自动装配、起步依赖 |
+| 应用框架 | Spring Boot | 3.2.x（实际 3.3.x） | 自动装配、起步依赖 |
 | 常规接口 | Spring Web MVC | 6.1.x | 同步 CRUD（辩题/记录/房间） |
-| 流式输出 | Spring WebFlux | 6.1.x | AI 发言 SSE（`Flux<ServerSentEvent>`） |
-| 房间事件 | Spring WebSocket + STOMP | 6.1.x | 入座、开局、轮转、发言广播 |
-| 鉴权 | Spring Security + JWT | 6.2.x | 无状态鉴权 |
-| ORM | MyBatis-Plus | 3.5.x | 复杂统计直接写 SQL |
+| 流式输出 | Spring WebFlux | 6.1.x | AI 发言 SSE（`Flux<ServerSentEvent>`）**（计划；实际自写 SseHub，见 §14.9）** |
+| 房间事件 | Spring WebSocket + STOMP | 6.1.x | 入座、开局、轮转、发言广播**（计划；实际裸 WS /ws/chat，见 §14.9）** |
+| 鉴权 | Spring Security + JWT | 6.2.x | 无状态鉴权**（计划；实际自写 Filter + BCrypt，见 §14.9）** |
+| ORM | MyBatis-Plus | 3.5.x | 复杂统计直接写 SQL**（计划；实际 JdbcTemplate 手写 SQL，见 §14.9）** |
 | 数据库 | MySQL | 8.0 | InnoDB + utf8mb4 + ngram 全文索引 |
 | 缓存/状态 | Redis | 7.x | 房间快照、发言令牌、限流、榜单 |
-| AI 框架 | Spring AI | 1.x | `ChatClient.stream()` / `.entity()` / `@Tool` |
+| AI 框架 | Spring AI | 1.x | `ChatClient.stream()` / `.entity()` / `@Tool`**（计划；实际自写 LlmClient，见 §14.9）** |
 | 模型 | DeepSeek API（OpenAI 兼容） | – | deepseek-chat |
 | 前端 | Vue 3 + Vite 6 + Pinia（**无 UI 库、无图表库**） | – | 见 §24（§14.1 为原计划，实际按 §24 实现） |
 | SSE 客户端 | `@microsoft/fetch-event-source` | 2.x | 原生 EventSource 不能带 header |
-| 部署 | Docker Compose + Nginx | – | 一键起 MySQL/Redis/App/Nginx |
+| 部署 | Docker Compose + Nginx | – | 一键起 MySQL/Redis/App/Nginx**（计划；实际 systemd + nginx，见 §14.9）** |
 
 ### 14.2 工程结构
 
+> 下表是**实际交付**的包结构（按 2026-12-03 的代码统计，共 195 个 Java 文件 / 25,973 行）。
+> 与 §14.1 计划稿的差异（尤其没有 `domain/` 的 mapper 层）见 §14.9。
+
 ```
 com.siyige
-├─ api/            Controller、DTO、统一响应、异常处理
-├─ auth/           JWT 过滤器、UserDetails
-├─ room/           RoomService、SeatService、RoomSnapshot（Redis）
-├─ debate/         Format（赛制常量）、TurnEngine（纯函数）、TurnService、TimerService
-├─ ai/             DebaterAgent、JudgeAgent、PromptTemplates、SafeJson（兜底解析）
-├─ voice/          AsrController、AsrClient（浏览器不支持的兜底）
-├─ score/          ScorePipeline、DiagnosisService（五维聚合）
-├─ record/         RecordService
-├─ domain/         entity + mapper（MyBatis-Plus）
-└─ common/         RedisLock、RateLimiter、Result
+├─ api/            辩论侧 HTTP：ApiController（对局/回合/复盘/记录）、RoomController、ShortLinkController
+│                  SseHub（自写 SSE 广播）、ApiErrors
+├─ auth/           26 类：JwtService、JwtAuthFilter、AuthService、RedisTokenBlacklist、AuthController（手机号注册）
+├─ engine/         TurnEngine（纯函数推进器，单人/房间共用同一份）
+├─ domain/         Format（赛制常量）、Pace（节奏参数）
+├─ service/        10 类：MatchService、RoomService、ScoreService、FlawService、EvidenceService
+│                  BriefService、AuditService、UtteranceCheck、SpeechAudit、ShortLinkService
+├─ repo/           Store（对局/回合/记录/诊断，JdbcTemplate 手写 SQL）、RoomStore、DataSeeder、EvidenceSeeder、Times
+├─ ai/             5 类：LlmClient（OpenAI 兼容、token 计量）、AiService、Personas、QuoteGuard、AiTier
+├─ judges/         3 类：AiJudgeService（4 裁判并行）、JudgePersonas、JudgeController
+├─ community/      31 类：CommunityService、CommentService、NotificationService、TagService、SensitiveWordMasker
+│                  + ai/（AiQueue 生产者、AiReplyHandler 消费者、AiPromptBuilder、AiUsageGuard）
+├─ social/         13 类：FriendService、ChatService、ChatPusher、ChatWsConfig、SocialRepo、未读计数（Redis/内存双实现）
+├─ video/          4 类：VideoController、MachineAuditService、VideoRepo、VideoSeeder
+├─ billing/        7 类：WalletService、WalletRepo、PayService、UserLlmService（用户自带模型 Key）
+├─ admin/          74 类：账号/内容/视频审核/举报/标签/辩题/参数（ConfigKey 43 项）/词表/告警/统计/RBAC
+│                  子包 alert · analytics · config · rbac · words
+├─ track/          6 类：TrackService、RedisPvStore/NoopPvStore、DayKeys、TrackController
+└─ hot/            HotRank（热辩榜：只做曝光，不做用户排名）
 ```
 
 ### 14.3 关键实现条款
@@ -777,6 +792,37 @@ location /api/ {
 | 第 2 周 AI 对辩 | M2 + M3 + M4 | 房间与赛制引擎先于 AI（否则 AI 无处接入） |
 | 第 3 周 4v4 与观战 | M5 + M6 | 语音与评分；观战降 P2 |
 | 第 4 周 画像与收尾 | M7 | 记录、动机、联调、答辩材料 |
+
+### 14.9 实际实现与 §14.1 的偏离（2026-12-03 追记，**以本节为准**）
+
+§14.1 是技术方案分册的**计划口径**；落地时按「够用、可 review、少依赖」做了收敛，以下 6 处与计划不同，一律**代码为准**：
+
+| 层 | §14.1 计划 | 实际实现 | 为什么改 | 怎么核对 |
+|---|---|---|---|---|
+| 数据访问 | MyBatis-Plus 3.5.x（entity + mapper） | **JdbcTemplate 手写 SQL**：`Store` + 33 个 `*Repo`，约 400 处 SQL | 统计聚合（五维滑窗、抓漏命中、画像、热榜）占大头，XML 反多一层；双库（H2 测试 + MySQL 生产）方言要逐字可控；SQL 全在 Java 里可 review，也能被 `SchemaParityTest` 校验 | `pom.xml` 只有 `spring-boot-starter-jdbc`；全仓 **0 处** `@Mapper` / `org.apache.ibatis`、**0 个** `mapper/*.xml` |
+| AI 调用 | Spring AI 1.x（`ChatClient.stream()` / `@Tool`） | **自写 `LlmClient`**（OpenAI 兼容 HTTP，约 270 行，含超时/降级/token 计量） | 全项目只需要「一次 chat」这一个动作，Spring AI 会带进一整套抽象与自动配置 | `ai/LlmClient.java`；配置项 `siyige.llm.base-url / api-key / model` |
+| 鉴权 | Spring Security 6.2 全栈 | **自写 `JwtAuthFilter` + `@Require` AOP**，只用 `spring-security-crypto` 的 BCrypt | 前台/后台两套独立令牌 + Redis 黑名单，用 Security 过滤链反而绕；注解式权限点更好读 | `auth/JwtAuthFilter`、`admin/rbac/RequireAspect`；`pom.xml` 无 `spring-boot-starter-security` |
+| 流式 | Spring WebFlux（`Flux<ServerSentEvent>`） | **自写 `SseHub`**（57 行，Servlet 容器内按 matchId 广播） | 全项目只有对局事件一处流，引 WebFlux 会带来两套响应式栈 | `api/SseHub.java`；端点 `/api/matches/{id}/events` |
+| 房间事件 | WebSocket + **STOMP** | **裸 WebSocket**（`/ws/chat`，自己管握手鉴权与推送） | 事件量小，STOMP 的 broker 抽象收益不明显 | `social/ChatWsConfig`、`ChatHandshakeInterceptor` |
+| 部署 | Docker Compose 起 MySQL/Redis/App/Nginx | **systemd + nginx**，仅 MySQL/Redis 走 Docker | 单机部署，systemd 管进程与重启更直接；Docker 只跑有状态服务 | `server/scripts/siyige.service`、`redis-siyige.conf` |
+| 框架版本 | Spring Boot 3.2.x | **3.3.x** | 随 parent 版本 | `pom.xml` |
+
+**为什么不改回计划口径**：这 6 处上面压着 34 个 Repo 类、约 400 处 SQL、1049 个用例与 22 个端到端脚本，换框架是纯风险零收益；**按本节对齐文档**即可。
+
+**答辩统一口径**：
+
+> 后端不用 ORM，用 `JdbcTemplate` 手写 SQL —— 统计与聚合查询占大头，SQL 直接放在 Java 里可 review、可逐字控制双库方言；
+> 鉴权与流式都是自写的薄层（一个过滤器 + 一个 SSE 广播器），只引入真正需要的依赖。
+
+### 14.10 其他已知文档漂移（同批追记）
+
+| # | 文档写的 | 实际 |
+|---|---|---|
+| 1 | §15 第 10 条：社区「标签整体删除」 | **标签已实现**（`sy_tag` / `sy_post_tag` / `TagService`，含热门标签与输入联想） |
+| 2 | §14.7 单元测试「覆盖率 ≥60%」 | 未接 JaCoCo，**不报百分比**；可报：131 个测试文件 / 18,160 行 / 1049 个用例、测试:生产 ≈ 0.70:1 |
+| 3 | §14.7 压测「8 席 × 10 房间」 | 只有 `k6_solo.js` 单人压测，未做多房间压测 |
+| 4 | 观战（P2） | **未实现**（全仓 `观战/spectator` 0 处），与「降为 P2」一致，材料里不要写成已有 |
+| 5 | §14.4 通道分工表里的 `/ws/room/{code}` | 实际只有 `/ws/chat`（好友私聊）；房间事件走同一套 SSE |
 
 ---
 
