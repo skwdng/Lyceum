@@ -1451,7 +1451,7 @@ web/
 - **R-ACT-02** 打点 MUST 用注解 + AOP 实现（`@Active`），MUST NOT 修改业务方法体。
 - **R-ACT-03** DAU MUST 用 HyperLogLog 按日记录，每天落库 `sy_daily_active`；
   WAU / MAU MUST 现场用 PFMERGE 合并计算，MUST NOT 额外建表。
-- **R-ACT-04** 本期 MUST NOT 做历史回填（当前无历史数据，且 H2 为内存库）。
+- **R-ACT-04** 本期 MUST NOT 做历史回填（决策时的现状：无历史数据；2026-11-28 已迁 MySQL 文件库、历史 27,110 行，但该决策仍成立——**不回填**）。
 
 ### 26.4 报表与导出
 
