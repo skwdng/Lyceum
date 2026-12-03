@@ -139,15 +139,6 @@ const payerLabel = computed(() => {
 });
 const activeSeat = computed(() => debate.seatAt(debate.stepNo) || '');
 
-/** 正在流式输出的气泡（模型一边生成一边显示，不用等整段） */
-const streamList = computed(() =>
-  Object.entries(debate.streaming || {}).map(([seat, x]) => ({
-    key: 'stream-' + seat,
-    seat,
-    seg: x.seg,
-    text: x.text
-  }))
-);
 
 /**
  * 反驳提示：从对方最近一条发言里按规则挑攻击角度。

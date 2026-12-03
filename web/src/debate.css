@@ -143,4 +143,23 @@
 @media (max-width: 860px) {
   .stage { grid-template-columns: 1fr; }
   .chat { height: calc(100vh - 380px); min-height: 300px; }
+
+  /* 选座：正/反各占一行，8 个格子不再一行硬塞（375px 屏上原来一格只有 33px 宽） */
+  .seats { grid-template-columns: 1fr; gap: 12px; }
+  .seat-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .seat { padding: 10px 4px; }
+
+  /* 单列后弹窗变高：优先让整块内容放得下（375×812 实测 779px 内容 / 708px 可视 = 溢出 71px） */
+  .seat-panel { max-height: calc(100vh - 44px); padding: 18px; }
+  .seat-panel .desc { margin-bottom: 8px; }
+  .seat-panel .presets { margin: 8px 0 2px; }
+  .seat-panel .sum { margin-top: 8px; }
+  .seat-panel > .row:last-child {
+    position: sticky;
+    bottom: -22px;
+    margin-top: 10px !important;
+    padding: 12px 0 8px;
+    background: var(--panel);
+    box-shadow: 0 -10px 14px -10px rgba(0, 0, 0, 0.18);
+  }
 }

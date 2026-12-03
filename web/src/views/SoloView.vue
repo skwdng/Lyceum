@@ -255,7 +255,7 @@ function errText(e) {
 
   <!-- ==================== 选座位面板 ==================== -->
   <div v-if="seatOpen" class="mask" @click.self="seatOpen = false">
-    <div class="panel">
+    <div class="panel seat-panel">
       <h2>你要坐哪几个位置？</h2>
       <div class="desc">选中的席位由你发言，其余自动由 AI 占满。多个位置 = 一个人分饰多角。</div>
 
