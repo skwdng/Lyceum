@@ -40,18 +40,15 @@ const totalLen = computed(() => {
 });
 const canEndSpeech = computed(() => !!debate.waiting && totalLen.value > 0);
 /**
- * 「催一下 / 直接显示全文 / 灰文案」三选一 —— 两个动作永远不同时出现：
- * · 有字在打字机里     → expand  「直接显示全文」（本地补全）
- * · 语句还没备好        → thinking 灰文案「对方正在组织语言…」（点了没反应）
- * · 语句已备好（ready） → nudge   「催一下」
- * 后端没给 aiState 时退回旧行为（canSkip 说了算），避免误把可催的回合变成灰文案。
+ * 「催一下 / 直接显示全文」两个动作分开：
+ * · 有字在打字机里 / 已生成待显示 → expand「直接显示全文」（本地补全）
+ * · 等 AI 开口或正在生成         → nudge「催一下」（减少固定等待，好了立刻发）
  */
 const speechAction = computed(() => {
   if (debate.waiting) return 'none';
   if (debate.hasTyping()) return 'expand';
-  const st = debate.aiState;
-  if (st === 'generating' || st === 'waiting') return 'thinking';
-  return debate.canSkip() ? 'nudge' : 'none';
+  if (debate.aiState === 'ready') return 'expand';
+  return 'nudge';
 });
 const speechText = computed(() => {
   const parts = segments.value.length
@@ -337,6 +334,8 @@ onBeforeUnmount(() => {
 // 用户反馈「打完之后页面自己跳了，连反应时间都没有」——现在改成留在本页，
 // 停掉播放与计时、输入区置灰（对话还能往上翻），由用户点「看复盘 / 退出」再走。
 const finishedCardClosed = ref(false);
+/** true = 对局已结束，但最后一句还在打字机里：先别弹卡片，等它说完 */
+const finishPending = ref(false);
 const finished = computed(() => {
   const st = (debate.match && debate.match.status) || '';
   return !!st && st !== 'RUNNING';
@@ -348,13 +347,30 @@ watch(
   (st, old) => {
     if (!st || st === 'RUNNING' || st === old) return;
     finishedCardClosed.value = false;
+    finishPending.value = true;
     debate.stopPoll();
     debate.stopClock();
-    // 先补完最后一条正在打字的发言，再停定时器——否则会出现「还没说完就判结束」
-    debate.finishTypingNow();
-    debate.stopTyping();
+    // 不掐断打字机：最后一条 AI 发言可能刚到，先让它说完再弹卡片。
+    // （以前这里 stopTyping，用户看到的就是「卡片先弹、话没说完」。）
     debate.waiting = false;
     if (st === 'FINISHED') toast('本场结束');
+    // 结束事件可能先于最后一条 turn 到达：补拉一次详情，把最后一句拿全
+    debate.load(true).catch(() => {});
+    // 兜底：如果一直没有打字任务（或最后一条丢失），1.2 秒后也把卡片放出来
+    setTimeout(() => {
+      if (!debate.hasTyping()) finishPending.value = false;
+    }, 1200);
+  }
+);
+
+// 最后一句打完 → 再等 0.7 秒让用户看清，然后弹「本场结束」卡片
+watch(
+  () => debate.hasTyping(),
+  (typing) => {
+    if (typing || !finishPending.value) return;
+    setTimeout(() => {
+      if (!debate.hasTyping()) finishPending.value = false;
+    }, 700);
   }
 );
 
@@ -761,7 +777,7 @@ const verdictOf = (t) => (t.typing ? '' : '');
     </div>
 
     <!-- 本场结束：留在本页先给结论与出口（不自动跳走） -->
-    <div v-if="finished && !finishedDismissed" class="card finish-card">
+    <div v-if="finished && !finishPending && !finishedDismissed" class="card finish-card">
       <div class="fin-top">
         <div class="fin-main">
           <b class="fin-title">本场结束</b>

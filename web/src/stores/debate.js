@@ -928,7 +928,10 @@ export const useDebateStore = defineStore('debate', {
         if (r && r.ok) {
           this.skipStep = step;
           this.skipUntil = Date.now() + 3000;
-          toast('已催，对方开始回应');
+          const why = String((r && r.reason) || '');
+          if (why === 'AI_GENERATING') toast('对方正在生成，完成后立刻发');
+          else if (why === 'AI_READY') toast('已经生成，马上显示');
+          else toast('已催，对方开始回应');
           await this.load(false);
         } else {
           toast((r && r.reason) || '现在不能催');
@@ -966,8 +969,8 @@ export const useDebateStore = defineStore('debate', {
       // 只要有字还在打字机里，按钮就必须在：这时它的含义是「显示全文」，
       // 不能被「本步已催过 / 上一步催过」挡住（历史 bug：点一次之后就再也点不到）。
       if (this.hasTyping()) return true;
-      // 语句还没备好（generating / waiting）：催也没用 → 不给可点按钮，界面显示灰文案
-      if (this.aiState === 'generating' || this.aiState === 'waiting') return false;
+      // 催一下 = 减少等待空档：waiting（还没开始生成）和 generating（生成中）
+      // 都允许点；生成中点了会提示「生成完立刻发」，不要再把它藏起来。
       const step = Number((this.match && this.match.step) || 0);
       // 催过一次只在**冷却期内**藏按钮（服务端受理了但 AI 还在生成时，别让按钮消失）
       if (this.skipStep === step && Date.now() < this.skipUntil) return false;
@@ -999,8 +1002,6 @@ export const useDebateStore = defineStore('debate', {
         return;
       }
       const beforeTurns = (this.turns || []).length;
-      // 语句还没备好（generating / waiting）：催也没用，点了什么都不做
-      if (this.aiState === 'generating' || this.aiState === 'waiting') return;
       await this.skipAi();
       // 服务端受理 ≠ 马上有新发言（AI 可能还在生成）。1.8s 内既没有新 turn、也还是没轮到我，
       // 就明确告诉用户「在组织语言」，而不是让界面看起来像点了没反应。

@@ -745,7 +745,16 @@ public class MatchService {
             return Map.of("ok", false, "reason", "别急，" + wait + " 秒后再催");
         }
 
-        // ③ 落库：CAS 记账（同一轮只有一次能记上），再改 deadline。
+        // ③ 已经在生成 / 已经生成：催的语义是「不再等固定间隔，好了立刻发」。
+        //    生成中没法再快，但如实记录一次并告诉前端「生成完立刻发」；已生成则直接放行。
+        if ("generating".equals(aiState) || "ready".equals(aiState)) {
+            if (store.setSkipIfNotSkipped(matchId, step, now) == 0)
+                return Map.of("ok", false, "reason", "这一轮已经催过了");
+            return Map.of("ok", true, "reason",
+                    "generating".equals(aiState) ? "AI_GENERATING" : "AI_READY");
+        }
+
+        // ④ 落库：CAS 记账（同一轮只有一次能记上），再改 deadline。
         //    两个并发请求都能读到「这一轮还没催」，以前会双双把 deadline 推到过去并 emit 两次。
         if (store.setSkipIfNotSkipped(matchId, step, now) == 0)
             return Map.of("ok", false, "reason", "这一轮已经催过了");
