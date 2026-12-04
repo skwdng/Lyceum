@@ -66,6 +66,13 @@ public final class SpeechAudit {
                     "补到 20 字以上：先给判断，再给一条理由。"));
         }
 
+        // ①.5 提示词片没填完：〔判断〕〔理由一〕这种占位符原样发出来
+        if (s.contains("〔") || s.contains("〕") || s.matches("(?s).*\\[待填.*")) {
+            issues.add(new Issue("PLACEHOLDER",
+                    "这段里还有没填的提示词占位符（〔判断〕〔理由〕等），发出去不是你的论证。",
+                    "把每个〔〕里的内容换成你的判断、理由或数据，再点结束发言。"));
+        }
+
         // ② 半句话 / 没闭合
         if (danglingTail(s)) {
             issues.add(new Issue("INCOMPLETE",

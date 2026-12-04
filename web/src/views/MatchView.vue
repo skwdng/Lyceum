@@ -986,7 +986,7 @@ const verdictOf = (t) => (t.typing ? '' : '');
                   <span>·</span>
                   <span>{{ t.seg }}</span>
                   <span v-if="t.timeout" class="tag r">超时</span>
-                  <span v-if="t.degraded" class="tag o" title="模板降级或本地离线草稿，不计入正式评分">离线草稿</span>
+                  <span v-if="t.degraded" class="tag o" :title="t.text && t.text.includes('对方暂未回应') ? '模型超时后的系统兜底发言，不是 AI 的真实论证' : '模板降级或本地离线草稿，不计入正式评分'">{{ t.text && t.text.includes('对方暂未回应') ? '超时兜底' : '离线草稿' }}</span>
                   <span v-if="t.stream" class="tag blue" title="模型正在生成，先显示已收到的部分">生成中…</span>
                 </div>
                 <div class="bub" :class="{ 'is-pending': t.typing && !t.started }">

@@ -191,6 +191,14 @@ class SpeechAuditTest {
     }
 
     @Test
+    @DisplayName("提示词片占位符没填 → PLACEHOLDER")
+    void 占位符未填() {
+        String s = "我方认为〔判断〕，因为〔理由一〕和〔理由二〕。判准是：〔标准〕。";
+        assertTrue(codes(s, "立论", List.of()).contains("PLACEHOLDER"));
+        assertTrue(codes("我方认为应当取消期末考试，因为一次性闭卷只考记忆。", "立论", List.of()).isEmpty());
+    }
+
+    @Test
     @DisplayName("特殊符号刷屏 → SYMBOL_SPAM")
     void 符号刷屏() {
         assertTrue(codes("！！！！！！！！！！！！！！！！", "立论", List.of()).contains("SYMBOL_SPAM"));
