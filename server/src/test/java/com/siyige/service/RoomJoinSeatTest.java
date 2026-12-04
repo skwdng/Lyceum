@@ -165,4 +165,116 @@ class RoomJoinSeatTest {
                 () -> service.join("SY-NOPE", "u-1", "谁", "B2"));
         assertTrue(ex.getMessage().startsWith("ROOM_NOT_FOUND"), "实际: " + ex.getMessage());
     }
+
+    // ==================== 换座（先进房、再选座） ====================
+
+    @Test
+    @DisplayName("换到空位成功：旧座被腾空、新座是我、ready 归零")
+    void 换到空位成功() {
+        service.join(CODE, "u-move", "小李");            // 先随便进一个位置
+        String from = seatOf("u-move");
+        assertNotNull(from, "进来时应当被分配一个座位");
+        rooms.setReady(CODE, from, true);                // 假设他已经准备了
+
+        Map<String, Object> out = service.moveSeat(CODE, "u-move", "B3");
+
+        assertEquals("B3", seatOf("u-move"), "要坐到新位置");
+        assertEquals("B3", out.get("mySeat"));
+        assertTrue(!from.equals("B3"), "前置：原座位不是 B3（确实发生了换座）");
+
+        Map<String, Object> oldSeat = seats().stream()
+                .filter(s -> from.equals(s.get("seat_key"))).findFirst().orElseThrow();
+        assertEquals("EMPTY", oldSeat.get("occupant"), "旧座必须被腾空");
+        assertEquals(null, oldSeat.get("user_id"));
+
+        Map<String, Object> newSeat = seats().stream()
+                .filter(s -> "B3".equals(s.get("seat_key"))).findFirst().orElseThrow();
+        assertEquals("u-move", newSeat.get("user_id"));
+        assertEquals("小李", newSeat.get("user_name"), "换座不能把昵称弄丢");
+        assertEquals(Boolean.FALSE, newSeat.get("ready"), "换了位置要重新准备");
+        assertEquals(1L, seatsOf("u-move"), "一个人仍然只有一个席位");
+    }
+
+    @Test
+    @DisplayName("换到被占的座位 409 SEAT_TAKEN，且原座不变")
+    void 换到被占座位失败() {
+        service.join(CODE, "u-a", "甲", "B2");
+        service.join(CODE, "u-b", "乙", "B4");
+
+        IllegalStateException ex = assertThrows(IllegalStateException.class,
+                () -> service.moveSeat(CODE, "u-a", "B4"));
+        assertTrue(ex.getMessage().startsWith("SEAT_TAKEN"), "实际: " + ex.getMessage());
+
+        assertEquals("B2", seatOf("u-a"), "失败不能把人赶下原座");
+        assertEquals("B4", seatOf("u-b"), "也不能把别人挤走");
+        assertEquals("A1", seatOf("host01"), "房主不受影响");
+    }
+
+    @Test
+    @DisplayName("换到自己当前座位 → 幂等返回 detail，ready 不被重置")
+    void 换到自己幂等() {
+        service.join(CODE, "u-self", "小李", "B2");
+        rooms.setReady(CODE, "B2", true);
+
+        Map<String, Object> out = service.moveSeat(CODE, "u-self", "B2");
+
+        assertEquals("B2", seatOf("u-self"));
+        assertEquals("B2", out.get("mySeat"));
+        Map<String, Object> seat = seats().stream()
+                .filter(s -> "B2".equals(s.get("seat_key"))).findFirst().orElseThrow();
+        assertEquals(Boolean.TRUE, seat.get("ready"), "点的就是自己，不该把准备状态清掉");
+
+        // 小写/空白同样算「自己那座」
+        assertEquals("B2", service.moveSeat(CODE, "u-self", " b2 ").get("mySeat"));
+    }
+
+    @Test
+    @DisplayName("不在房间里的人不能换座 → 409 NOT_IN_ROOM")
+    void 非成员不能换座() {
+        IllegalStateException ex = assertThrows(IllegalStateException.class,
+                () -> service.moveSeat(CODE, "u-outsider", "B2"));
+        assertTrue(ex.getMessage().startsWith("NOT_IN_ROOM"), "实际: " + ex.getMessage());
+        assertEquals(null, seatOf("u-outsider"), "不能顺手把人加进来");
+    }
+
+    @Test
+    @DisplayName("开局后不能换座 → 409 ROOM_STARTED；关闭的房间 → 409 ROOM_CLOSED")
+    void 开局后不能换座() {
+        service.join(CODE, "u-late", "小李", "B2");
+        rooms.setStatus(CODE, "RUNNING", "m-1");
+
+        IllegalStateException started = assertThrows(IllegalStateException.class,
+                () -> service.moveSeat(CODE, "u-late", "B3"));
+        assertTrue(started.getMessage().startsWith("ROOM_STARTED"), "实际: " + started.getMessage());
+        assertEquals("B2", seatOf("u-late"), "换座失败不能动座位");
+
+        rooms.setStatus(CODE, "CLOSED", null);
+        IllegalStateException closed = assertThrows(IllegalStateException.class,
+                () -> service.moveSeat(CODE, "u-late", "B3"));
+        assertTrue(closed.getMessage().startsWith("ROOM_CLOSED"), "实际: " + closed.getMessage());
+    }
+
+    @Test
+    @DisplayName("非法座位号 400 BAD_SEAT；空 body 也是 BAD_SEAT")
+    void 换座非法座位() {
+        service.join(CODE, "u-bad2", "小李", "B2");
+        for (String bad : new String[]{"C1", "A5", "9", ""}) {
+            IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
+                    () -> service.moveSeat(CODE, "u-bad2", bad), "应当拒绝: [" + bad + "]");
+            assertTrue(ex.getMessage().startsWith("BAD_SEAT"), "实际: " + bad + " → " + ex.getMessage());
+        }
+        assertThrows(IllegalArgumentException.class, () -> service.moveSeat(CODE, "u-bad2", null));
+        assertEquals("B2", seatOf("u-bad2"), "非法目标不能动座位");
+    }
+
+    @Test
+    @DisplayName("房主也能换座（房主免准备按 host_user 判，不写死 A1）")
+    void 房主也能换座() {
+        service.moveSeat(CODE, "host01", "B1");
+
+        assertEquals("B1", seatOf("host01"), "房主要真的坐到 B1");
+        assertTrue(!"A1".equals(seatOf("host01")), "房主确实离开了 A1");
+        Map<String, Object> room = rooms.room(CODE);
+        assertEquals("host01", room.get("host_user"), "房主身份不随座位变");
+    }
 }

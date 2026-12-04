@@ -241,6 +241,8 @@ export const roomApi = {
   create: (topicId, seat) => http.post('/api/rooms', { topicId: topicId || null, seat: seat || null }),
   detail: (code) => http.get('/api/rooms/' + encodeURIComponent(code)),
   join: (code, seat) => http.post('/api/rooms/' + encodeURIComponent(code) + '/join', seat ? { seat: String(seat) } : {}),
+  /** 房间内换座：进房后点空位才调；换座会重置「准备」（后端处理） */
+  moveSeat: (code, seat) => http.post('/api/rooms/' + encodeURIComponent(code) + '/seat', { seat: String(seat) }),
   leave: (code) => http.post('/api/rooms/' + encodeURIComponent(code) + '/leave', {}),
   ready: (code, ready) => http.post('/api/rooms/' + encodeURIComponent(code) + '/ready', { ready }),
   start: (code) => http.post('/api/rooms/' + encodeURIComponent(code) + '/start', {}),

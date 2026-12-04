@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./AdminLayout-DZRtqwht.js","./alert-HuhiO3ny.js","./postDrawer-BA0znhGy.js","./userPop-X2HpDmnL.js","./ModerationBar-Dm2QJ-Bq.js","./ModerationBar-V0nw-A5Y.css","./AdminLayout-C5pRuABb.css","./ChangePasswordView-1-crjX1K.js","./ChangePasswordView-pt4N0wj3.css","./DashboardView-CmxduAIs.js","./LineChart-DX4Iw75H.js","./LineChart-BinCyN57.css","./DashboardView-Cjn0bx9O.css","./AnalyticsView-C4e5V4fA.js","./exportFile-BpNpFfwt.js","./AnalyticsView-B9DMcokn.css","./ReportsView-CiFVW6lb.js","./ReportsView-DmrvUC01.css","./UsersView-OgCxxcGk.js","./BatchActions-DjyNum2N.js","./BatchActions-DGPuvbYY.css","./ContentPostsView-C3YX4P4d.js","./ContentPostsView-CcgzItfj.css","./ContentCommentsView-CiFvLVkr.js","./ContentCommentsView-CYHRwmcW.css","./TagsView-CILsH531.js","./TagsView-Cl52_Na6.css","./AlertsView-D3uq11R1.js","./AlertsView-cnSsL2K_.css","./VideoAuditView-Dq5SwDX9.js","./VideoAuditView-GsF68b1j.css","./TopicReviewView-CmMCJldv.js","./TopicReviewView-Bl3ZItHQ.css","./AuditView-CPAPmC0s.js","./AuditView-B40lvPYA.css","./AdminsView-B0a9nW6r.js","./AdminsView-C-jswO-_.css","./ConfigView-CBd2WBs4.js","./ConfigView-Gv3seAUY.css","./WordsView-DQXWTkNs.js","./WordsView-B2vPOHr6.css","./SettingsView-B2oFb6SP.js","./SettingsView-B-UJ8Tc-.css"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./AdminLayout-DDuSE5nU.js","./alert-D3FX01BY.js","./postDrawer-BI9D8DaC.js","./userPop-BXclHNLl.js","./ModerationBar-CA15Flit.js","./ModerationBar-V0nw-A5Y.css","./AdminLayout-C5pRuABb.css","./ChangePasswordView-CD406STm.js","./ChangePasswordView-pt4N0wj3.css","./DashboardView-DQeQ3fOm.js","./LineChart-DWrM56Tt.js","./LineChart-BinCyN57.css","./DashboardView-Cjn0bx9O.css","./AnalyticsView-CnR0Bhrh.js","./exportFile-D7ZWTHgA.js","./AnalyticsView-B9DMcokn.css","./ReportsView-CmS_DF0V.js","./ReportsView-DmrvUC01.css","./UsersView-CMJdrJnY.js","./BatchActions-Bo-z6fGl.js","./BatchActions-DGPuvbYY.css","./ContentPostsView-BsG1mTHd.js","./ContentPostsView-CcgzItfj.css","./ContentCommentsView-C5ldr9zI.js","./ContentCommentsView-CYHRwmcW.css","./TagsView-B__EfK4G.js","./TagsView-Cl52_Na6.css","./AlertsView-DwDDghEq.js","./AlertsView-cnSsL2K_.css","./VideoAuditView-CRbsN-qU.js","./VideoAuditView-GsF68b1j.css","./TopicReviewView-DB4JtFV_.js","./TopicReviewView-Bl3ZItHQ.css","./AuditView-Drv-ENhr.js","./AuditView-B40lvPYA.css","./AdminsView-BiusV-TR.js","./AdminsView-C-jswO-_.css","./ConfigView-m70lG2ZS.js","./ConfigView-Gv3seAUY.css","./WordsView-CUHkM9w7.js","./WordsView-B2vPOHr6.css","./SettingsView-CCD4LYlq.js","./SettingsView-B-UJ8Tc-.css"])))=>i.map(i=>d[i]);
 (function polyfill() {
   const relList = document.createElement("link").relList;
   if (relList && relList.supports && relList.supports("modulepreload")) {
@@ -9275,6 +9275,8 @@ const roomApi = {
   create: (topicId, seat) => http.post("/api/rooms", { topicId: topicId || null, seat: seat || null }),
   detail: (code) => http.get("/api/rooms/" + encodeURIComponent(code)),
   join: (code, seat) => http.post("/api/rooms/" + encodeURIComponent(code) + "/join", seat ? { seat: String(seat) } : {}),
+  /** 房间内换座：进房后点空位才调；换座会重置「准备」（后端处理） */
+  moveSeat: (code, seat) => http.post("/api/rooms/" + encodeURIComponent(code) + "/seat", { seat: String(seat) }),
   leave: (code) => http.post("/api/rooms/" + encodeURIComponent(code) + "/leave", {}),
   ready: (code, ready) => http.post("/api/rooms/" + encodeURIComponent(code) + "/ready", { ready }),
   start: (code) => http.post("/api/rooms/" + encodeURIComponent(code) + "/start", {}),
@@ -14601,26 +14603,26 @@ const _hoisted_64$4 = {
   class: "panel",
   style: { "width": "min(560px, 100%)" }
 };
-const _hoisted_65$4 = {
+const _hoisted_65$3 = {
   class: "row",
   style: { "gap": "10px", "margin-bottom": "6px" }
 };
-const _hoisted_66$4 = { style: { "font-size": "22px" } };
-const _hoisted_67$3 = {
+const _hoisted_66$3 = { style: { "font-size": "22px" } };
+const _hoisted_67$2 = {
   key: 0,
   class: "tag"
 };
-const _hoisted_68$3 = { class: "desc" };
-const _hoisted_69$3 = {
+const _hoisted_68$2 = { class: "desc" };
+const _hoisted_69$2 = {
   key: 0,
   class: "sum"
 };
-const _hoisted_70$3 = { class: "sum" };
-const _hoisted_71$3 = {
+const _hoisted_70$2 = { class: "sum" };
+const _hoisted_71$2 = {
   key: 0,
   style: { "margin-top": "12px", "font-size": "12.5px", "color": "var(--muted)" }
 };
-const _hoisted_72$3 = { style: { "flex": "1", "font-size": "13px" } };
+const _hoisted_72$2 = { style: { "flex": "1", "font-size": "13px" } };
 const _hoisted_73$2 = ["onClick"];
 const _hoisted_74$2 = {
   class: "row",
@@ -15078,27 +15080,27 @@ const _sfc_main$e = {
           onClick: _cache[16] || (_cache[16] = withModifiers(($event) => audit.value = null, ["self"]))
         }, [
           createBaseVNode("div", _hoisted_64$4, [
-            createBaseVNode("div", _hoisted_65$4, [
-              createBaseVNode("span", _hoisted_66$4, toDisplayString(audit.value.loading ? "⏳" : audit.value.result === "REJECT" ? "⛔" : "✏️"), 1),
+            createBaseVNode("div", _hoisted_65$3, [
+              createBaseVNode("span", _hoisted_66$3, toDisplayString(audit.value.loading ? "⏳" : audit.value.result === "REJECT" ? "⛔" : "✏️"), 1),
               createBaseVNode("h2", {
                 style: normalizeStyle({ margin: 0, color: audit.value.loading ? "var(--muted)" : audit.value.result === "REJECT" ? "var(--danger)" : "var(--warn)" })
               }, toDisplayString(audit.value.loading ? "AI 审核中…" : "需要修改"), 5),
-              audit.value.cached ? (openBlock(), createElementBlock("span", _hoisted_67$3, "命中缓存")) : createCommentVNode("", true)
+              audit.value.cached ? (openBlock(), createElementBlock("span", _hoisted_67$2, "命中缓存")) : createCommentVNode("", true)
             ]),
-            createBaseVNode("div", _hoisted_68$3, "「" + toDisplayString(audit.value.title) + "」", 1),
-            audit.value.loading ? (openBlock(), createElementBlock("div", _hoisted_69$3, "正在判断：是否可辩 · 正反是否平衡 · 是否合规")) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
-              createBaseVNode("div", _hoisted_70$3, [
+            createBaseVNode("div", _hoisted_68$2, "「" + toDisplayString(audit.value.title) + "」", 1),
+            audit.value.loading ? (openBlock(), createElementBlock("div", _hoisted_69$2, "正在判断：是否可辩 · 正反是否平衡 · 是否合规")) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
+              createBaseVNode("div", _hoisted_70$2, [
                 _cache[40] || (_cache[40] = createBaseVNode("b", null, "结论：", -1)),
                 createTextVNode(toDisplayString(audit.value.reason), 1)
               ]),
-              (audit.value.suggestions || []).length ? (openBlock(), createElementBlock("div", _hoisted_71$3, " 试试这些改写： ")) : createCommentVNode("", true),
+              (audit.value.suggestions || []).length ? (openBlock(), createElementBlock("div", _hoisted_71$2, " 试试这些改写： ")) : createCommentVNode("", true),
               (openBlock(true), createElementBlock(Fragment, null, renderList(audit.value.suggestions || [], (s, i) => {
                 return openBlock(), createElementBlock("div", {
                   key: i,
                   class: "row",
                   style: { "margin-top": "6px" }
                 }, [
-                  createBaseVNode("span", _hoisted_72$3, toDisplayString(s), 1),
+                  createBaseVNode("span", _hoisted_72$2, toDisplayString(s), 1),
                   createBaseVNode("button", {
                     class: "btn sm ghost",
                     onClick: ($event) => adopt(s)
@@ -15479,17 +15481,17 @@ const _hoisted_64$3 = {
   key: 4,
   class: "segs"
 };
-const _hoisted_65$3 = { class: "segs-hd" };
-const _hoisted_66$3 = { class: "seg-no" };
-const _hoisted_67$2 = { class: "seg-tx" };
-const _hoisted_68$2 = ["onClick"];
-const _hoisted_69$2 = ["disabled", "placeholder"];
-const _hoisted_70$2 = { class: "count" };
-const _hoisted_71$2 = {
+const _hoisted_65$2 = { class: "segs-hd" };
+const _hoisted_66$2 = { class: "seg-no" };
+const _hoisted_67$1 = { class: "seg-tx" };
+const _hoisted_68$1 = ["onClick"];
+const _hoisted_69$1 = ["disabled", "placeholder"];
+const _hoisted_70$1 = { class: "count" };
+const _hoisted_71$1 = {
   key: 0,
   style: { "color": "var(--danger)" }
 };
-const _hoisted_72$2 = {
+const _hoisted_72$1 = {
   class: "row composer-acts",
   style: { "margin-top": "8px" }
 };
@@ -16528,7 +16530,7 @@ const _sfc_main$c = {
                 }, "📋 材料")) : createCommentVNode("", true)
               ]),
               segments.value.length ? (openBlock(), createElementBlock("div", _hoisted_64$3, [
-                createBaseVNode("div", _hoisted_65$3, [
+                createBaseVNode("div", _hoisted_65$2, [
                   createBaseVNode("b", null, "本次发言 " + toDisplayString(segments.value.length) + " 段", 1),
                   createBaseVNode("span", null, toDisplayString(segJoinedLen.value) + " 字 · 结束后一起发给对方", 1)
                 ]),
@@ -16537,15 +16539,15 @@ const _sfc_main$c = {
                     key: i,
                     class: "seg"
                   }, [
-                    createBaseVNode("span", _hoisted_66$3, toDisplayString(i + 1), 1),
-                    createBaseVNode("div", _hoisted_67$2, toDisplayString(s), 1),
+                    createBaseVNode("span", _hoisted_66$2, toDisplayString(i + 1), 1),
+                    createBaseVNode("div", _hoisted_67$1, toDisplayString(s), 1),
                     createBaseVNode("button", {
                       type: "button",
                       class: "seg-del",
                       title: "删掉这一段",
                       "aria-label": "删掉这一段",
                       onClick: ($event) => removeSegment(i)
-                    }, "×", 8, _hoisted_68$2)
+                    }, "×", 8, _hoisted_68$1)
                   ]);
                 }), 128))
               ])) : createCommentVNode("", true),
@@ -16556,16 +16558,16 @@ const _sfc_main$c = {
                 onInput: onType,
                 onPaste,
                 onKeydown: onComposerKeydown
-              }, null, 40, _hoisted_69$2), [
+              }, null, 40, _hoisted_69$1), [
                 [vModelText, draft.value]
               ]),
-              createBaseVNode("div", _hoisted_70$2, [
+              createBaseVNode("div", _hoisted_70$1, [
                 createBaseVNode("span", {
                   class: normalizeClass({ warn: totalLen.value > MAX_DRAFT })
                 }, toDisplayString(totalLen.value) + " / " + toDisplayString(MAX_DRAFT) + " 字", 3),
-                totalLen.value > MAX_DRAFT ? (openBlock(), createElementBlock("span", _hoisted_71$2, "超出上限，结束发言时会截断")) : createCommentVNode("", true)
+                totalLen.value > MAX_DRAFT ? (openBlock(), createElementBlock("span", _hoisted_71$1, "超出上限，结束发言时会截断")) : createCommentVNode("", true)
               ]),
-              createBaseVNode("div", _hoisted_72$2, [
+              createBaseVNode("div", _hoisted_72$1, [
                 createBaseVNode("span", _hoisted_73$1, toDisplayString(unref(debate).waiting ? unref(debate).extendUsed ? "已自动续命 " + unref(debate).extendUsed + " 次" : "打字时会自动续时" : "先写好，轮到你就能结束发言"), 1),
                 unref(debate).kind === "solo" ? (openBlock(), createElementBlock("button", _hoisted_74$1, "催一下")) : createCommentVNode("", true),
                 _cache[43] || (_cache[43] = createBaseVNode("span", {
@@ -17685,31 +17687,31 @@ const _hoisted_64$2 = {
   class: "card",
   style: { "margin-top": "14px", "border-color": "var(--line)", "background": "var(--panel-3)" }
 };
-const _hoisted_65$2 = {
+const _hoisted_65$1 = {
   class: "row",
   style: { "justify-content": "space-between", "align-items": "center" }
 };
-const _hoisted_66$2 = {
+const _hoisted_66$1 = {
   key: 0,
   style: { "font-size": "12px", "color": "var(--muted-3)" }
 };
-const _hoisted_67$1 = {
+const _hoisted_67 = {
   key: 0,
   class: "empty",
   style: { "padding": "16px 0" }
 };
-const _hoisted_68$1 = {
+const _hoisted_68 = {
   key: 1,
   class: "empty",
   style: { "padding": "14px 0" }
 };
-const _hoisted_69$1 = { style: { "display": "flex", "align-items": "flex-end", "gap": "18px", "flex-wrap": "wrap", "margin-top": "14px" } };
-const _hoisted_70$1 = {
+const _hoisted_69 = { style: { "display": "flex", "align-items": "flex-end", "gap": "18px", "flex-wrap": "wrap", "margin-top": "14px" } };
+const _hoisted_70 = {
   class: "big",
   style: { "font-size": "38px" }
 };
-const _hoisted_71$1 = { style: { "font-size": "11.5px", "color": "var(--muted)" } };
-const _hoisted_72$1 = { style: { "flex": "1", "min-width": "220px" } };
+const _hoisted_71 = { style: { "font-size": "11.5px", "color": "var(--muted)" } };
+const _hoisted_72 = { style: { "flex": "1", "min-width": "220px" } };
 const _hoisted_73 = ["title"];
 const _hoisted_74 = { class: "dbar" };
 const _hoisted_75 = { style: { "font-size": "12.5px", "color": "var(--text-2)", "margin-top": "8px" } };
@@ -18199,13 +18201,13 @@ const _sfc_main$9 = {
               createBaseVNode("div", _hoisted_63$2, toDisplayString(r.value.improve), 1)
             ]),
             createBaseVNode("div", _hoisted_64$2, [
-              createBaseVNode("div", _hoisted_65$2, [
+              createBaseVNode("div", _hoisted_65$1, [
                 _cache[25] || (_cache[25] = createBaseVNode("div", null, [
                   createBaseVNode("b", { style: { "font-size": "13.5px" } }, "AI 评审团"),
                   createBaseVNode("span", { style: { "font-size": "11.5px", "color": "var(--muted)", "margin-left": "8px" } }, "4 位裁判独立打分 · 取平均")
                 ], -1)),
                 createBaseVNode("div", null, [
-                  unref(debate).panelBusy ? (openBlock(), createElementBlock("span", _hoisted_66$2, "评审中…")) : (openBlock(), createElementBlock("button", {
+                  unref(debate).panelBusy ? (openBlock(), createElementBlock("span", _hoisted_66$1, "评审中…")) : (openBlock(), createElementBlock("button", {
                     key: 1,
                     class: "btn sm ghost",
                     onClick: _cache[0] || (_cache[0] = ($event) => unref(debate).runPanel())
@@ -18213,16 +18215,16 @@ const _sfc_main$9 = {
                 ])
               ]),
               _cache[29] || (_cache[29] = createBaseVNode("div", { style: { "font-size": "11.5px", "color": "var(--muted-3)", "margin-top": "6px" } }, " 结构 / 交锋 / 表达 / 论据 四个视角各评一次，找出「多位裁判都提到」的问题——那才是真问题。约 5–8 秒，一次约 0.02 元。 ", -1)),
-              unref(debate).panelBusy ? (openBlock(), createElementBlock("div", _hoisted_67$1, "四位裁判正在看你的发言…")) : unref(debate).panel && unref(debate).panel.failed ? (openBlock(), createElementBlock("div", _hoisted_68$1, toDisplayString(unref(debate).panel.reason), 1)) : unref(debate).panel ? (openBlock(), createElementBlock(Fragment, { key: 2 }, [
-                createBaseVNode("div", _hoisted_69$1, [
+              unref(debate).panelBusy ? (openBlock(), createElementBlock("div", _hoisted_67, "四位裁判正在看你的发言…")) : unref(debate).panel && unref(debate).panel.failed ? (openBlock(), createElementBlock("div", _hoisted_68, toDisplayString(unref(debate).panel.reason), 1)) : unref(debate).panel ? (openBlock(), createElementBlock(Fragment, { key: 2 }, [
+                createBaseVNode("div", _hoisted_69, [
                   createBaseVNode("div", null, [
-                    createBaseVNode("div", _hoisted_70$1, [
+                    createBaseVNode("div", _hoisted_70, [
                       createTextVNode(toDisplayString(unref(debate).panel.average), 1),
                       _cache[26] || (_cache[26] = createBaseVNode("small", null, "分", -1))
                     ]),
-                    createBaseVNode("div", _hoisted_71$1, " 裁判平均 · 区间 " + toDisplayString(unref(debate).panel.min) + "–" + toDisplayString(unref(debate).panel.max), 1)
+                    createBaseVNode("div", _hoisted_71, " 裁判平均 · 区间 " + toDisplayString(unref(debate).panel.min) + "–" + toDisplayString(unref(debate).panel.max), 1)
                   ]),
-                  createBaseVNode("div", _hoisted_72$1, [
+                  createBaseVNode("div", _hoisted_72, [
                     (openBlock(true), createElementBlock(Fragment, null, renderList(panelJudges.value, (j) => {
                       return openBlock(), createElementBlock("div", {
                         key: j.name,
@@ -18344,143 +18346,126 @@ const _hoisted_3$8 = {
 const _hoisted_4$8 = ["onClick"];
 const _hoisted_5$8 = { class: "card" };
 const _hoisted_6$8 = ["disabled"];
-const _hoisted_7$8 = {
-  key: 0,
-  class: "peek"
-};
-const _hoisted_8$7 = { class: "peek-hd" };
+const _hoisted_7$8 = { class: "card" };
+const _hoisted_8$7 = { style: { "font-size": "12.5px", "color": "var(--text-2)", "line-height": "2", "margin-top": "8px" } };
 const _hoisted_9$7 = { class: "mono" };
-const _hoisted_10$7 = {
-  key: 0,
-  class: "peek-mine"
-};
-const _hoisted_11$7 = { class: "seatgrid" };
-const _hoisted_12$7 = ["disabled", "onClick"];
-const _hoisted_13$7 = { class: "sk" };
-const _hoisted_14$6 = { class: "sr" };
-const _hoisted_15$6 = { class: "so" };
-const _hoisted_16$6 = {
-  key: 1,
-  class: "peek-err"
-};
-const _hoisted_17$6 = { class: "card" };
-const _hoisted_18$6 = { style: { "font-size": "12.5px", "color": "var(--text-2)", "line-height": "2", "margin-top": "8px" } };
-const _hoisted_19$5 = { class: "mono" };
-const _hoisted_20$5 = { style: { "flex": "1", "margin": "0 8px", "overflow": "hidden", "text-overflow": "ellipsis", "white-space": "nowrap" } };
-const _hoisted_21$5 = ["onClick"];
-const _hoisted_22$5 = {
+const _hoisted_10$7 = { style: { "flex": "1", "margin": "0 8px", "overflow": "hidden", "text-overflow": "ellipsis", "white-space": "nowrap" } };
+const _hoisted_11$7 = ["onClick"];
+const _hoisted_12$7 = {
   key: 0,
   class: "empty"
 };
-const _hoisted_23$5 = {
+const _hoisted_13$7 = {
   class: "row",
   style: { "justify-content": "space-between", "margin-bottom": "12px" }
 };
-const _hoisted_24$5 = { class: "pg" };
-const _hoisted_25$5 = {
+const _hoisted_14$6 = { class: "pg" };
+const _hoisted_15$6 = {
   class: "sub",
   style: { "margin": "0" }
 };
-const _hoisted_26$5 = { class: "mono" };
-const _hoisted_27$5 = { class: "row" };
-const _hoisted_28$5 = ["disabled"];
-const _hoisted_29$5 = {
+const _hoisted_16$6 = { class: "mono" };
+const _hoisted_17$6 = { class: "row" };
+const _hoisted_18$6 = ["disabled"];
+const _hoisted_19$5 = {
   key: 0,
   class: "card",
   style: { "margin-bottom": "12px", "border-color": "var(--line)", "background": "var(--panel-3)", "display": "flex", "align-items": "center", "gap": "12px", "flex-wrap": "wrap" }
 };
-const _hoisted_30$5 = { style: { "flex": "1", "min-width": "200px" } };
-const _hoisted_31$5 = { style: { "font-size": "11.5px", "color": "var(--muted)", "margin-top": "3px" } };
-const _hoisted_32$5 = ["disabled"];
-const _hoisted_33$5 = {
+const _hoisted_20$5 = { style: { "flex": "1", "min-width": "200px" } };
+const _hoisted_21$5 = { style: { "font-size": "11.5px", "color": "var(--muted)", "margin-top": "3px" } };
+const _hoisted_22$5 = ["disabled"];
+const _hoisted_23$5 = {
   class: "card",
   style: { "margin-bottom": "12px" }
 };
-const _hoisted_34$5 = {
+const _hoisted_24$5 = {
   class: "row",
   style: { "gap": "10px", "align-items": "center" }
 };
-const _hoisted_35$5 = {
+const _hoisted_25$5 = {
   class: "mono",
   style: { "font-size": "16px", "letter-spacing": "2px", "color": "var(--accent)", "background": "var(--accent-weak)", "border-radius": "7px", "padding": "3px 10px" }
 };
-const _hoisted_36$5 = {
+const _hoisted_26$5 = {
   class: "card",
   style: { "margin-bottom": "12px", "display": "flex", "align-items": "center", "gap": "10px", "flex-wrap": "wrap" }
 };
-const _hoisted_37$4 = { style: { "font-size": "12.5px", "color": "var(--text-2)" } };
-const _hoisted_38$4 = { style: { "font-size": "11.5px", "color": "var(--muted)" } };
-const _hoisted_39$3 = { class: "strip" };
-const _hoisted_40$3 = { class: "nm" };
-const _hoisted_41$3 = { class: "rl" };
-const _hoisted_42$2 = { class: "card" };
-const _hoisted_43$2 = {
+const _hoisted_27$5 = { style: { "font-size": "12.5px", "color": "var(--text-2)" } };
+const _hoisted_28$5 = { style: { "font-size": "11.5px", "color": "var(--muted)" } };
+const _hoisted_29$5 = { class: "strip seatmap" };
+const _hoisted_30$5 = ["disabled", "aria-label", "title", "onClick"];
+const _hoisted_31$5 = { style: { "min-width": "0" } };
+const _hoisted_32$5 = { class: "nm" };
+const _hoisted_33$5 = { class: "rl" };
+const _hoisted_34$5 = { class: "card" };
+const _hoisted_35$5 = {
   class: "t",
   style: { "margin-top": "8px" }
 };
-const _hoisted_44$2 = { class: "mono" };
-const _hoisted_45$1 = {
+const _hoisted_36$5 = { class: "mono" };
+const _hoisted_37$4 = {
   key: 1,
   class: "tag"
 };
-const _hoisted_46$1 = {
+const _hoisted_38$4 = {
   key: 2,
   style: { "color": "var(--muted-3)" }
 };
-const _hoisted_47$1 = {
+const _hoisted_39$3 = {
   key: 0,
   class: "tag g"
 };
-const _hoisted_48$1 = {
+const _hoisted_40$3 = {
   key: 1,
   class: "tag g"
 };
-const _hoisted_49$1 = {
+const _hoisted_41$3 = {
   key: 2,
   class: "tag"
 };
-const _hoisted_50$1 = { class: "iv-box" };
-const _hoisted_51$1 = { class: "iv-head" };
-const _hoisted_52$1 = {
+const _hoisted_42$2 = { class: "iv-box" };
+const _hoisted_43$2 = { class: "iv-head" };
+const _hoisted_44$2 = {
   class: "sub",
   style: { "margin": "0 0 10px" }
 };
-const _hoisted_53$1 = { class: "mono" };
-const _hoisted_54$1 = { class: "iv-list" };
-const _hoisted_55$1 = {
+const _hoisted_45$1 = { class: "mono" };
+const _hoisted_46$1 = { class: "iv-list" };
+const _hoisted_47$1 = {
   key: 0,
   class: "empty",
   style: { "padding": "24px" }
 };
-const _hoisted_56$1 = {
+const _hoisted_48$1 = {
   key: 1,
   class: "empty",
   style: { "padding": "24px" }
 };
-const _hoisted_57$1 = { class: "fr-av" };
-const _hoisted_58$1 = { class: "fr-main" };
-const _hoisted_59$1 = { class: "fr-name" };
-const _hoisted_60$1 = { class: "fr-id" };
-const _hoisted_61$1 = { class: "fr-act" };
-const _hoisted_62$1 = {
+const _hoisted_49$1 = { class: "fr-av" };
+const _hoisted_50$1 = { class: "fr-main" };
+const _hoisted_51$1 = { class: "fr-name" };
+const _hoisted_52$1 = { class: "fr-id" };
+const _hoisted_53$1 = { class: "fr-act" };
+const _hoisted_54$1 = {
   key: 0,
   class: "btn ghost",
   disabled: ""
 };
-const _hoisted_63$1 = ["onClick"];
-const _hoisted_64$1 = {
+const _hoisted_55$1 = ["onClick"];
+const _hoisted_56$1 = {
   key: 3,
   class: "empty",
   style: { "padding": "24px" }
 };
-const _hoisted_65$1 = { class: "sh-box" };
-const _hoisted_66$1 = { class: "iv-head" };
-const _hoisted_67 = { class: "sh-row" };
-const _hoisted_68 = { class: "sh-v" };
-const _hoisted_69 = ["disabled"];
-const _hoisted_70 = { class: "sh-row" };
-const _hoisted_71 = { class: "sh-v mono" };
-const _hoisted_72 = {
+const _hoisted_57$1 = { class: "sh-box" };
+const _hoisted_58$1 = { class: "iv-head" };
+const _hoisted_59$1 = { class: "sh-row" };
+const _hoisted_60$1 = { class: "sh-v" };
+const _hoisted_61$1 = ["disabled"];
+const _hoisted_62$1 = { class: "sh-row" };
+const _hoisted_63$1 = { class: "sh-v mono" };
+const _hoisted_64$1 = {
   key: 0,
   class: "sh-err"
 };
@@ -18509,39 +18494,15 @@ const _sfc_main$8 = {
     ];
     const pollTimer = /* @__PURE__ */ ref(null);
     const invite = /* @__PURE__ */ ref({ open: false, loading: false, friends: [], sent: {}, error: "" });
-    const peek = /* @__PURE__ */ ref(null);
-    const peekCode = /* @__PURE__ */ ref("");
-    const peekBusy = /* @__PURE__ */ ref(false);
-    const peekErr = /* @__PURE__ */ ref("");
+    const joining = /* @__PURE__ */ ref(false);
+    const movingSeat = /* @__PURE__ */ ref("");
     const share = /* @__PURE__ */ ref({ open: false, busy: false, shortUrl: "", target: "", err: "" });
     const r = computed(() => room.value && room.value.room || {});
     const seats = computed(() => room.value && room.value.seats || []);
     const hostId = computed(() => room.value && room.value.host || r.value.host_user || "");
-    const SEAT_ALL = [
-      { k: "A1", side: "A", role: "一辩" },
-      { k: "A2", side: "A", role: "二辩" },
-      { k: "A3", side: "A", role: "三辩" },
-      { k: "A4", side: "A", role: "四辩" },
-      { k: "B1", side: "B", role: "一辩" },
-      { k: "B2", side: "B", role: "二辩" },
-      { k: "B3", side: "B", role: "三辩" },
-      { k: "B4", side: "B", role: "四辩" }
-    ];
-    const peekSeats = computed(() => {
-      const list = peek.value && peek.value.seats || [];
-      return SEAT_ALL.map((s) => {
-        const hit = list.find((x) => x.seat_key === s.k) || {};
-        const occupied = hit.occupant === "USER" || hit.occupant === "AI";
-        return {
-          ...s,
-          occupied,
-          isAi: hit.occupant === "AI",
-          name: hit.user_name || (hit.occupant === "AI" ? "AI" : ""),
-          ready: !!hit.ready
-        };
-      });
-    });
-    const peekMySeat = computed(() => peek.value && peek.value.mySeat || "");
+    function seatTaken(s) {
+      return !!(s && (s.occupant === "USER" || s.occupant === "AI"));
+    }
     const roomTier = computed(() => String(r.value.tier || "PRO").toUpperCase());
     const myReady = computed(() => {
       const mine = seats.value.find((s) => s.seat_key === mySeat.value);
@@ -18555,8 +18516,9 @@ const _sfc_main$8 = {
       const code = String(route.query.join || "").trim().toUpperCase();
       if (code) {
         joinCode.value = code;
-        await peekRooms(code);
+        await doJoin(code);
         router2.replace({ name: "room" });
+        if (!roomCode.value) await loadRooms();
         return;
       }
       await loadRooms();
@@ -18635,68 +18597,55 @@ const _sfc_main$8 = {
       }
     }
     async function doJoin(code) {
-      const c = String(code || "").trim().toUpperCase();
-      if (!c) return toast("填房间号");
-      await peekRooms(c);
-    }
-    async function peekRooms(code) {
       const c = String(code || joinCode.value || "").trim().toUpperCase();
       if (!c) return toast("填房间号");
-      peekBusy.value = true;
-      peekErr.value = "";
+      if (joining.value) return;
+      joining.value = true;
       try {
-        const d = await roomApi.detail(c);
-        peek.value = d;
-        peekCode.value = c;
+        const d = await roomApi.join(c);
+        room.value = d;
+        roomCode.value = c;
+        mySeat.value = d && d.mySeat || "";
         joinCode.value = c;
-        if (d && d.mySeat) mySeat.value = d.mySeat;
+        toast("已加入 " + c + (mySeat.value ? " · 你坐 " + mySeat.value : ""));
       } catch (e) {
-        peek.value = null;
-        peekCode.value = "";
-        peekErr.value = errText2(e) || "房间不存在或已关闭";
-        toast("看不到这个房间：" + peekErr.value);
+        const errCode = e && e.code || "";
+        const map = {
+          ROOM_NOT_FOUND: "房间不存在或已关闭",
+          ROOM_FULL: "房间已经坐满了",
+          ROOM_RUNNING: "这一场已经开始了"
+        };
+        toast("加入失败：" + (map[errCode] || errText2(e)));
       } finally {
-        peekBusy.value = false;
+        joining.value = false;
       }
     }
-    async function joinSeat(seat) {
-      if (!peek.value || !peekCode.value) return;
-      const code = peekCode.value;
-      peekBusy.value = true;
+    async function moveSeat(seat) {
+      const code = roomCode.value;
+      if (!code || movingSeat.value) return;
+      if (seat === mySeat.value) return;
+      const target = seats.value.find((s) => s.seat_key === seat);
+      if (seatTaken(target)) return;
+      movingSeat.value = seat;
       try {
-        const d = await roomApi.join(code, seat);
-        room.value = d;
-        roomCode.value = code;
-        mySeat.value = d.mySeat || seat;
-        peek.value = null;
-        toast("已加入 " + code + " · 你坐 " + mySeat.value);
+        await roomApi.moveSeat(code, seat);
+        toast("已换到 " + seat);
       } catch (e) {
         const status = e && e.status || 0;
         const errCode = e && e.code || "";
         if (status === 409 || errCode === "SEAT_TAKEN" || errCode === "SEAT_OCCUPIED") {
-          toast("这个位置刚被占了，换一个空位");
+          toast("这个位置刚被占了");
         } else {
-          toast("加入失败：" + errText2(e));
+          toast("换座失败：" + errText2(e));
         }
-        await peekRooms(code);
       } finally {
-        peekBusy.value = false;
+        movingSeat.value = "";
       }
-    }
-    async function enterPeeked() {
-      const code = peekCode.value;
-      if (!code) return;
-      peekBusy.value = true;
       try {
         const d = await roomApi.detail(code);
         room.value = d;
-        roomCode.value = code;
-        mySeat.value = d.mySeat || "";
-        peek.value = null;
+        mySeat.value = d && d.mySeat || mySeat.value;
       } catch (e) {
-        toast("进入失败：" + errText2(e));
-      } finally {
-        peekBusy.value = false;
       }
     }
     async function copyText(text, label) {
@@ -18822,8 +18771,8 @@ const _sfc_main$8 = {
     return (_ctx, _cache) => {
       return openBlock(), createElementBlock(Fragment, null, [
         !roomCode.value ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-          _cache[18] || (_cache[18] = createBaseVNode("h1", { class: "pg" }, "多人辩论", -1)),
-          _cache[19] || (_cache[19] = createBaseVNode("p", { class: "sub" }, "8 席房间：建房 → 把房间号发给队友 → 全员准备 → 房主开局。空位自动补 AI。", -1)),
+          _cache[16] || (_cache[16] = createBaseVNode("h1", { class: "pg" }, "多人辩论", -1)),
+          _cache[17] || (_cache[17] = createBaseVNode("p", { class: "sub" }, "8 席房间：建房 → 把房间号发给队友 → 全员准备 → 房主开局。空位自动补 AI。", -1)),
           createBaseVNode("div", _hoisted_1$8, [
             createBaseVNode("div", _hoisted_2$8, [
               _cache[11] || (_cache[11] = createBaseVNode("b", { style: { "font-size": "13px" } }, "① 创建房间", -1)),
@@ -18844,95 +18793,56 @@ const _sfc_main$8 = {
               }, "＋ 建房（坐 " + toDisplayString(hostSeat.value) + "）", 1)
             ]),
             createBaseVNode("div", _hoisted_5$8, [
-              _cache[16] || (_cache[16] = createBaseVNode("b", { style: { "font-size": "13px" } }, "② 房间号加入", -1)),
+              _cache[13] || (_cache[13] = createBaseVNode("b", { style: { "font-size": "13px" } }, "② 房间号加入", -1)),
               withDirectives(createBaseVNode("input", {
                 "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => joinCode.value = $event),
                 class: "btn ghost",
                 style: { "width": "100%", "margin": "10px 0", "text-align": "left", "padding": "8px 12px" },
                 placeholder: "SY-XXXX",
-                onKeydown: _cache[1] || (_cache[1] = withKeys(($event) => peekRooms(joinCode.value), ["enter"]))
+                onKeydown: _cache[1] || (_cache[1] = withKeys(($event) => doJoin(joinCode.value), ["enter"]))
               }, null, 544), [
                 [vModelText, joinCode.value]
               ]),
               createBaseVNode("button", {
-                class: "btn ghost",
+                class: "btn primary",
                 style: { "width": "100%" },
-                disabled: peekBusy.value,
-                onClick: _cache[2] || (_cache[2] = ($event) => peekRooms(joinCode.value))
-              }, toDisplayString(peekBusy.value ? "正在看空位…" : "查看空位"), 9, _hoisted_6$8),
-              peek.value ? (openBlock(), createElementBlock("div", _hoisted_7$8, [
-                createBaseVNode("div", _hoisted_8$7, [
-                  createBaseVNode("b", null, toDisplayString(peek.value.room && peek.value.room.topic_title ? peek.value.room.topic_title : peekCode.value), 1),
-                  createBaseVNode("span", _hoisted_9$7, toDisplayString(peekCode.value), 1)
-                ]),
-                peekMySeat.value ? (openBlock(), createElementBlock("div", _hoisted_10$7, [
-                  _cache[13] || (_cache[13] = createTextVNode(" 你已在 ", -1)),
-                  createBaseVNode("b", null, toDisplayString(peekMySeat.value), 1),
-                  _cache[14] || (_cache[14] = createTextVNode(" 座 ", -1)),
-                  createBaseVNode("button", {
-                    class: "btn sm primary",
-                    style: { "margin-left": "8px" },
-                    onClick: enterPeeked
-                  }, "进入房间")
-                ])) : createCommentVNode("", true),
-                createBaseVNode("div", _hoisted_11$7, [
-                  (openBlock(true), createElementBlock(Fragment, null, renderList(peekSeats.value, (s) => {
-                    return openBlock(), createElementBlock("button", {
-                      key: s.k,
-                      type: "button",
-                      class: normalizeClass(["seatcard", { taken: s.occupied, ai: s.isAi, mine: s.k === peekMySeat.value }]),
-                      disabled: s.occupied || peekBusy.value,
-                      onClick: ($event) => joinSeat(s.k)
-                    }, [
-                      createBaseVNode("span", _hoisted_13$7, toDisplayString(s.k), 1),
-                      createBaseVNode("span", _hoisted_14$6, toDisplayString(s.side === "A" ? "正" : "反") + toDisplayString(s.role), 1),
-                      createBaseVNode("span", _hoisted_15$6, [
-                        s.isAi ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-                          createTextVNode("AI")
-                        ], 64)) : s.occupied ? (openBlock(), createElementBlock(Fragment, { key: 1 }, [
-                          createTextVNode(toDisplayString(s.name || "已占") + toDisplayString(s.ready ? " · 已准备" : ""), 1)
-                        ], 64)) : (openBlock(), createElementBlock(Fragment, { key: 2 }, [
-                          createTextVNode("空位")
-                        ], 64))
-                      ])
-                    ], 10, _hoisted_12$7);
-                  }), 128))
-                ]),
-                _cache[15] || (_cache[15] = createBaseVNode("div", { class: "peek-tip" }, "点一个空位就坐下；每人只能占一个位置。", -1))
-              ])) : peekErr.value ? (openBlock(), createElementBlock("div", _hoisted_16$6, toDisplayString(peekErr.value), 1)) : createCommentVNode("", true)
+                disabled: joining.value,
+                onClick: _cache[2] || (_cache[2] = ($event) => doJoin(joinCode.value))
+              }, toDisplayString(joining.value ? "正在进房…" : "加入房间"), 9, _hoisted_6$8),
+              _cache[14] || (_cache[14] = createBaseVNode("div", { class: "join-tip" }, "进房后自动坐第一个空位，可以在房间里的座位图上换座。", -1))
             ]),
-            createBaseVNode("div", _hoisted_17$6, [
-              _cache[17] || (_cache[17] = createBaseVNode("b", { style: { "font-size": "13px" } }, "③ 公开房间", -1)),
-              createBaseVNode("div", _hoisted_18$6, [
+            createBaseVNode("div", _hoisted_7$8, [
+              _cache[15] || (_cache[15] = createBaseVNode("b", { style: { "font-size": "13px" } }, "③ 公开房间", -1)),
+              createBaseVNode("div", _hoisted_8$7, [
                 (openBlock(true), createElementBlock(Fragment, null, renderList(rooms.value, (x) => {
                   return openBlock(), createElementBlock("div", {
                     key: x.code,
                     class: "row",
                     style: { "justify-content": "space-between" }
                   }, [
-                    createBaseVNode("span", _hoisted_19$5, toDisplayString(x.code), 1),
-                    createBaseVNode("span", _hoisted_20$5, toDisplayString(x.topic_title), 1),
+                    createBaseVNode("span", _hoisted_9$7, toDisplayString(x.code), 1),
+                    createBaseVNode("span", _hoisted_10$7, toDisplayString(x.topic_title), 1),
                     createBaseVNode("a", {
                       style: { "color": "var(--accent)", "cursor": "pointer" },
                       onClick: ($event) => doJoin(x.code)
-                    }, "加入", 8, _hoisted_21$5)
+                    }, "加入", 8, _hoisted_11$7)
                   ]);
                 }), 128)),
-                !rooms.value.length ? (openBlock(), createElementBlock("div", _hoisted_22$5, "现在没有公开房间")) : createCommentVNode("", true)
+                !rooms.value.length ? (openBlock(), createElementBlock("div", _hoisted_12$7, "现在没有公开房间")) : createCommentVNode("", true)
               ])
             ])
           ])
         ], 64)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
-          createBaseVNode("div", _hoisted_23$5, [
+          createBaseVNode("div", _hoisted_13$7, [
             createBaseVNode("div", null, [
-              createBaseVNode("h1", _hoisted_24$5, toDisplayString(r.value.topic_title || "房间"), 1),
-              createBaseVNode("p", _hoisted_25$5, [
-                _cache[20] || (_cache[20] = createTextVNode(" 房间 ", -1)),
-                createBaseVNode("span", _hoisted_26$5, toDisplayString(roomCode.value), 1),
+              createBaseVNode("h1", _hoisted_14$6, toDisplayString(r.value.topic_title || "房间"), 1),
+              createBaseVNode("p", _hoisted_15$6, [
+                _cache[18] || (_cache[18] = createTextVNode(" 房间 ", -1)),
+                createBaseVNode("span", _hoisted_16$6, toDisplayString(roomCode.value), 1),
                 createTextVNode(" · " + toDisplayString(r.value.status || "") + " · 真人 " + toDisplayString(room.value && room.value.humans || 0) + "/8 " + toDisplayString(room.value && room.value.isHost ? "· 你是房主" : ""), 1)
               ])
             ]),
-            createBaseVNode("div", _hoisted_27$5, [
+            createBaseVNode("div", _hoisted_17$6, [
               createBaseVNode("button", {
                 class: "btn ghost",
                 onClick: copyRoom
@@ -18955,66 +18865,79 @@ const _sfc_main$8 = {
                 class: "btn primary",
                 disabled: !room.value.canStart,
                 onClick: startRoom
-              }, " 开始辩论" + toDisplayString(room.value.canStart ? "" : "（" + (room.value.unready || []).length + " 人未准备）"), 9, _hoisted_28$5)) : (openBlock(), createElementBlock("button", {
+              }, " 开始辩论" + toDisplayString(room.value.canStart ? "" : "（" + (room.value.unready || []).length + " 人未准备）"), 9, _hoisted_18$6)) : (openBlock(), createElementBlock("button", {
                 key: 2,
                 class: "btn primary",
                 onClick: toggleReady
               }, toDisplayString(myReady.value ? "取消准备" : "准备"), 1))
             ])
           ]),
-          canContinue.value ? (openBlock(), createElementBlock("div", _hoisted_29$5, [
-            createBaseVNode("div", _hoisted_30$5, [
-              _cache[21] || (_cache[21] = createBaseVNode("b", { style: { "font-size": "12.5px" } }, "这一场还能接着打", -1)),
-              createBaseVNode("div", _hoisted_31$5, " 房间已开局 · 你坐 " + toDisplayString(mySeat.value) + " · 继续后其余席位自动由 AI 补齐 ", 1)
+          canContinue.value ? (openBlock(), createElementBlock("div", _hoisted_19$5, [
+            createBaseVNode("div", _hoisted_20$5, [
+              _cache[19] || (_cache[19] = createBaseVNode("b", { style: { "font-size": "12.5px" } }, "这一场还能接着打", -1)),
+              createBaseVNode("div", _hoisted_21$5, " 房间已开局 · 你坐 " + toDisplayString(mySeat.value) + " · 继续后其余席位自动由 AI 补齐 ", 1)
             ]),
             createBaseVNode("button", {
               class: "btn primary sm",
               disabled: continuing.value,
               onClick: continueSolo
-            }, toDisplayString(continuing.value ? "正在开始…" : "继续这一场（其余席位 AI 补齐）"), 9, _hoisted_32$5)
+            }, toDisplayString(continuing.value ? "正在开始…" : "继续这一场（其余席位 AI 补齐）"), 9, _hoisted_22$5)
           ])) : createCommentVNode("", true),
-          createBaseVNode("div", _hoisted_33$5, [
-            createBaseVNode("div", _hoisted_34$5, [
-              _cache[22] || (_cache[22] = createBaseVNode("b", { style: { "font-size": "12.5px" } }, "房间号", -1)),
-              createBaseVNode("span", _hoisted_35$5, toDisplayString(roomCode.value), 1),
+          createBaseVNode("div", _hoisted_23$5, [
+            createBaseVNode("div", _hoisted_24$5, [
+              _cache[20] || (_cache[20] = createBaseVNode("b", { style: { "font-size": "12.5px" } }, "房间号", -1)),
+              createBaseVNode("span", _hoisted_25$5, toDisplayString(roomCode.value), 1),
               createBaseVNode("button", {
                 class: "btn sm ghost",
                 onClick: _cache[4] || (_cache[4] = ($event) => openShare())
               }, "复制邀请链接")
             ]),
-            _cache[23] || (_cache[23] = createBaseVNode("div", { style: { "margin-top": "6px", "font-size": "11.5px", "color": "var(--muted)" } }, " 队友点邀请链接进来后，会先看到空位面板，自己选一席坐下 ", -1))
+            _cache[21] || (_cache[21] = createBaseVNode("div", { style: { "margin-top": "6px", "font-size": "11.5px", "color": "var(--muted)" } }, " 队友点邀请链接进来后，会先看到空位面板，自己选一席坐下 ", -1))
           ]),
-          createBaseVNode("div", _hoisted_36$5, [
-            _cache[24] || (_cache[24] = createBaseVNode("b", { style: { "font-size": "12.5px" } }, "费用", -1)),
-            createBaseVNode("span", _hoisted_37$4, "本场费用由房主承担 · 档位 高级版(" + toDisplayString(roomTier.value) + ")", 1),
-            createBaseVNode("span", _hoisted_38$4, " 其余席位不扣费；账单记在房主名下" + toDisplayString(room.value && room.value.isHost ? "（你是房主）" : ""), 1)
+          createBaseVNode("div", _hoisted_26$5, [
+            _cache[22] || (_cache[22] = createBaseVNode("b", { style: { "font-size": "12.5px" } }, "费用", -1)),
+            createBaseVNode("span", _hoisted_27$5, "本场费用由房主承担 · 档位 高级版(" + toDisplayString(roomTier.value) + ")", 1),
+            createBaseVNode("span", _hoisted_28$5, " 其余席位不扣费；账单记在房主名下" + toDisplayString(room.value && room.value.isHost ? "（你是房主）" : ""), 1)
           ]),
-          createBaseVNode("div", _hoisted_39$3, [
+          createBaseVNode("div", _hoisted_29$5, [
             (openBlock(true), createElementBlock(Fragment, null, renderList(seats.value, (s) => {
-              return openBlock(), createElementBlock("div", {
+              return openBlock(), createElementBlock("button", {
                 key: s.seat_key,
-                class: normalizeClass(["sp", { me: s.seat_key === mySeat.value }])
+                type: "button",
+                class: normalizeClass(["sp", { me: s.seat_key === mySeat.value, free: !seatTaken(s), taken: seatTaken(s) && s.seat_key !== mySeat.value }]),
+                disabled: seatTaken(s) || movingSeat.value === s.seat_key,
+                "aria-label": s.seat_key + " " + (s.seat_key === mySeat.value ? "你的位置" : seatTaken(s) ? "已被占用" : "空位，点击换到这里"),
+                title: s.seat_key === mySeat.value ? "你在这里" : seatTaken(s) ? s.occupant === "AI" ? "AI 占位" : "已被占用" : "点一下换到这个位置",
+                onClick: ($event) => moveSeat(s.seat_key)
               }, [
                 createBaseVNode("div", {
                   class: normalizeClass(["av", s.side === "A" ? "a" : "b"])
-                }, toDisplayString(s.seat_key === mySeat.value ? "我" : String(s.occupant === "USER" ? s.user_name || "?" : s.occupant === "AI" ? "AI" : "空").slice(0, 1)), 3),
-                createBaseVNode("div", null, [
-                  createBaseVNode("div", _hoisted_40$3, [
-                    createTextVNode(toDisplayString(s.occupant === "USER" ? s.user_name || "未知" : s.occupant === "AI" ? s.user_name || "AI" : "空位") + " ", 1),
+                }, toDisplayString(s.seat_key === mySeat.value ? "你" : String(s.occupant === "USER" ? s.user_name || "?" : s.occupant === "AI" ? "AI" : "空").slice(0, 1)), 3),
+                createBaseVNode("div", _hoisted_31$5, [
+                  createBaseVNode("div", _hoisted_32$5, [
+                    s.seat_key === mySeat.value ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
+                      createTextVNode("你（" + toDisplayString(s.seat_key) + "）", 1)
+                    ], 64)) : s.occupant === "USER" ? (openBlock(), createElementBlock(Fragment, { key: 1 }, [
+                      createTextVNode(toDisplayString(s.user_name || "未知"), 1)
+                    ], 64)) : s.occupant === "AI" ? (openBlock(), createElementBlock(Fragment, { key: 2 }, [
+                      createTextVNode(toDisplayString(s.user_name || "AI"), 1)
+                    ], 64)) : (openBlock(), createElementBlock(Fragment, { key: 3 }, [
+                      createTextVNode("空位")
+                    ], 64)),
                     roleTag(s) ? (openBlock(), createElementBlock("span", {
-                      key: 0,
+                      key: 4,
                       class: normalizeClass(roleTag(s).cls)
                     }, toDisplayString(roleTag(s).text), 3)) : createCommentVNode("", true)
                   ]),
-                  createBaseVNode("div", _hoisted_41$3, toDisplayString(s.side === "A" ? "正方" : "反方") + toDisplayString(s.role) + toDisplayString(s.ready ? " · 已准备" : ""), 1)
+                  createBaseVNode("div", _hoisted_33$5, toDisplayString(s.seat_key) + " · " + toDisplayString(s.side === "A" ? "正方" : "反方") + toDisplayString(s.role) + toDisplayString(s.ready ? " · 已准备" : "") + toDisplayString(s.seat_key !== mySeat.value && !seatTaken(s) ? " · 点我换座" : ""), 1)
                 ])
-              ], 2);
+              ], 10, _hoisted_30$5);
             }), 128))
           ]),
-          createBaseVNode("div", _hoisted_42$2, [
-            _cache[26] || (_cache[26] = createBaseVNode("b", { style: { "font-size": "12.5px" } }, "席位", -1)),
-            createBaseVNode("table", _hoisted_43$2, [
-              _cache[25] || (_cache[25] = createBaseVNode("thead", null, [
+          createBaseVNode("div", _hoisted_34$5, [
+            _cache[24] || (_cache[24] = createBaseVNode("b", { style: { "font-size": "12.5px" } }, "席位", -1)),
+            createBaseVNode("table", _hoisted_35$5, [
+              _cache[23] || (_cache[23] = createBaseVNode("thead", null, [
                 createBaseVNode("tr", null, [
                   createBaseVNode("th", null, "席位"),
                   createBaseVNode("th", null, "辩位"),
@@ -19027,7 +18950,7 @@ const _sfc_main$8 = {
                   return openBlock(), createElementBlock("tr", {
                     key: s.seat_key
                   }, [
-                    createBaseVNode("td", _hoisted_44$2, toDisplayString(s.seat_key), 1),
+                    createBaseVNode("td", _hoisted_36$5, toDisplayString(s.seat_key), 1),
                     createBaseVNode("td", null, toDisplayString(s.role), 1),
                     createBaseVNode("td", null, [
                       s.occupant === "USER" ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
@@ -19036,13 +18959,13 @@ const _sfc_main$8 = {
                           key: 0,
                           class: normalizeClass(roleTag(s).cls)
                         }, toDisplayString(roleTag(s).text), 3)) : createCommentVNode("", true),
-                        s.seat_key === mySeat.value ? (openBlock(), createElementBlock("span", _hoisted_45$1, "你")) : createCommentVNode("", true)
+                        s.seat_key === mySeat.value ? (openBlock(), createElementBlock("span", _hoisted_37$4, "你")) : createCommentVNode("", true)
                       ], 64)) : s.occupant === "AI" ? (openBlock(), createElementBlock(Fragment, { key: 1 }, [
                         createTextVNode("AI")
-                      ], 64)) : (openBlock(), createElementBlock("span", _hoisted_46$1, "空位（开局补 AI）"))
+                      ], 64)) : (openBlock(), createElementBlock("span", _hoisted_38$4, "空位（开局补 AI）"))
                     ]),
                     createBaseVNode("td", null, [
-                      s.occupant === "AI" ? (openBlock(), createElementBlock("span", _hoisted_47$1, "就绪")) : s.ready ? (openBlock(), createElementBlock("span", _hoisted_48$1, "已准备")) : (openBlock(), createElementBlock("span", _hoisted_49$1, "未准备"))
+                      s.occupant === "AI" ? (openBlock(), createElementBlock("span", _hoisted_39$3, "就绪")) : s.ready ? (openBlock(), createElementBlock("span", _hoisted_40$3, "已准备")) : (openBlock(), createElementBlock("span", _hoisted_41$3, "未准备"))
                     ])
                   ]);
                 }), 128))
@@ -19055,39 +18978,39 @@ const _sfc_main$8 = {
           class: "mask",
           onClick: _cache[6] || (_cache[6] = withModifiers(($event) => invite.value.open = false, ["self"]))
         }, [
-          createBaseVNode("div", _hoisted_50$1, [
-            createBaseVNode("div", _hoisted_51$1, [
-              _cache[27] || (_cache[27] = createBaseVNode("b", null, "邀请好友加入", -1)),
+          createBaseVNode("div", _hoisted_42$2, [
+            createBaseVNode("div", _hoisted_43$2, [
+              _cache[25] || (_cache[25] = createBaseVNode("b", null, "邀请好友加入", -1)),
               createBaseVNode("button", {
                 class: "btn ghost sm",
                 onClick: _cache[5] || (_cache[5] = ($event) => invite.value.open = false)
               }, "关闭")
             ]),
-            createBaseVNode("p", _hoisted_52$1, [
-              _cache[28] || (_cache[28] = createTextVNode(" 房间 ", -1)),
-              createBaseVNode("span", _hoisted_53$1, toDisplayString(roomCode.value), 1),
-              _cache[29] || (_cache[29] = createTextVNode(" · 对方会收到一张卡片，点一下就能进 ", -1))
+            createBaseVNode("p", _hoisted_44$2, [
+              _cache[26] || (_cache[26] = createTextVNode(" 房间 ", -1)),
+              createBaseVNode("span", _hoisted_45$1, toDisplayString(roomCode.value), 1),
+              _cache[27] || (_cache[27] = createTextVNode(" · 对方会收到一张卡片，点一下就能进 ", -1))
             ]),
-            createBaseVNode("div", _hoisted_54$1, [
-              invite.value.loading ? (openBlock(), createElementBlock("div", _hoisted_55$1, "加载好友…")) : invite.value.error ? (openBlock(), createElementBlock("div", _hoisted_56$1, toDisplayString(invite.value.error), 1)) : invite.value.friends.length ? (openBlock(true), createElementBlock(Fragment, { key: 2 }, renderList(invite.value.friends, (f) => {
+            createBaseVNode("div", _hoisted_46$1, [
+              invite.value.loading ? (openBlock(), createElementBlock("div", _hoisted_47$1, "加载好友…")) : invite.value.error ? (openBlock(), createElementBlock("div", _hoisted_48$1, toDisplayString(invite.value.error), 1)) : invite.value.friends.length ? (openBlock(true), createElementBlock(Fragment, { key: 2 }, renderList(invite.value.friends, (f) => {
                 return openBlock(), createElementBlock("div", {
                   key: f.id,
                   class: "fr-row"
                 }, [
-                  createBaseVNode("div", _hoisted_57$1, toDisplayString(String(f.name || "?").slice(0, 1)), 1),
-                  createBaseVNode("div", _hoisted_58$1, [
-                    createBaseVNode("div", _hoisted_59$1, toDisplayString(f.name), 1),
-                    createBaseVNode("div", _hoisted_60$1, "@" + toDisplayString(f.id), 1)
+                  createBaseVNode("div", _hoisted_49$1, toDisplayString(String(f.name || "?").slice(0, 1)), 1),
+                  createBaseVNode("div", _hoisted_50$1, [
+                    createBaseVNode("div", _hoisted_51$1, toDisplayString(f.name), 1),
+                    createBaseVNode("div", _hoisted_52$1, "@" + toDisplayString(f.id), 1)
                   ]),
-                  createBaseVNode("div", _hoisted_61$1, [
-                    invite.value.sent[f.id] ? (openBlock(), createElementBlock("button", _hoisted_62$1, "已邀请")) : (openBlock(), createElementBlock("button", {
+                  createBaseVNode("div", _hoisted_53$1, [
+                    invite.value.sent[f.id] ? (openBlock(), createElementBlock("button", _hoisted_54$1, "已邀请")) : (openBlock(), createElementBlock("button", {
                       key: 1,
                       class: "btn primary",
                       onClick: ($event) => sendInvite(f)
-                    }, "邀请", 8, _hoisted_63$1))
+                    }, "邀请", 8, _hoisted_55$1))
                   ])
                 ]);
-              }), 128)) : (openBlock(), createElementBlock("div", _hoisted_64$1, [..._cache[30] || (_cache[30] = [
+              }), 128)) : (openBlock(), createElementBlock("div", _hoisted_56$1, [..._cache[28] || (_cache[28] = [
                 createTextVNode(" 还没有好友", -1),
                 createBaseVNode("br", null, null, -1),
                 createBaseVNode("span", { class: "sub" }, "先去「好友」页搜人加好友，再回来邀请", -1)
@@ -19100,21 +19023,21 @@ const _sfc_main$8 = {
           class: "mask",
           onClick: _cache[10] || (_cache[10] = withModifiers(($event) => share.value.open = false, ["self"]))
         }, [
-          createBaseVNode("div", _hoisted_65$1, [
-            createBaseVNode("div", _hoisted_66$1, [
-              _cache[31] || (_cache[31] = createBaseVNode("b", null, "分享邀请", -1)),
+          createBaseVNode("div", _hoisted_57$1, [
+            createBaseVNode("div", _hoisted_58$1, [
+              _cache[29] || (_cache[29] = createBaseVNode("b", null, "分享邀请", -1)),
               createBaseVNode("button", {
                 class: "btn ghost sm",
                 onClick: _cache[7] || (_cache[7] = ($event) => share.value.open = false)
               }, "关闭")
             ]),
-            _cache[34] || (_cache[34] = createBaseVNode("p", {
+            _cache[32] || (_cache[32] = createBaseVNode("p", {
               class: "sub",
               style: { "margin": "0 0 12px" }
             }, " 队友点开链接 → 先看空位 → 自己选一席坐下。每人一席，不会抢位。 ", -1)),
-            createBaseVNode("div", _hoisted_67, [
-              _cache[32] || (_cache[32] = createBaseVNode("div", { class: "sh-k" }, "邀请短链", -1)),
-              createBaseVNode("div", _hoisted_68, [
+            createBaseVNode("div", _hoisted_59$1, [
+              _cache[30] || (_cache[30] = createBaseVNode("div", { class: "sh-k" }, "邀请短链", -1)),
+              createBaseVNode("div", _hoisted_60$1, [
                 share.value.busy ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
                   createTextVNode("生成中…")
                 ], 64)) : share.value.shortUrl ? (openBlock(), createElementBlock(Fragment, { key: 1 }, [
@@ -19127,25 +19050,25 @@ const _sfc_main$8 = {
                 class: "btn sm primary",
                 disabled: share.value.busy,
                 onClick: _cache[8] || (_cache[8] = ($event) => copyText(share.value.shortUrl || share.value.target, "邀请链接"))
-              }, "复制", 8, _hoisted_69)
+              }, "复制", 8, _hoisted_61$1)
             ]),
-            createBaseVNode("div", _hoisted_70, [
-              _cache[33] || (_cache[33] = createBaseVNode("div", { class: "sh-k" }, "房间号", -1)),
-              createBaseVNode("div", _hoisted_71, toDisplayString(roomCode.value), 1),
+            createBaseVNode("div", _hoisted_62$1, [
+              _cache[31] || (_cache[31] = createBaseVNode("div", { class: "sh-k" }, "房间号", -1)),
+              createBaseVNode("div", _hoisted_63$1, toDisplayString(roomCode.value), 1),
               createBaseVNode("button", {
                 class: "btn sm ghost",
                 onClick: _cache[9] || (_cache[9] = ($event) => copyText(roomCode.value, "房间号"))
               }, "复制")
             ]),
-            share.value.err ? (openBlock(), createElementBlock("div", _hoisted_72, toDisplayString(share.value.err), 1)) : createCommentVNode("", true),
-            _cache[35] || (_cache[35] = createBaseVNode("div", { class: "sh-tip" }, " 二维码：这一版没有引第三方库，先用上面的链接或房间号分享。 ", -1))
+            share.value.err ? (openBlock(), createElementBlock("div", _hoisted_64$1, toDisplayString(share.value.err), 1)) : createCommentVNode("", true),
+            _cache[33] || (_cache[33] = createBaseVNode("div", { class: "sh-tip" }, " 二维码：这一版没有引第三方库，先用上面的链接或房间号分享。 ", -1))
           ])
         ])) : createCommentVNode("", true)
       ], 64);
     };
   }
 };
-const RoomView = /* @__PURE__ */ _export_sfc(_sfc_main$8, [["__scopeId", "data-v-a021c324"]]);
+const RoomView = /* @__PURE__ */ _export_sfc(_sfc_main$8, [["__scopeId", "data-v-a9e905a7"]]);
 const _hoisted_1$7 = {
   class: "mv-tabs",
   role: "tablist"
@@ -21935,39 +21858,39 @@ const routes = [
   {
     path: "/admin",
     meta: { bare: true },
-    component: () => __vitePreload(() => import("./AdminLayout-DZRtqwht.js"), true ? __vite__mapDeps([0,1,2,3,4,5,6]) : void 0, import.meta.url),
+    component: () => __vitePreload(() => import("./AdminLayout-DDuSE5nU.js"), true ? __vite__mapDeps([0,1,2,3,4,5,6]) : void 0, import.meta.url),
     children: [
       { path: "", redirect: "/admin/dashboard" },
-      { path: "login", name: "admin-login", component: () => __vitePreload(() => import("./AdminLogin-CRTEMtEe.js"), true ? [] : void 0, import.meta.url), meta: { guest: true } },
+      { path: "login", name: "admin-login", component: () => __vitePreload(() => import("./AdminLogin-DNFyObiG.js"), true ? [] : void 0, import.meta.url), meta: { guest: true } },
       // 首登 / 重置密码后强制改密：这条路由**不受 mustChangePwd 拦截**（否则就是死锁）
       {
         path: "change-password",
         name: "admin-change-password",
-        component: () => __vitePreload(() => import("./ChangePasswordView-1-crjX1K.js"), true ? __vite__mapDeps([7,8]) : void 0, import.meta.url),
+        component: () => __vitePreload(() => import("./ChangePasswordView-CD406STm.js"), true ? __vite__mapDeps([7,8]) : void 0, import.meta.url),
         meta: { title: "修改密码", pwdChangeAllowed: true }
       },
-      { path: "dashboard", name: "admin-dashboard", component: () => __vitePreload(() => import("./DashboardView-CmxduAIs.js"), true ? __vite__mapDeps([9,10,11,12]) : void 0, import.meta.url), meta: { title: "概览", perm: "analytics:read" } },
-      { path: "analytics", name: "admin-analytics", component: () => __vitePreload(() => import("./AnalyticsView-C4e5V4fA.js"), true ? __vite__mapDeps([13,10,11,14,15]) : void 0, import.meta.url), meta: { title: "报表分析", perm: "analytics:read" } },
+      { path: "dashboard", name: "admin-dashboard", component: () => __vitePreload(() => import("./DashboardView-DQeQ3fOm.js"), true ? __vite__mapDeps([9,10,11,12]) : void 0, import.meta.url), meta: { title: "概览", perm: "analytics:read" } },
+      { path: "analytics", name: "admin-analytics", component: () => __vitePreload(() => import("./AnalyticsView-CnR0Bhrh.js"), true ? __vite__mapDeps([13,10,11,14,15]) : void 0, import.meta.url), meta: { title: "报表分析", perm: "analytics:read" } },
       {
         path: "reports",
         name: "admin-reports",
-        component: () => __vitePreload(() => import("./ReportsView-CiFVW6lb.js"), true ? __vite__mapDeps([16,3,2,17]) : void 0, import.meta.url),
+        component: () => __vitePreload(() => import("./ReportsView-CmS_DF0V.js"), true ? __vite__mapDeps([16,3,2,17]) : void 0, import.meta.url),
         meta: { title: "举报处理", badge: "pendingReports", perm: "report:read" }
       },
-      { path: "users", name: "admin-users", component: () => __vitePreload(() => import("./UsersView-OgCxxcGk.js"), true ? __vite__mapDeps([18,3,19,20]) : void 0, import.meta.url), meta: { title: "用户管理", perm: "user:read" } },
-      { path: "content/posts", name: "admin-content-posts", component: () => __vitePreload(() => import("./ContentPostsView-C3YX4P4d.js"), true ? __vite__mapDeps([21,4,5,19,20,3,2,22]) : void 0, import.meta.url), meta: { title: "帖子管理", perm: "content:read" } },
-      { path: "content/comments", name: "admin-content-comments", component: () => __vitePreload(() => import("./ContentCommentsView-CiFvLVkr.js"), true ? __vite__mapDeps([23,4,5,19,20,3,2,24]) : void 0, import.meta.url), meta: { title: "评论管理", perm: "content:read" } },
-      { path: "tags", name: "admin-tags", component: () => __vitePreload(() => import("./TagsView-CILsH531.js"), true ? __vite__mapDeps([25,26]) : void 0, import.meta.url), meta: { title: "标签管理", perm: "content:moderate" } },
-      { path: "alerts", name: "admin-alerts", component: () => __vitePreload(() => import("./AlertsView-D3uq11R1.js"), true ? __vite__mapDeps([27,1,3,2,28]) : void 0, import.meta.url), meta: { title: "告警", perm: "analytics:read" } },
-      { path: "video-audit", name: "admin-video-audit", component: () => __vitePreload(() => import("./VideoAuditView-Dq5SwDX9.js"), true ? __vite__mapDeps([29,3,30]) : void 0, import.meta.url), meta: { title: "视频复核", perm: "video:read" } },
-      { path: "topics", name: "admin-topics", component: () => __vitePreload(() => import("./TopicReviewView-CmMCJldv.js"), true ? __vite__mapDeps([31,32]) : void 0, import.meta.url), meta: { title: "辩题审核", perm: "topic:read" } },
-      { path: "audit", name: "admin-audit", component: () => __vitePreload(() => import("./AuditView-CPAPmC0s.js"), true ? __vite__mapDeps([33,3,2,34]) : void 0, import.meta.url), meta: { title: "处理记录", perm: "audit:read" } },
-      { path: "admins", name: "admin-admins", component: () => __vitePreload(() => import("./AdminsView-B0a9nW6r.js"), true ? __vite__mapDeps([35,36]) : void 0, import.meta.url), meta: { title: "管理员管理", perm: "admin:manage" } },
+      { path: "users", name: "admin-users", component: () => __vitePreload(() => import("./UsersView-CMJdrJnY.js"), true ? __vite__mapDeps([18,3,19,20]) : void 0, import.meta.url), meta: { title: "用户管理", perm: "user:read" } },
+      { path: "content/posts", name: "admin-content-posts", component: () => __vitePreload(() => import("./ContentPostsView-BsG1mTHd.js"), true ? __vite__mapDeps([21,4,5,19,20,3,2,22]) : void 0, import.meta.url), meta: { title: "帖子管理", perm: "content:read" } },
+      { path: "content/comments", name: "admin-content-comments", component: () => __vitePreload(() => import("./ContentCommentsView-C5ldr9zI.js"), true ? __vite__mapDeps([23,4,5,19,20,3,2,24]) : void 0, import.meta.url), meta: { title: "评论管理", perm: "content:read" } },
+      { path: "tags", name: "admin-tags", component: () => __vitePreload(() => import("./TagsView-B__EfK4G.js"), true ? __vite__mapDeps([25,26]) : void 0, import.meta.url), meta: { title: "标签管理", perm: "content:moderate" } },
+      { path: "alerts", name: "admin-alerts", component: () => __vitePreload(() => import("./AlertsView-DwDDghEq.js"), true ? __vite__mapDeps([27,1,3,2,28]) : void 0, import.meta.url), meta: { title: "告警", perm: "analytics:read" } },
+      { path: "video-audit", name: "admin-video-audit", component: () => __vitePreload(() => import("./VideoAuditView-CRbsN-qU.js"), true ? __vite__mapDeps([29,3,30]) : void 0, import.meta.url), meta: { title: "视频复核", perm: "video:read" } },
+      { path: "topics", name: "admin-topics", component: () => __vitePreload(() => import("./TopicReviewView-DB4JtFV_.js"), true ? __vite__mapDeps([31,32]) : void 0, import.meta.url), meta: { title: "辩题审核", perm: "topic:read" } },
+      { path: "audit", name: "admin-audit", component: () => __vitePreload(() => import("./AuditView-Drv-ENhr.js"), true ? __vite__mapDeps([33,3,2,34]) : void 0, import.meta.url), meta: { title: "处理记录", perm: "audit:read" } },
+      { path: "admins", name: "admin-admins", component: () => __vitePreload(() => import("./AdminsView-BiusV-TR.js"), true ? __vite__mapDeps([35,36]) : void 0, import.meta.url), meta: { title: "管理员管理", perm: "admin:manage" } },
       // 参数管理（第一批 10 项）：与管理员管理同一档权限 —— 参数影响钱与功能开关，只给超管
-      { path: "config", name: "admin-config", component: () => __vitePreload(() => import("./ConfigView-CBd2WBs4.js"), true ? __vite__mapDeps([37,38]) : void 0, import.meta.url), meta: { title: "参数管理", perm: "admin:manage" } },
+      { path: "config", name: "admin-config", component: () => __vitePreload(() => import("./ConfigView-m70lG2ZS.js"), true ? __vite__mapDeps([37,38]) : void 0, import.meta.url), meta: { title: "参数管理", perm: "admin:manage" } },
       // 屏蔽词（W3）：审核员就能改（content:moderate），改完立即重建内存词表，不用重启
-      { path: "words", name: "admin-words", component: () => __vitePreload(() => import("./WordsView-DQXWTkNs.js"), true ? __vite__mapDeps([39,14,40]) : void 0, import.meta.url), meta: { title: "屏蔽词", perm: "content:moderate" } },
-      { path: "settings", name: "admin-settings", component: () => __vitePreload(() => import("./SettingsView-B2oFb6SP.js"), true ? __vite__mapDeps([41,42]) : void 0, import.meta.url), meta: { title: "设置" } }
+      { path: "words", name: "admin-words", component: () => __vitePreload(() => import("./WordsView-CUHkM9w7.js"), true ? __vite__mapDeps([39,14,40]) : void 0, import.meta.url), meta: { title: "屏蔽词", perm: "content:moderate" } },
+      { path: "settings", name: "admin-settings", component: () => __vitePreload(() => import("./SettingsView-CCD4LYlq.js"), true ? __vite__mapDeps([41,42]) : void 0, import.meta.url), meta: { title: "设置" } }
     ]
   },
   // 兜底：未知路径回 /me（同样不能回落到旧页，否则等于把人赶走）

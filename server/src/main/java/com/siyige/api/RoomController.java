@@ -82,6 +82,17 @@ public class RoomController {
         return Map.of("ok", true);
     }
 
+    /**
+     * 换座（先进房、再选座）：body {@code {seat:"B2"}}。
+     * 非房间成员 409 NOT_IN_ROOM；已开局 409 ROOM_STARTED；位置被占 409 SEAT_TAKEN；座位号非法 400 BAD_SEAT。
+     */
+    @PostMapping("/{code}/seat")
+    public Map<String, Object> seat(@PathVariable String code,
+                                    @RequestBody(required = false) Map<String, Object> body) {
+        String seat = body == null || body.get("seat") == null ? null : String.valueOf(body.get("seat"));
+        return rooms.moveSeat(code, UserContext.requireId(), seat);
+    }
+
     @PostMapping("/{code}/ready")
     public Map<String, Object> ready(@PathVariable String code, @RequestBody Map<String, Object> body) {
         boolean ready = Boolean.TRUE.equals(body.get("ready"));

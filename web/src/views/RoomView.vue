@@ -37,17 +37,15 @@ const HOST_SEATS = [
 const pollTimer = ref(null);
 const invite = ref({ open: false, loading: false, friends: [], sent: {}, error: '' });
 
-/* ==================== 加入房间：先看空位再选座 ====================
+/* ==================== 加入房间：先进房，再在房间内换座 ====================
  *
- * 用户口径：一人一席，不能「先到先占」。所以：
- * · 「查看空位」只调 detail（只读），把 8 个座位画出来；
- * · 点空位才 join，带上 seat；被抢了后端回 409 → 提示并刷新空位；
- * · 分享链接进来**不自动 join**，只预填房间号 + 打开空位面板。
+ * 用户口径（参考王者荣耀自定义房间）：先到先坐，进房后点空位换座。
+ * · 「加入房间」只调 join(不带 seat)，后端自动落第一个空位；
+ * · 座位图里点空位 → moveSeat；别人的座位 disabled；
+ * · 分享链接进来直接自动加入，失败才退回输入态。
  */
-const peek = ref(null);          // 房间 detail（只读预览）
-const peekCode = ref('');
-const peekBusy = ref(false);
-const peekErr = ref('');
+const joining = ref(false);
+const movingSeat = ref('');
 
 /* ==================== 分享邀请（短链） ==================== */
 const share = ref({ open: false, busy: false, shortUrl: '', target: '', err: '' });
@@ -56,28 +54,18 @@ const r = computed(() => (room.value && room.value.room) || {});
 const seats = computed(() => (room.value && room.value.seats) || []);
 const hostId = computed(() => (room.value && room.value.host) || r.value.host_user || '');
 
-/** 空位面板用的 8 个座位（A1–B4），从 detail.seats 取占用情况 */
+/** 8 个座位的固定顺序（后端 detail.seats 已经是这个顺序，这里只做兜底） */
 const SEAT_ALL = [
   { k: 'A1', side: 'A', role: '一辩' }, { k: 'A2', side: 'A', role: '二辩' },
   { k: 'A3', side: 'A', role: '三辩' }, { k: 'A4', side: 'A', role: '四辩' },
   { k: 'B1', side: 'B', role: '一辩' }, { k: 'B2', side: 'B', role: '二辩' },
   { k: 'B3', side: 'B', role: '三辩' }, { k: 'B4', side: 'B', role: '四辩' }
 ];
-const peekSeats = computed(() => {
-  const list = (peek.value && peek.value.seats) || [];
-  return SEAT_ALL.map((s) => {
-    const hit = list.find((x) => x.seat_key === s.k) || {};
-    const occupied = hit.occupant === 'USER' || hit.occupant === 'AI';
-    return {
-      ...s,
-      occupied,
-      isAi: hit.occupant === 'AI',
-      name: hit.user_name || (hit.occupant === 'AI' ? 'AI' : ''),
-      ready: !!hit.ready
-    };
-  });
-});
-const peekMySeat = computed(() => (peek.value && peek.value.mySeat) || '');
+
+/** 座位是否被占（USER 或 AI 都算占；空位才可点） */
+function seatTaken(s) {
+  return !!(s && (s.occupant === 'USER' || s.occupant === 'AI'));
+}
 
 /**
  * 房间档位：后端 `RoomService.start` 取 `room.tier`，没设就是 PRO。
@@ -95,12 +83,13 @@ onMounted(async () => {
     router.push({ name: 'login', query: { next: '/room' } });
     return;
   }
-  // 分享链接进来：#/room?join=SY-XXXX → **只预填 + 打开空位面板**，不自动占座
+  // 分享链接进来：#/room?join=SY-XXXX → 预填房号并**直接加入**；失败再退回输入态
   const code = String(route.query.join || '').trim().toUpperCase();
   if (code) {
     joinCode.value = code;
-    await peekRooms(code);
+    await doJoin(code);
     router.replace({ name: 'room' });     // 把 query 清掉，刷新不会重复触发
+    if (!roomCode.value) await loadRooms();   // 加入失败：留在列表页让用户重试
     return;
   }
   await loadRooms();
@@ -199,77 +188,64 @@ async function createRoom() {
   }
 }
 
+/** 加入房间：只调 join（不带 seat），后端自动落第一个空位；成功后直接进房间视图 */
 async function doJoin(code) {
-  const c = String(code || '').trim().toUpperCase();
-  if (!c) return toast('填房间号');
-  // 现在加入必须先选座：先拉空位，让用户自己点（避免一人多占 / 抢别人位置）
-  await peekRooms(c);
-}
-
-/** 只读预览：拉房间详情，画空位面板（不占座） */
-async function peekRooms(code) {
   const c = String(code || joinCode.value || '').trim().toUpperCase();
   if (!c) return toast('填房间号');
-  peekBusy.value = true;
-  peekErr.value = '';
+  if (joining.value) return;
+  joining.value = true;
   try {
-    const d = await roomApi.detail(c);
-    peek.value = d;
-    peekCode.value = c;
+    const d = await roomApi.join(c);
+    room.value = d;
+    roomCode.value = c;
+    mySeat.value = (d && d.mySeat) || '';
     joinCode.value = c;
-    // 已经在这间房里：直接显示「你已在 X 座」，给个进入按钮
-    if (d && d.mySeat) mySeat.value = d.mySeat;
+    toast('已加入 ' + c + (mySeat.value ? ' · 你坐 ' + mySeat.value : ''));
   } catch (e) {
-    peek.value = null;
-    peekCode.value = '';
-    peekErr.value = errText(e) || '房间不存在或已关闭';
-    toast('看不到这个房间：' + peekErr.value);
+    const errCode = (e && e.code) || '';
+    const map = {
+      ROOM_NOT_FOUND: '房间不存在或已关闭',
+      ROOM_FULL: '房间已经坐满了',
+      ROOM_RUNNING: '这一场已经开始了'
+    };
+    toast('加入失败：' + (map[errCode] || errText(e)));
   } finally {
-    peekBusy.value = false;
+    joining.value = false;
   }
 }
 
-/** 点空位 → 带 seat 加入；409 说明刚被抢，提示 + 刷新空位 */
-async function joinSeat(seat) {
-  if (!peek.value || !peekCode.value) return;
-  const code = peekCode.value;
-  peekBusy.value = true;
+/**
+ * 房间内换座：点空位 → POST /rooms/{code}/seat {seat}。
+ * 成功/被抢都刷新 detail（换座后「准备」会被后端重置，直接按 detail 渲染即可）。
+ */
+async function moveSeat(seat) {
+  const code = roomCode.value;
+  if (!code || movingSeat.value) return;
+  if (seat === mySeat.value) return;
+  const target = seats.value.find((s) => s.seat_key === seat);
+  if (seatTaken(target)) return;            // 别人的位置不可点（UI 已 disabled，这里兜底）
+  movingSeat.value = seat;
   try {
-    const d = await roomApi.join(code, seat);
-    room.value = d;
-    roomCode.value = code;
-    mySeat.value = d.mySeat || seat;
-    peek.value = null;
-    toast('已加入 ' + code + ' · 你坐 ' + mySeat.value);
+    await roomApi.moveSeat(code, seat);
+    toast('已换到 ' + seat);
   } catch (e) {
     const status = (e && e.status) || 0;
     const errCode = (e && e.code) || '';
     if (status === 409 || errCode === 'SEAT_TAKEN' || errCode === 'SEAT_OCCUPIED') {
-      toast('这个位置刚被占了，换一个空位');
+      toast('这个位置刚被占了');
     } else {
-      toast('加入失败：' + errText(e));
+      toast('换座失败：' + errText(e));
     }
-    await peekRooms(code);          // 刷新空位，别让用户对着旧数据反复点
   } finally {
-    peekBusy.value = false;
+    movingSeat.value = '';
   }
-}
-
-/** 「进入房间」：已经在这间房里的人（mySeat 非空）用 */
-async function enterPeeked() {
-  const code = peekCode.value;
-  if (!code) return;
-  peekBusy.value = true;
+  // 无论成败都按服务端的最新座位图刷新
   try {
     const d = await roomApi.detail(code);
     room.value = d;
-    roomCode.value = code;
-    mySeat.value = d.mySeat || '';
-    peek.value = null;
+    mySeat.value = (d && d.mySeat) || mySeat.value;
   } catch (e) {
-    toast('进入失败：' + errText(e));
-  } finally {
-    peekBusy.value = false;
+    /* 刷新失败下一轮轮询会补上 */
   }
 }
 
@@ -444,44 +420,12 @@ function roleTag(s) {
           class="btn ghost"
           style="width: 100%; margin: 10px 0; text-align: left; padding: 8px 12px"
           placeholder="SY-XXXX"
-          @keydown.enter="peekRooms(joinCode)"
+          @keydown.enter="doJoin(joinCode)"
         >
-        <button class="btn ghost" style="width: 100%" :disabled="peekBusy" @click="peekRooms(joinCode)">
-          {{ peekBusy ? '正在看空位…' : '查看空位' }}
+        <button class="btn primary" style="width: 100%" :disabled="joining" @click="doJoin(joinCode)">
+          {{ joining ? '正在进房…' : '加入房间' }}
         </button>
-
-        <!-- 空位面板：点空位才加入；已占的不可点 -->
-        <div v-if="peek" class="peek">
-          <div class="peek-hd">
-            <b>{{ peek.room && peek.room.topic_title ? peek.room.topic_title : peekCode }}</b>
-            <span class="mono">{{ peekCode }}</span>
-          </div>
-          <div v-if="peekMySeat" class="peek-mine">
-            你已在 <b>{{ peekMySeat }}</b> 座
-            <button class="btn sm primary" style="margin-left: 8px" @click="enterPeeked">进入房间</button>
-          </div>
-          <div class="seatgrid">
-            <button
-              v-for="s in peekSeats"
-              :key="s.k"
-              type="button"
-              class="seatcard"
-              :class="{ taken: s.occupied, ai: s.isAi, mine: s.k === peekMySeat }"
-              :disabled="s.occupied || peekBusy"
-              @click="joinSeat(s.k)"
-            >
-              <span class="sk">{{ s.k }}</span>
-              <span class="sr">{{ s.side === 'A' ? '正' : '反' }}{{ s.role }}</span>
-              <span class="so">
-                <template v-if="s.isAi">AI</template>
-                <template v-else-if="s.occupied">{{ s.name || '已占' }}{{ s.ready ? ' · 已准备' : '' }}</template>
-                <template v-else>空位</template>
-              </span>
-            </button>
-          </div>
-          <div class="peek-tip">点一个空位就坐下；每人只能占一个位置。</div>
-        </div>
-        <div v-else-if="peekErr" class="peek-err">{{ peekErr }}</div>
+        <div class="join-tip">进房后自动坐第一个空位，可以在房间里的座位图上换座。</div>
       </div>
 
       <div class="card">
@@ -564,21 +508,35 @@ function roleTag(s) {
       </span>
     </div>
 
-    <div class="strip">
-      <div v-for="s in seats" :key="s.seat_key" class="sp" :class="{ me: s.seat_key === mySeat }">
+    <!-- 座位图：自己的高亮标「你」，空位可点换座，别人的位置不可点 -->
+    <div class="strip seatmap">
+      <button
+        v-for="s in seats"
+        :key="s.seat_key"
+        type="button"
+        class="sp"
+        :class="{ me: s.seat_key === mySeat, free: !seatTaken(s), taken: seatTaken(s) && s.seat_key !== mySeat }"
+        :disabled="seatTaken(s) || movingSeat === s.seat_key"
+        :aria-label="s.seat_key + ' ' + (s.seat_key === mySeat ? '你的位置' : seatTaken(s) ? '已被占用' : '空位，点击换到这里')"
+        :title="s.seat_key === mySeat ? '你在这里' : seatTaken(s) ? (s.occupant === 'AI' ? 'AI 占位' : '已被占用') : '点一下换到这个位置'"
+        @click="moveSeat(s.seat_key)"
+      >
         <div class="av" :class="s.side === 'A' ? 'a' : 'b'">
-          {{ s.seat_key === mySeat ? '我' : String(s.occupant === 'USER' ? s.user_name || '?' : s.occupant === 'AI' ? 'AI' : '空').slice(0, 1) }}
+          {{ s.seat_key === mySeat ? '你' : String(s.occupant === 'USER' ? s.user_name || '?' : s.occupant === 'AI' ? 'AI' : '空').slice(0, 1) }}
         </div>
-        <div>
+        <div style="min-width: 0">
           <div class="nm">
-            {{ s.occupant === 'USER' ? s.user_name || '未知' : s.occupant === 'AI' ? s.user_name || 'AI' : '空位' }}
+            <template v-if="s.seat_key === mySeat">你（{{ s.seat_key }}）</template>
+            <template v-else-if="s.occupant === 'USER'">{{ s.user_name || '未知' }}</template>
+            <template v-else-if="s.occupant === 'AI'">{{ s.user_name || 'AI' }}</template>
+            <template v-else>空位</template>
             <span v-if="roleTag(s)" :class="roleTag(s).cls">{{ roleTag(s).text }}</span>
           </div>
           <div class="rl">
-            {{ s.side === 'A' ? '正方' : '反方' }}{{ s.role }}{{ s.ready ? ' · 已准备' : '' }}
+            {{ s.seat_key }} · {{ s.side === 'A' ? '正方' : '反方' }}{{ s.role }}{{ s.ready ? ' · 已准备' : '' }}{{ s.seat_key !== mySeat && !seatTaken(s) ? ' · 点我换座' : '' }}
           </div>
         </div>
-      </div>
+      </button>
     </div>
 
     <div class="card">
@@ -684,35 +642,35 @@ function roleTag(s) {
 </template>
 
 <style scoped>
-/* 空位面板：8 个座位卡（2 列 × 4），已占的灰掉不可点 */
-.peek { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
-.peek-hd {
-  display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
-  font-size: 12.5px; color: var(--text); margin-bottom: 8px;
+/* 加入卡片的小提示 */
+.join-tip { margin-top: 8px; font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+
+/* ==================== 房间内座位图（可换座） ====================
+ * 自己的位置：高亮 + 标「你」；空位：虚线可点；别人的位置：禁用灰掉。
+ * 基础 .strip/.sp 样式来自 debate.css，这里只补交互态。 */
+.seatmap .sp {
+  font: inherit;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  border-style: dashed;
 }
-.peek-hd .mono { font-size: 11.5px; color: var(--muted); }
-.peek-mine {
-  font-size: 12.5px; color: var(--text);
-  background: var(--accent-weak); border-radius: 10px;
-  padding: 8px 10px; margin-bottom: 8px;
+.seatmap .sp.free:hover {
+  border-color: var(--accent);
+  background: var(--accent-weak);
 }
-.seatgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.seatcard {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
-  min-height: 64px; padding: 8px 10px; text-align: left;
-  border: 1px solid var(--line); border-radius: 12px; background: var(--panel);
-  color: var(--text); font: inherit; cursor: pointer;
+.seatmap .sp.me {
+  border-style: solid;
+  border-color: var(--accent);
+  background: var(--accent-weak);
+  box-shadow: 0 0 0 1px var(--accent) inset;
+  cursor: default;
 }
-.seatcard:hover:not(:disabled) { border-color: var(--accent, var(--accent)); background: var(--accent-weak); }
-.seatcard:disabled { cursor: not-allowed; opacity: 0.72; }
-.seatcard.taken { background: var(--bg); }
-.seatcard.mine { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
-.seatcard .sk { font-size: 13px; font-weight: 700; }
-.seatcard .sr { font-size: 11px; color: var(--muted); }
-.seatcard .so { font-size: 11.5px; color: var(--muted); }
-.seatcard.ai .so { color: var(--warn); }
-.peek-tip { margin-top: 8px; font-size: 11.5px; color: var(--muted); }
-.peek-err { margin-top: 10px; font-size: 12px; color: var(--danger, var(--danger)); }
+.seatmap .sp.taken,
+.seatmap .sp:disabled {
+  cursor: not-allowed;
+  opacity: 0.78;
+}
 
 /* 分享弹层 */
 .sh-box {
@@ -733,7 +691,7 @@ function roleTag(s) {
 .sh-tip { font-size: 11.5px; color: var(--muted); margin-top: 10px; }
 
 @media (max-width: 860px) {
-  .seatgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sh-row .btn { min-height: 44px; }
+  .seatmap .sp { min-height: 44px; }
 }
 </style>

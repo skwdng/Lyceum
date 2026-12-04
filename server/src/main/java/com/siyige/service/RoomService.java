@@ -118,6 +118,55 @@ public class RoomService {
         return false;
     }
 
+    /**
+     * 换座（多人房的「先进房、再点座位」）。
+     *
+     * <p>产品上参考王者荣耀自定义房间：加入时不再逼人先选座，进来看到座位图再点。
+     * 所以换座必须是**房间里的人**才能做，且只在 LOBBY 阶段。
+     *
+     * <p>顺序刻意写成「先 vacate 旧座 → 再 occupy 新座」：一个人一间房只能有一个席位，
+     * 先占后放会出现「自己占两座」的瞬间（轮询的人会看到两个自己）。
+     * 换完把 ready 置回 false——换了位置就该重新表示「我准备好了」。
+     *
+     * <p>房主换座同样适用：房主免准备是按 {@code host_user} 判的，不写死 A1。
+     */
+    public Map<String, Object> moveSeat(String code, String userId, String seatRaw) {
+        Map<String, Object> room = require(code);
+        String status = String.valueOf(room.get("status"));
+        if ("CLOSED".equals(status)) throw new IllegalStateException("ROOM_CLOSED: 房间已关闭");
+        if (!"LOBBY".equals(status)) throw new IllegalStateException("ROOM_STARTED: 对局已开始，不能换座");
+
+        String current = rooms.seatOfUser(code, userId);
+        if (current == null) throw new IllegalStateException("NOT_IN_ROOM: 你还没在这个房间里");
+
+        String want = seatRaw == null ? "" : seatRaw.trim().toUpperCase();
+        if (!validSeat(want)) throw new IllegalArgumentException("BAD_SEAT: 座位只能是 A1–B4");
+        if (want.equals(current)) return detail(code, userId);        // 点的就是自己 → 幂等
+
+        Map<String, Object> row = rooms.seat(code, want);
+        if (row == null) throw new IllegalArgumentException("BAD_SEAT: 座位只能是 A1–B4");
+        if (!"EMPTY".equals(String.valueOf(row.get("occupant"))))
+            throw new IllegalStateException("SEAT_TAKEN: " + want + " 已经有人了");
+
+        // 昵称要在 vacate 之前捞：vacate 会把旧座的 user_name 清空
+        String name = seatName(code, current);
+        rooms.vacate(code, current);
+        rooms.occupy(code, want, userId, nameOr(name, userId));
+        rooms.setReady(code, want, false);                            // 换座后要重新准备
+        return detail(code, userId);
+    }
+
+    /** 换座时保留原昵称（seatOfUser 只给 seat_key，昵称从 seats 里捞）。 */
+    private String seatName(String code, String seatKey) {
+        for (Map<String, Object> s : rooms.seats(code)) {
+            if (seatKey.equals(String.valueOf(s.get("seat_key")))) {
+                Object n = s.get("user_name");
+                return n == null ? null : String.valueOf(n);
+            }
+        }
+        return null;
+    }
+
     public void leave(String code, String userId) {
         String seat = rooms.seatOfUser(code, userId);
         if (seat != null) rooms.vacate(code, seat);
