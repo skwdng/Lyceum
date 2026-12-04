@@ -197,7 +197,67 @@ const assistEl = ref(null);
 
 const assistGeneratedBy = computed(() => (assist.value && assist.value.generatedBy) || '');
 
-/** 按 kind 分组：反驳 → 口径 → 论据 → 追问（未知类型排在后面） */
+/* ==================== 提示词片（替代「辅助 · AI 席位」） ====================
+ * 用户口径：不要 AI 生成的分析卡片，要可以直接插进发言框的「句式/提示词片」。
+ * 纯前端、离线可用；「换一批」只轮换句式，不依赖后端，所以不会再出现刷新没反应。
+ */
+const PROMPT_BASE = [
+  { kind: '立论', items: [
+    '我方认为〔判断〕，因为〔理由一〕和〔理由二〕。判准是：〔标准〕。',
+    '先明确概念：〔概念〕指的是〔定义〕，不包括〔边界〕。',
+    '这一场我方只守一条底线：〔底线〕；只要对方接受这一点，我方立场就成立。',
+    '我方给出两条判准：一看〔标准一〕，二看〔标准二〕，两条缺一不可。'
+  ] },
+  { kind: '驳立论', items: [
+    '对方说〔对方观点〕，但这只证明了〔弱结论〕，推不到〔强结论〕。',
+    '对方的前提是〔前提〕，可这个前提在〔反例/场景〕下不成立。',
+    '对方把〔概念A〕换成了〔概念B〕，这是偷换概念。',
+    '即便承认对方的事实，也只能得出〔较小结论〕，不能得出〔对方结论〕。'
+  ] },
+  { kind: '质询 · 问', items: [
+    '请对方明确：〔概念〕的边界是什么？包含什么、不包含什么？',
+    '请给出可核查口径：谁执行、按什么标准、什么时候生效？',
+    '对方说〔主张〕，请问统计口径、时间窗口、数据来源分别是什么？',
+    '如果〔极端情况〕发生，对方的方案还成立吗？'
+  ] },
+  { kind: '质询 · 答', items: [
+    '正面回答：我方认为〔结论〕，理由是〔理由〕。',
+    '对方问的是〔问题〕，我方的口径是〔口径〕，不扩大到〔边界〕。',
+    '这一点我方认一半：〔承认〕；但不认〔不承认〕，因为〔理由〕。',
+    '请对方先把〔前提〕说清楚，否则这个问题没有唯一答案。'
+  ] },
+  { kind: '自由辩', items: [
+    '对方一直在说〔对方关键词〕，但始终没回答〔核心问题〕。',
+    '我方退一步：即便〔让步〕，结论仍然是〔我方结论〕。',
+    '把对方逻辑推到底：如果〔对方前提〕，那么〔荒谬结论〕。',
+    '回到判准：按〔标准〕，对方的方案过不了这一条。'
+  ] },
+  { kind: '总结', items: [
+    '整场只剩一个分歧：〔分歧点〕。按〔判准〕，我方成立。',
+    '对方三个论点都没有落地：〔论一〕缺〔证据〕，〔论二〕缺〔口径〕，〔论三〕自相矛盾。',
+    '我方守住两条底线：〔底线一〕、〔底线二〕；请评委按这两条判。',
+    '对方最后也没有回答〔关键问题〕，这一点足以判我方胜。'
+  ] }
+];
+const promptPage = ref(0);
+const promptGroups = computed(() => PROMPT_BASE.map((g) => {
+  const n = g.items.length;
+  const shift = promptPage.value % n;
+  return { kind: g.kind, items: g.items.slice(shift).concat(g.items.slice(0, shift)) };
+}));
+function nextPrompts() {
+  promptPage.value += 1;
+  toast('换了一批提示词片');
+}
+function insertPrompt(text) {
+  const t = String(text || '').trim();
+  if (!t) return;
+  draft.value = (draft.value.trim() ? draft.value.trim() + '\n\n' : '') + t;
+  saveDraft();
+  toast('已插入提示词片，按〔〕补全后结束发言');
+}
+
+
 const assistGroups = computed(() => {
   const hints = (assist.value && assist.value.hints) || [];
   const order = ['反驳', '口径', '论据', '追问'];
@@ -238,10 +298,9 @@ async function loadAssist(force) {
   }
 }
 
-/** 点席位条最右的「辅 AI」：打开（首次会拉一次）并滚到可见处 */
+/** 点席位条最右的「提示词」：滚到面板可见处 */
 function openAssist() {
   assistOpen.value = true;
-  loadAssist(false);
   nextTick(() => {
     const el = assistEl.value;
     if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -262,10 +321,10 @@ function insertHint(h) {
  * 抽屉内容与右侧栏同源（同一份数据、同一批方法），只是排得更紧。
  */
 const sheet = ref('');
-const sheetTitle = computed(() => (sheet.value === 'plan' ? '赛制进度' : sheet.value === 'assist' ? '辅助库' : '本场'));
+const sheetTitle = computed(() => (sheet.value === 'plan' ? '赛制进度' : sheet.value === 'assist' ? '提示词片' : '本场'));
 function openSheet(name) {
   sheet.value = name;
-  if (name === 'assist') loadAssist(false);
+
 }
 function closeSheet() {
   sheet.value = '';
@@ -303,7 +362,6 @@ onMounted(async () => {
     return;
   }
   if (!debate.match) await debate.load(true);
-  loadAssist(false);          // 辅助库先试着拉一次（后端没上线时面板显示失败态，不影响对局）
   debate.startPoll();
   debate.startClock();
   debate.startTyping();
@@ -903,13 +961,13 @@ const verdictOf = (t) => (t.typing ? '' : '');
         type="button"
         class="sp aux"
         :class="{ on: assistOpen }"
-        title="打开辅助库：反驳角度 / 口径 / 论据 / 追问"
+        title="打开提示词片：按环节给可插入的句式"
         @click="openAssist"
       >
-        <div class="av aux-av">辅</div>
+        <div class="av aux-av">词</div>
         <div>
-          <div class="nm">辅 AI</div>
-          <div class="rl">不出手 · 只提示</div>
+          <div class="nm">提示词</div>
+          <div class="rl">不出手 · 可插入</div>
         </div>
       </button>
     </div>
@@ -990,7 +1048,7 @@ const verdictOf = (t) => (t.typing ? '' : '');
               <span aria-hidden="true">📋</span> 进度 {{ debate.stepNo }}/{{ debate.totalSteps }}
             </button>
             <button type="button" class="pill" :class="{ on: assistErr }" @click="openSheet('assist')">
-              <span aria-hidden="true">✦</span> 辅助{{ assistGroups.length ? ' ' + assistGroups.length : '' }}
+              <span aria-hidden="true">✦</span> 提示词
             </button>
             <button type="button" class="pill" @click="openSheet('stats')">
               <span aria-hidden="true">◔</span> 本场
@@ -1140,65 +1198,23 @@ const verdictOf = (t) => (t.typing ? '' : '');
         <!-- 辅助库（原「论据卡」）：AI 席位给的角度 + 可引用来源 -->
         <div ref="assistEl" class="card assist-card" style="margin-top: 12px">
           <div class="row" style="justify-content: space-between; margin-bottom: 8px">
-            <b style="font-size: 12.5px">辅助 · AI 席位</b>
-            <span class="row" style="gap: 8px">
-              <span v-if="assistGeneratedBy" class="tag" :class="assistGeneratedBy === 'ai' ? 'b' : ''">
-                {{ assistGeneratedBy === 'ai' ? 'AI 生成' : '规则生成' }}
-              </span>
-              <button class="btn sm ghost" :disabled="assistBusy" @click="loadAssist(true)">
-                {{ assistBusy ? '取材料…' : '刷新' }}
-              </button>
-            </span>
+            <b style="font-size: 12.5px">提示词片</b>
+            <button class="btn sm ghost" type="button" @click="nextPrompts">换一批</button>
           </div>
           <div style="font-size: 11.5px; color: var(--muted); margin-bottom: 8px">
-            点一条提示插入发言框；标「需核实」的来源请自己查证再用。
+            点一条插入发言框；〔〕里换成你的内容，按环节挑句式。
           </div>
-
-          <!-- 加载中：骨架 -->
-          <div v-if="assistBusy && !assist" class="assist-sk">
-            <i></i><i></i><i></i>
-          </div>
-
-          <!-- 失败：可直接重试 -->
-          <div v-else-if="assistErr" class="assist-err">
-            <div>辅助暂时不可用</div>
-            <div class="assist-err-d" :title="assistErrRaw">{{ assistErr }}</div>
-            <button class="btn sm ghost" style="margin-top: 8px" @click="loadAssist(true)">重试</button>
-          </div>
-
-          <template v-else-if="assist">
-            <div class="assist-meta">
-              <span v-if="assist.seat">席位 {{ assist.seat }}</span>
-              <span v-if="assist.stage">· {{ assist.stage }}</span>
-            </div>
-            <div v-for="g in assistGroups" :key="g.kind" class="assist-group">
-              <div class="assist-kind">{{ g.kind }}</div>
-              <button
-                v-for="(h, i) in g.items"
-                :key="i"
-                type="button"
-                class="assist-hint"
-                @click="insertHint(h)"
-              >
-                <span class="assist-tx">{{ h.text }}</span>
-                <span v-if="h.basis" class="assist-basis">{{ h.basis }}</span>
-              </button>
-            </div>
-            <div v-if="(assist.sources || []).length" class="assist-sources">
-              <div class="assist-kind">来源</div>
-              <div v-for="(s, i) in assist.sources" :key="i" class="assist-src">
-                <span class="assist-src-t">{{ s.title }}</span>
-                <span class="tag o" style="font-size: 9.5px">需核实</span>
-                <div v-if="s.note" class="assist-src-n">{{ s.note }}</div>
-              </div>
-            </div>
-            <div v-if="!assistGroups.length && !(assist.sources || []).length" class="empty" style="padding: 12px 0">
-              这一轮还没有可用的提示
-            </div>
-          </template>
-
-          <div v-else class="empty" style="padding: 12px 0">
-            <button class="btn sm ghost" @click="loadAssist(false)">打开辅助库</button>
+          <div v-for="g in promptGroups" :key="g.kind" class="assist-group">
+            <div class="assist-kind">{{ g.kind }}</div>
+            <button
+              v-for="(p, i) in g.items"
+              :key="i"
+              type="button"
+              class="assist-hint"
+              @click="insertPrompt(p)"
+            >
+              <span class="assist-tx">{{ p }}</span>
+            </button>
           </div>
         </div>
 
@@ -1246,38 +1262,17 @@ const verdictOf = (t) => (t.typing ? '' : '');
 
           <template v-else-if="sheet === 'assist'">
             <div class="row" style="justify-content: space-between; margin-bottom: 8px">
-              <span style="font-size: 12px; color: var(--muted)">
-                辅助 · AI 席位{{ assistGeneratedBy ? ' · ' + (assistGeneratedBy === 'ai' ? 'AI 生成' : '规则生成') : '' }}
-              </span>
-              <button class="btn sm ghost" :disabled="assistBusy" @click="loadAssist(true)">
-                {{ assistBusy ? '取材料…' : '刷新' }}
+              <span style="font-size: 12px; color: var(--muted)">提示词片</span>
+              <button class="btn sm ghost" type="button" @click="nextPrompts">换一批</button>
+            </div>
+            <div style="font-size: 11.5px; color: var(--muted); margin-bottom: 8px">
+              点一条插入发言框；〔〕里换成你的内容。
+            </div>
+            <div v-for="g in promptGroups" :key="'sp' + g.kind" class="assist-group">
+              <div class="assist-kind">{{ g.kind }}</div>
+              <button v-for="(p, i) in g.items" :key="i" type="button" class="assist-hint" @click="insertPrompt(p)">
+                <span class="assist-tx">{{ p }}</span>
               </button>
-            </div>
-            <div v-if="assistBusy && !assist" class="assist-sk"><i></i><i></i><i></i></div>
-            <div v-else-if="assistErr" class="assist-err">
-              <div>辅助暂时不可用</div>
-              <div class="assist-err-d" :title="assistErrRaw">{{ assistErr }}</div>
-              <button class="btn sm ghost" style="margin-top: 8px" @click="loadAssist(true)">重试</button>
-            </div>
-            <template v-else-if="assist">
-              <div v-for="g in assistGroups" :key="'sg' + g.kind" class="assist-group">
-                <div class="assist-kind">{{ g.kind }}</div>
-                <button v-for="(h, i) in g.items" :key="i" type="button" class="assist-hint" @click="insertHint(h)">
-                  <span class="assist-tx">{{ h.text }}</span>
-                  <span v-if="h.basis" class="assist-basis">{{ h.basis }}</span>
-                </button>
-              </div>
-              <div v-if="(assist.sources || []).length" class="assist-sources">
-                <div class="assist-kind">来源</div>
-                <div v-for="(s, i) in assist.sources" :key="'ss' + i" class="assist-src">
-                  <span class="assist-src-t">{{ s.title }}</span>
-                  <span class="tag o" style="font-size: 9.5px">需核实</span>
-                  <div v-if="s.note" class="assist-src-n">{{ s.note }}</div>
-                </div>
-              </div>
-            </template>
-            <div v-else class="empty" style="padding: 12px 0">
-              <button class="btn sm ghost" @click="loadAssist(false)">打开辅助库</button>
             </div>
           </template>
 
