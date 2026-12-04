@@ -1779,7 +1779,11 @@ table.t tr:last-child td { border-bottom: none; }
   display: flex; flex-direction: column; gap: 8px; align-items: center;
 }
 .tst {
-  background: #20242c; color: var(--text-inverse); border-radius: 8px; padding: 9px 16px;
+  /* 深色皮肤里 --text-inverse 是「深色」，直接当 toast 文字会变深底深字；
+     改用独立 toast token，默认仍是深底白字。 */
+  background: var(--toast-bg, #20242c); color: var(--toast-ink, #ffffff);
+  border: 1px solid var(--toast-line, transparent);
+  border-radius: 8px; padding: 9px 16px;
   font-size: 13px; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
 }
 
@@ -3179,3 +3183,18 @@ html[data-skin='inkdark'] select {
 }
 html[data-skin='inkdark'] input:focus,
 html[data-skin='inkdark'] textarea:focus { border-color: var(--blue) !important; }
+
+/* ---------------------------------------------------------------
+ * Toast：深色皮肤专用 token
+ * 深色套的 --text-inverse 是深色（用于浅底按钮），不能直接当 toast 文字色，
+ * 否则「token 不足」这类提示会变成深底深字。这里统一成浅字深底。
+ * ------------------------------------------------------------- */
+html[data-skin='chamber'],
+html[data-skin='radio'],
+html[data-skin='cyber'],
+html[data-skin='academy'],
+html[data-skin='inkdark'] {
+  --toast-bg: #2b3138;
+  --toast-ink: #f4efe4;
+  --toast-line: rgba(255, 255, 255, 0.16);
+}

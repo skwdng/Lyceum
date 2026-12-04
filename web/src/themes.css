@@ -584,3 +584,18 @@ html[data-skin='inkdark'] select {
 }
 html[data-skin='inkdark'] input:focus,
 html[data-skin='inkdark'] textarea:focus { border-color: var(--blue) !important; }
+
+/* ---------------------------------------------------------------
+ * Toast：深色皮肤专用 token
+ * 深色套的 --text-inverse 是深色（用于浅底按钮），不能直接当 toast 文字色，
+ * 否则「token 不足」这类提示会变成深底深字。这里统一成浅字深底。
+ * ------------------------------------------------------------- */
+html[data-skin='chamber'],
+html[data-skin='radio'],
+html[data-skin='cyber'],
+html[data-skin='academy'],
+html[data-skin='inkdark'] {
+  --toast-bg: #2b3138;
+  --toast-ink: #f4efe4;
+  --toast-line: rgba(255, 255, 255, 0.16);
+}

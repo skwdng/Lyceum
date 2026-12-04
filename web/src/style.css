@@ -131,7 +131,11 @@ table.t tr:last-child td { border-bottom: none; }
   display: flex; flex-direction: column; gap: 8px; align-items: center;
 }
 .tst {
-  background: #20242c; color: var(--text-inverse); border-radius: 8px; padding: 9px 16px;
+  /* 深色皮肤里 --text-inverse 是「深色」，直接当 toast 文字会变深底深字；
+     改用独立 toast token，默认仍是深底白字。 */
+  background: var(--toast-bg, #20242c); color: var(--toast-ink, #ffffff);
+  border: 1px solid var(--toast-line, transparent);
+  border-radius: 8px; padding: 9px 16px;
   font-size: 13px; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
 }
 
