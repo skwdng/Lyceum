@@ -395,7 +395,6 @@ function roleTag(s) {
   <!-- ==================== 房间列表（还没进房间） ==================== -->
   <template v-if="!roomCode">
     <h1 class="pg">多人辩论</h1>
-    <p class="sub">8 席房间：建房 → 把房间号发给队友 → 全员准备 → 房主开局。空位自动补 AI。</p>
 
     <div class="grid g3" style="max-width: 1000px">
       <div class="card">

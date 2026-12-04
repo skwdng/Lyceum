@@ -42,7 +42,6 @@ function openDebate(topicId) {
 
 <template>
   <h1 class="pg">热辩榜</h1>
-  <p class="sub">按热度实时排序：开辩、发言、打完都会加分，热度随时间衰减，避免旧题一直霸榜。</p>
 
   <div v-if="error" class="card"><div class="empty">{{ error }}</div></div>
 

@@ -28,7 +28,7 @@ const wallet = useWalletStore();
 const ME_LINKS = [
   { k: 'diag', n: '能力分析', d: '六维滑窗 · 错题本', i: '◔' },
   { k: 'records', n: '辩论记录', d: '打完的每一场', i: '▤' },
-  { k: 'settings', n: '设置', d: '节奏 / 皮肤 / 账号', i: '⚙' }
+  { k: 'settings', n: '皮肤', d: '节奏 / 皮肤 / 账号', i: '⚙' }
 ];
 
 const balanceText = computed(() => (wallet.balanceCents === null ? '—' : (wallet.balanceCents / 100).toFixed(2)));

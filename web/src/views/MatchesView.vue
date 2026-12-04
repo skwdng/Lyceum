@@ -142,7 +142,6 @@ onMounted(load);
 
 <template>
   <h1 class="pg">对局</h1>
-  <p class="sub">进行中的可以接着打；打过的在这里回看复盘。</p>
 
   <!-- 两个 tab：进行中 / 已结束（切换即重新拉数据） -->
   <div class="mv-tabs" role="tablist">

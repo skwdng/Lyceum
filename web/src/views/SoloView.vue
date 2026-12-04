@@ -203,7 +203,6 @@ function errText(e) {
 
 <template>
   <h1 class="pg">单人辩论</h1>
-  <p class="sub">选一道题（或自己填）→ 选位置 → 直接开打。不建房、不等人，缺的席位由 AI 补齐。</p>
 
   <div v-if="err" class="card"><div class="empty">{{ err }}</div></div>
 

@@ -21,6 +21,12 @@ const debate = useDebateStore();
 const auth = useAuthStore();
 
 const draft = ref('');
+/** 结束发言二次确认：默认提醒，可勾选「不再提醒」 */
+const endConfirmOpen = ref(false);
+const endNoAskChoice = ref(false);
+const endNoAsk = ref((() => {
+  try { return localStorage.getItem('sy_end_noask') === '1'; } catch (e) { return false; }
+})());
 const MAX_DRAFT = 1800;                     // 与后端截断口径一致（content 列 4000，留余量）
 const draftLen = computed(() => (draft.value || '').length);
 
@@ -100,7 +106,7 @@ function onComposerKeydown(e) {
   if (e.shiftKey) return;                           // Shift+Enter 换行
   e.preventDefault();
   if (e.ctrlKey || e.metaKey) {
-    endSpeech();                                    // 快捷结束（与按钮同一动作）
+    requestEndSpeech();                             // 快捷结束（与按钮同一动作）
     return;
   }
   sendSegment();                                    // 默认：回车 = 发言
@@ -645,6 +651,29 @@ function closeCheck() {
   });
 }
 
+/** 结束发言前先确认；勾过「不再提醒」就直接提交 */
+function requestEndSpeech() {
+  if (endNoAsk.value) {
+    endSpeech();
+    return;
+  }
+  if (!debate.waiting) {
+    endSpeech();
+    return;
+  }
+  endNoAskChoice.value = false;
+  endConfirmOpen.value = true;
+}
+
+function confirmEndSpeech() {
+  if (endNoAskChoice.value) {
+    endNoAsk.value = true;
+    try { localStorage.setItem('sy_end_noask', '1'); } catch (e) { /* 忽略 */ }
+  }
+  endConfirmOpen.value = false;
+  endSpeech();
+}
+
 /**
  * 结束发言：审核 → 提交。
  * · 只有轮到我时可用；
@@ -657,7 +686,6 @@ async function endSpeech() {
   const text = speechText.value;
   if (!text) return toast('说点什么再发');
   if (totalLen.value > MAX_DRAFT) toast('超过 ' + MAX_DRAFT + ' 字，已截断到上限');
-
   // ① 审核（失败就跳过，直接放行）
   let check = null;
   if (debate.matchId) {
@@ -699,7 +727,7 @@ async function endSpeech() {
 
 /** 兼容旧入口：Ctrl/Cmd+Enter = 结束发言（和按钮同一个动作） */
 function submit() {
-  return endSpeech();
+  return requestEndSpeech();
 }
 
 /**
@@ -1141,7 +1169,7 @@ const verdictOf = (t) => (t.typing ? '' : '');
 
           <div class="row composer-acts" style="margin-top: 8px">
             <span class="tools-d" style="font-size: 11.5px; color: var(--muted-3)">
-              {{ debate.waiting ? (debate.extendUsed ? '已自动续命 ' + debate.extendUsed + ' 次' : '打字时会自动续时') : '先写好，轮到你就能结束发言' }}
+              {{ debate.waiting ? (debate.extendUsed ? '已自动续命 ' + debate.extendUsed + ' 次' : '') : '' }}
             </span>
             <button
               v-if="debate.kind === 'solo'"
@@ -1169,7 +1197,7 @@ const verdictOf = (t) => (t.typing ? '' : '');
               style="margin-left: 8px"
               :disabled="finished || !canEndSpeech || checkBusy"
               :title="debate.waiting ? '结束发言，一次提交本次所有分段（Ctrl+Enter）' : '还没轮到你，先攒着，轮到你就能结束发言'"
-              @click="endSpeech"
+              @click="requestEndSpeech"
             >{{ checkBusy ? '审核中…' : (debate.waiting ? '结束发言' : '等我回合') }}</button>
           </div>
         </div>
@@ -1284,6 +1312,27 @@ const verdictOf = (t) => (t.typing ? '' : '');
           </template>
         </div>
       </section>
+    </div>
+
+    <!-- 结束发言确认：默认提醒，可勾选不再提醒 -->
+    <div v-if="endConfirmOpen" class="check-mask" @click.self="endConfirmOpen = false">
+      <div class="check-card" role="dialog" aria-modal="true" aria-label="结束发言确认">
+        <div class="row" style="justify-content: space-between">
+          <b style="font-size: 14px">结束这次发言？</b>
+          <button class="btn sm ghost" type="button" @click="endConfirmOpen = false">✕</button>
+        </div>
+        <p style="font-size: 12.5px; color: var(--muted); margin: 10px 0 14px">
+          提交后就轮到对方接话，这段不能再编辑。
+        </p>
+        <label style="display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted)">
+          <input v-model="endNoAskChoice" type="checkbox" />
+          不再提醒
+        </label>
+        <div class="row" style="justify-content: flex-end; gap: 8px; margin-top: 16px">
+          <button class="btn sm ghost" type="button" @click="endConfirmOpen = false">继续修改</button>
+          <button class="btn primary sm" type="button" @click="confirmEndSpeech">确认结束</button>
+        </div>
+      </div>
     </div>
 
     <!-- 审核官：发言没过审 → 不提交，逐条给 message + fix，内容原样保留 -->

@@ -37,7 +37,6 @@ onMounted(async () => {
 
 <template>
   <h1 class="pg">辩论记录</h1>
-  <p class="sub">没有段位、没有排名，只记录你打过什么。点任意一行可以看那一场的整场逐句。</p>
 
   <div v-if="error" class="card"><div class="empty">{{ error }}</div></div>
 

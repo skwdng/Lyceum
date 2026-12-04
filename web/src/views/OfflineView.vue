@@ -107,9 +107,6 @@ function backOnline() {
 <template>
   <div class="pg-wrap">
     <h1 class="pg">离线对练 <span class="tag o">离线 · 模板</span></h1>
-    <p class="sub">
-      不联网、不调模型，纯本地模板。用来热身和练结构，<b>不计入正式评分</b>——要真实评分请回单人辩论。
-    </p>
 
     <div class="card" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
       <div style="flex:1;min-width:200px">

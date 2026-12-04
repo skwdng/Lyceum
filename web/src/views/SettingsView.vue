@@ -1,7 +1,6 @@
 <template>
   <div class="wrap">
-    <h1 class="pg">设置</h1>
-    <p class="sub">外观设置只影响本机界面的配色与字体，不影响对局、评分和数据。</p>
+    <h1 class="pg">皮肤</h1>
 
     <div class="card">
       <div class="row" style="justify-content: space-between; align-items: baseline">
@@ -31,13 +30,6 @@
           <div class="ds">{{ s.desc }}</div>
         </button>
       </div>
-
-      <p class="sub" style="margin-top: 12px; font-size: 12px">
-        共 9 套皮肤（默认纸白 / 庭辩现场 / 纸上推演 / 深夜电台 / 墨白 / 赛博 / 学院 / 水墨·宣纸 / 水墨·夜山），切换即时生效、只影响本机；
-        深色皮肤（庭辩现场 / 深夜电台）在强光下读长文会偏累。
-        想回出厂设置就点右上「恢复默认」，或在任意页面执行
-        <code>localStorage.removeItem('sy_skin'); location.reload()</code>。
-      </p>
     </div>
   </div>
 </template>

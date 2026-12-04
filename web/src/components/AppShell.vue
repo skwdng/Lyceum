@@ -64,7 +64,7 @@ const TITLE_MAP = {
   offline: '离线对练',
   hot: '热辩榜',
   wallet: '钱包',
-  settings: '设置',
+  settings: '皮肤',
   login: '登录'
 };
 const pageTitle = computed(() => {

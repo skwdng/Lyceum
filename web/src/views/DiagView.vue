@@ -131,7 +131,6 @@ watch(() => auth.user && auth.user.id, (id) => {
 
 <template>
   <h1 class="pg">能力分析</h1>
-  <p class="sub">{{ subtitle }}</p>
 
   <div v-if="error" class="card"><div class="empty">{{ error }}</div></div>
 
@@ -195,19 +194,15 @@ watch(() => auth.user && auth.user.id, (id) => {
         </div>
       </div>
 
-      <div style="font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.7">
-        箭头 = 本场 vs 当前窗口均值。样本少于 3 场时曲线波动大，别急着下结论。<br>
-        协同维度只在和真人队友配合时计分；没有真人队友时按中性 60 记。
-      </div>
+      <div v-if="false" style="font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.7"></div>
     </div>
 
     <div>
       <div class="card">
         <div class="row" style="justify-content: space-between">
-          <b style="font-size: 13px">练习连续性</b>
+          <b style="font-size: 13px">打卡</b>
           <span class="tag g">连续 {{ streak }} 天</span>
         </div>
-        <div style="font-size: 12px; color: var(--muted); margin-top: 8px">中断即归零，不和别人比。</div>
       </div>
 
       <div class="card" style="margin-top: 12px">
