@@ -754,7 +754,7 @@ const verdictOf = (t) => (t.typing ? '' : '');
       </div>
       <div class="row mv-head-acts">
         <span class="tag mono">第 {{ debate.stepNo }} 步</span>
-        <button class="btn sm ghost mv-exit" @click="exitMatch"><span class="mv-exit-t">退出</span><span class="mv-exit-i" aria-hidden="true">✕</span></button>
+        <button class="btn sm ghost mv-exit" aria-label="退出对局" title="退出对局" @click="exitMatch"><span class="mv-exit-t">退出</span><span class="mv-exit-i" aria-hidden="true">✕</span></button>
       </div>
     </div>
 
@@ -1025,7 +1025,7 @@ const verdictOf = (t) => (t.typing ? '' : '');
             <div v-for="(s, i) in segments" :key="i" class="seg">
               <span class="seg-no">{{ i + 1 }}</span>
               <div class="seg-tx">{{ s }}</div>
-              <button type="button" class="seg-del" title="删掉这一段" @click="removeSegment(i)">×</button>
+              <button type="button" class="seg-del" title="删掉这一段" aria-label="删掉这一段" @click="removeSegment(i)">×</button>
             </div>
           </div>
 

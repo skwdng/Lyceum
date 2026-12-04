@@ -32,6 +32,30 @@ public class ApiController {
     private final MatchAccess matchAccess;
     private final com.siyige.ai.LlmClient llm;
 
+    // ---- 健康检查的可选探测源 ----
+    // 用字段注入（required=false）而不是构造器参数：这个 Controller 的构造器有 8/10 参两种，
+    // standalone MockMvc 的单测都在直接 new 它，加参数会把一堆测试打断。
+    /** 库探针（null = 没接数据库，db.ok 记为 false）。 */
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private org.springframework.jdbc.core.JdbcTemplate healthJdbc;
+    /** 读生效 profile。 */
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private org.springframework.core.env.Environment healthEnv;
+    /** 版本号（application.yml 里 spring.application.version，缺省 0.1.0）。 */
+    @org.springframework.beans.factory.annotation.Value("${spring.application.version:0.1.0}")
+    private String buildVersion;
+
+    /** 库探测的硬上限：库卡住不能把 /health 拖慢。 */
+    private static final long DB_PROBE_TIMEOUT_MS = 200;
+
+    /** 探针线程（守护线程）：查询超时就取消，不占 Tomcat 线程。 */
+    private final java.util.concurrent.ExecutorService healthPool =
+            java.util.concurrent.Executors.newFixedThreadPool(2, r -> {
+                Thread t = new Thread(r, "health-db-probe");
+                t.setDaemon(true);
+                return t;
+            });
+
     @org.springframework.beans.factory.annotation.Autowired
     public ApiController(Store store, AuditService audit, MatchService matches, HotRank hot, SseHub sse,
                           com.siyige.ai.LlmClient llm,
@@ -70,9 +94,74 @@ public class ApiController {
 
     // ---------- 基础 ----------
 
+    /**
+     * 健康检查。
+     *
+     * <p>原字段（ok/service/hotKey/hotSize）**一个都不能少**：脚本、探针、前端都读它们。
+     * 在此基础上补两块「上线才看得出问题」的信息：
+     * <ul>
+     *   <li>{@code db}：库连不上时 {@code ok:false}，但**接口仍然是 200** ——
+     *       健康检查自己挂掉就没法排障了；</li>
+     *   <li>{@code build}：版本号 + 生效的 profile（mysql / default），
+     *       排查「线上到底跑的哪一套配置」时省一次登机器。</li>
+     * </ul>
+     * 探测有 200ms 硬上限：库卡住也不能把健康检查拖慢。
+     */
     @GetMapping("/health")
     public Map<String, Object> health() {
-        return Map.of("ok", true, "service", "siyige", "hotKey", hot.key(), "hotSize", hot.zcard());
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("ok", true);
+        out.put("service", "siyige");
+        out.put("hotKey", hot.key());
+        out.put("hotSize", hot.zcard());
+        out.put("db", dbStatus());
+        out.put("build", buildInfo());
+        return out;
+    }
+
+    /** {@code {ok, product}}：探测失败一律降级为 ok=false，不抛、不 500。 */
+    private Map<String, Object> dbStatus() {
+        boolean up = false;
+        String product = "unknown";
+        if (healthJdbc != null) {
+            java.util.concurrent.Future<Integer> f = null;
+            try {
+                f = healthPool.submit(() -> healthJdbc.queryForObject("select 1", Integer.class));
+                Integer v = f.get(DB_PROBE_TIMEOUT_MS, java.util.concurrent.TimeUnit.MILLISECONDS);
+                up = v != null && v == 1;
+            } catch (java.util.concurrent.TimeoutException te) {
+                if (f != null) f.cancel(true);          // 库卡住：不等它，直接判不可用
+            } catch (Exception e) {
+                up = false;
+            }
+            try (java.sql.Connection c = healthJdbc.getDataSource().getConnection()) {
+                String p = c.getMetaData().getDatabaseProductName();
+                if (p != null) {
+                    String lp = p.toLowerCase(java.util.Locale.ROOT);
+                    product = lp.contains("mysql") ? "MySQL" : lp.contains("h2") ? "H2" : p;
+                }
+            } catch (Exception ignored) {
+                // 拿不到产品名不影响 ok；此时 product 保持 unknown
+            }
+        }
+        Map<String, Object> db = new LinkedHashMap<>();
+        db.put("ok", up);
+        db.put("product", product);
+        return db;
+    }
+
+    /** {@code {version, profile}}：profile 取生效的 spring profile，空就是 default。 */
+    private Map<String, Object> buildInfo() {
+        String version = (buildVersion == null || buildVersion.isBlank()) ? "0.1.0" : buildVersion;
+        String profile = "default";
+        if (healthEnv != null) {
+            String[] active = healthEnv.getActiveProfiles();
+            if (active != null && active.length > 0) profile = String.join(",", active);
+        }
+        Map<String, Object> build = new LinkedHashMap<>();
+        build.put("version", version);
+        build.put("profile", profile);
+        return build;
     }
 
     // 注：原 POST /auth/login（返回硬编码 demo-token）已于 2026-11-03 移除，

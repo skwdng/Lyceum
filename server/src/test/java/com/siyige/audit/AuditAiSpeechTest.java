@@ -446,7 +446,6 @@ class AuditAiSpeechTest {
     }
 
     /** A8：打字机总时长（≈8.2–9.7s）长于 AI 接话间隔（2.98–7.5s）。 */
-    @Disabled("待下一批：打字机与 aiGap 对账（per=clamp(3200/字数) 或服务端补偿）")
     @Test
     void 打字机总比AI接话慢_下句会在上句没打完时到达() {
         String freeDebate = "对方把风险直接推成了禁止——风险存在只支持「应当规范」，支撑不到「不应推进」。"

@@ -37,7 +37,7 @@ html[data-skin='chamber'] {
   --judge-1: #8aa4ff; --judge-2: #e88a93; --judge-3: #9ecf8b; --judge-4: #e2b25e;
 }
 html[data-skin='paper'] {
-  --ink: #221d17; --sub: #7a6f60; --line: #e2d8c4; --bg: #f4eee2; --card: #fffdf6;
+  --ink: #221d17; --sub: #6f6555; --line: #e2d8c4; --bg: #f4eee2; --card: #fffdf6;
   --blue: #b93b2e; --blue-w: #f6e4dc; --org: #a8641c; --org-w: #f7ead9;
   --grn: #3f7a4f; --grn-w: #e7f2e7; --red: #b93b2e; --red-w: #f8e3df;
   --panel: var(--card); --panel-2: #faf4e8; --panel-3: #fdf9f0;

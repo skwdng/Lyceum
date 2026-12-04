@@ -149,6 +149,9 @@ const avatarText = computed(() => {
 
 <template>
   <div class="app" :class="{ 'app--immersion': immersion }" :data-page="current">
+    <!-- 键盘第一下 Tab 就是它：跳过侧栏/顶栏，直接到主内容 -->
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
     <!-- 移动端顶部应用栏（桌面端 CSS 隐藏）：左返回/品牌，中标题，右头像 -->
     <header class="topbar">
       <button v-if="!isTabRoot" class="tb-btn tb-back" type="button" aria-label="返回" @click="goBack">‹</button>

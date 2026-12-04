@@ -715,6 +715,16 @@ export const useDebateStore = defineStore('debate', {
     startTyping() {
       if (this.typeTimer) return;
       if (!(this.turnsView || []).some((x) => x.typing)) return;   // 没有待打的就别空转
+      // prefers-reduced-motion：不打字，直接把全文放出来（对前庭敏感 / 读屏用户更友好）
+      if (typeof window !== 'undefined' && window.matchMedia
+        && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const typing = (this.turnsView || []).filter((t) => t.typing);
+        const shown = { ...this.shown };
+        typing.forEach((t) => { shown[t.key] = t.text.length; });
+        this.shown = shown;
+        typing.forEach((t) => this.markTyped(t.key));
+        return;
+      }
       const pauses = {};
       // 条与条之间要有「呼吸」：上一条打完后停 1.2–2.0s 再开下一条；全场首条停 400ms。
       // 只影响前端播放节奏，不改服务端接话间隔（4–7s），两者不冲突。

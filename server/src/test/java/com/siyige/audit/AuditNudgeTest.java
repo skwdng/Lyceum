@@ -82,9 +82,7 @@ class AuditNudgeTest extends AuditSupport {
     }
 
     @Test
-    @Disabled("不在 B1-B3 范围：skip 与生成线程池（generating/attempts）完全无交互，"
-            + "AI 正在生成时催仍返回 ok=true；要做对得让 skip 感知 in-flight 生成（或改成取消+重启生成）")
-    @DisplayName("AI 正在生成时催一下应明确告知「正在生成」而不是假装成功")
+    @DisplayName("AI 正在生成时催一下会明确拒绝（AI_NOT_READY），不假装成功")
     void 生成中的假成功() throws Exception {
         String id = newMatch("B2", "solo");      // 第 1 步 A1，AI 回合
         expireDeadline(id);

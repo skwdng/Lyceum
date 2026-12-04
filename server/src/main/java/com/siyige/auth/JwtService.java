@@ -40,8 +40,30 @@ public class JwtService {
 
     private final SecretKey key;
 
-    public JwtService(@Value("${SIYIGE_JWT_SECRET:}") String secret) {
-        String use = (secret == null || secret.isBlank()) ? DEV_SECRET : secret;
+    /**
+     * 生产模式：显式要求 {@code SIYIGE_JWT_SECRET}。
+     *
+     * <p>{@code siyige.security.require-explicit-jwt-secret=true} 时，密钥为空或短于 32 字节
+     * **直接启动失败**——比"打一行 WARN 然后所有实例共用一个公开密钥"安全得多：
+     * 后者在容器编排里很容易被忽略，直到有人拿 DEV_SECRET 自己签 token。
+     * 默认 false，test/dev 行为完全不变。
+     */
+    @org.springframework.beans.factory.annotation.Autowired
+    public JwtService(@Value("${SIYIGE_JWT_SECRET:}") String secret,
+                      @Value("${siyige.security.require-explicit-jwt-secret:false}") boolean requireExplicit) {
+        boolean blank = secret == null || secret.isBlank();
+        if (requireExplicit && blank) {
+            throw new IllegalStateException(
+                    "生产必须设置 SIYIGE_JWT_SECRET（≥32 字节）：当前 siyige.security.require-explicit-jwt-secret=true "
+                            + "但没有提供密钥，拒绝用内置开发密钥启动");
+        }
+        if (requireExplicit && secret.trim().getBytes(StandardCharsets.UTF_8).length < 32) {
+            throw new IllegalStateException(
+                    "生产必须设置 SIYIGE_JWT_SECRET（≥32 字节）：当前密钥只有 "
+                            + secret.trim().getBytes(StandardCharsets.UTF_8).length + " 字节，HS256 要求 256 位");
+        }
+
+        String use = blank ? DEV_SECRET : secret;
         if (use.equals(DEV_SECRET)) {
             log.warn("未设置 SIYIGE_JWT_SECRET，正在使用内置开发密钥——生产环境必须配置，否则 token 可被伪造");
         }
@@ -50,6 +72,11 @@ public class JwtService {
             throw new IllegalStateException("SIYIGE_JWT_SECRET 至少需要 32 字节（HS256 要求 256 位密钥）");
         }
         this.key = Keys.hmacShaKeyFor(bytes);
+    }
+
+    /** 兼容单测与老调用点：不启用「必须显式密钥」的铁闸。 */
+    public JwtService(String secret) {
+        this(secret, false);
     }
 
     /** 用户令牌类型标记。 */

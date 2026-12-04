@@ -12,7 +12,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --ink: #1a1d24; --sub: #6b7280; --line: #e6e3dc; --bg: #f6f4ef; --card: #fff;
+  --ink: #1a1d24; --sub: #666c78; --line: #e6e3dc; --bg: #f6f4ef; --card: #fff;
   --blue: #2f5bea; --blue-w: #edf1fe; --org: #c2671e; --org-w: #fdf0e6;
   --grn: #0e9f6e; --grn-w: #e8f8f2; --red: #c0392b; --red-w: #fdecea;
 }
@@ -281,4 +281,70 @@ table.t tr:last-child td { border-bottom: none; }
 @media (max-width: 640px) {
   .card { padding: 12px 13px; }
   .big { font-size: 34px; letter-spacing: -1px; }
+}
+
+/* ==================== 可访问性兜底（不改变视觉风格） ==================== */
+
+/* ① 跳到主要内容：默认视觉隐藏，键盘聚焦时才出现 */
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: -60px;
+  z-index: 200;
+  padding: 10px 14px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 10px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+  transition: top 0.12s ease;
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 10px;
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ② 键盘焦点一律可见：2px 主色 + 2px 外距
+ *    （只对 :focus-visible 生效，鼠标点击不会出现描边）
+ *    深色皮肤里 --blue 是金色/琥珀色，在深底上足够亮。 */
+:where(a, button, [role='button'], [tabindex], input, textarea, select, summary, [contenteditable='true']):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+/* 输入类控件本来就有 box-shadow 光圈，描边只补一圈更实的 */
+:where(.inp, .auth-field input, .composer textarea, select):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+/* 深色皮肤：确保焦点环在深底上足够亮（用同一套 --blue，但描边更粗一点点） */
+html[data-skin='chamber'] :focus-visible,
+html[data-skin='radio'] :focus-visible {
+  outline-width: 2px;
+  outline-color: var(--blue);
+}
+
+/* ③ 减少动效：打字机在 JS 里直接放全文（debate.js），这里兜住 CSS 动画 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .sk i,
+  .assist-sk i,
+  .hot-cards .hbar i,
+  .pending {
+    animation: none !important;
+  }
 }
