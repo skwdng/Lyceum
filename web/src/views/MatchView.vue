@@ -486,10 +486,17 @@ let recog = null;
 let recTimer = null;
 let usedVoice = false;
 
-const recSupported = computed(() => {
-  const SR = (typeof window !== 'undefined') && (window.SpeechRecognition || window.webkitSpeechRecognition);
-  return !!SR;
+/** 浏览器语音识别能力 + 安全上下文（http 公网地址会被浏览器禁用麦克风） */
+const speechRecognitionCtor = (typeof window !== 'undefined')
+  ? (window.SpeechRecognition || window.webkitSpeechRecognition)
+  : null;
+const voiceSecure = typeof window === 'undefined' || window.isSecureContext;
+const voiceWhy = computed(() => {
+  if (!speechRecognitionCtor) return '当前浏览器不支持语音识别，请用键盘输入（Chrome / Edge 支持）';
+  if (!voiceSecure) return '语音需要 HTTPS 或 localhost（当前是 http，浏览器会禁用麦克风）';
+  return '';
 });
+const recSupported = computed(() => !!speechRecognitionCtor && voiceSecure);
 
 function stopVoice() {
   if (recTimer) { clearInterval(recTimer); recTimer = null; }
@@ -1036,8 +1043,9 @@ const verdictOf = (t) => (t.typing ? '' : '');
               type="button"
               class="tool"
               :disabled="!recSupported || !debate.waiting"
+              :title="voiceWhy || '语音输入（最长 90 秒）'"
               @click="recOn ? stopVoice() : startVoice()"
-            >{{ recOn ? '● 录音 ' + recSec + 's' : '🎤 语音' }}</button>
+            >{{ recOn ? '● 录音 ' + recSec + 's' : (voiceSecure ? '🎤 语音' : '🎤 语音需 HTTPS') }}</button>
             <button
               v-if="m.topic_id"
               type="button"
@@ -1088,9 +1096,9 @@ const verdictOf = (t) => (t.typing ? '' : '');
             <button
               class="btn sm ghost tools-d"
               :disabled="!recSupported || !debate.waiting"
-              :title="recSupported ? (debate.waiting ? '语音输入（最长 90 秒）' : '轮到你才能录音') : '当前浏览器不支持语音识别'"
+              :title="voiceWhy || (debate.waiting ? '语音输入（最长 90 秒）' : '轮到你才能录音')"
               @click="recOn ? stopVoice() : startVoice()"
-            >{{ recOn ? '● 录音 ' + recSec + 's' : '🎤 语音' }}</button>
+            >{{ recOn ? '● 录音 ' + recSec + 's' : (voiceSecure ? '🎤 语音' : '🎤 语音需 HTTPS') }}</button>
             <button
               class="btn sm ghost act-send"
               style="margin-left: 8px"

@@ -1,4 +1,4 @@
-import { U as reactive } from "./index-CNXYuRc4.js";
+import { U as reactive } from "./index-CP11w_Lv.js";
 const state = reactive({
   open: false,
   postId: null,
