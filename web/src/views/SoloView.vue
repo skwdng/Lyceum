@@ -34,6 +34,48 @@ const seatOpen = ref(false);
 
 const hotList = computed(() => ((hot.value && hot.value.list) || []).slice(0, 5));
 const hotKey = computed(() => (hot.value && hot.value.key) || '');
+
+/* ==================== 题库筛选（分类 / 难度 / 搜索） ====================
+ * 数据全是后端字段（cat / diff / title / hot / plays / source），前端只做过滤，不发新请求。
+ * 「自定义」按 source === 'custom' 判断（后端自定义题不进 cat）。
+ */
+const CATS = ['全部', '科技', '社会', '教育', '价值', '自定义'];
+const DIFFS = ['全部', '新手', '进阶', '竞赛'];
+const catFilter = ref('全部');
+const diffFilter = ref('全部');
+const kw = ref('');
+
+const filteredTopics = computed(() => {
+  const k = kw.value.trim().toLowerCase();
+  return (topics.value || []).filter((t) => {
+    if (catFilter.value === '自定义') {
+      if (t.source !== 'custom') return false;
+    } else if (catFilter.value !== '全部' && t.cat !== catFilter.value) {
+      return false;
+    }
+    if (diffFilter.value !== '全部' && t.diff !== diffFilter.value) return false;
+    if (k && !String(t.title || '').toLowerCase().includes(k)) return false;
+    return true;
+  });
+});
+
+/** 分类 chip 上的数量（当前难度/搜索下的计数，便于看出「这个分类有没有题」） */
+function countByCat(c) {
+  const k = kw.value.trim().toLowerCase();
+  return (topics.value || []).filter((t) => {
+    if (c === '自定义') { if (t.source !== 'custom') return false; }
+    else if (c !== '全部' && t.cat !== c) return false;
+    if (diffFilter.value !== '全部' && t.diff !== diffFilter.value) return false;
+    if (k && !String(t.title || '').toLowerCase().includes(k)) return false;
+    return true;
+  }).length;
+}
+
+function resetFilters() {
+  catFilter.value = '全部';
+  diffFilter.value = '全部';
+  kw.value = '';
+}
 const paceHintText = computed(() =>
   debate.pace === 'tight' ? '较短' : debate.pace === 'loose' ? '较长' : '标准'
 );
@@ -166,28 +208,26 @@ function errText(e) {
   <div v-if="err" class="card"><div class="empty">{{ err }}</div></div>
 
   <template v-else>
-    <div class="grid g2" style="margin-bottom: 16px">
-      <div class="card" style="display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap">
-        <div style="flex: 1; min-width: 240px">
-          <b style="font-size: 13px">自己出一个辩题 <span class="tag b">AI 审核</span></b>
-          <div style="font-size: 11.5px; color: var(--muted); margin: 4px 0 8px">
-            写一句你关心的问题，会先过可辩性审核
-          </div>
-          <input
-            v-model="customTopic"
-            class="btn ghost"
-            style="width: 100%; text-align: left; padding: 8px 12px"
-            placeholder="例如：该不该把 AI 生成内容算作学术不端"
-            @keydown.enter="useCustomTopic()"
-          >
+    <!-- ① 顶部：自拟辩题 + 当前席位（高度收紧，把空间留给题库） -->
+    <div class="grid g2 solo-top">
+      <div class="card solo-custom">
+        <b style="font-size: 13px">自己出一个辩题 <span class="tag b">AI 审核</span></b>
+        <input
+          v-model="customTopic"
+          class="btn ghost"
+          style="width: 100%; text-align: left; padding: 8px 12px; margin-top: 8px"
+          placeholder="例如：该不该把 AI 生成内容算作学术不端"
+          @keydown.enter="useCustomTopic()"
+        >
+        <div class="row" style="margin-top: 8px">
+          <button class="btn primary sm" @click="useCustomTopic()">用这个题开练</button>
+          <button class="btn ghost sm" @click="goOffline">离线对练</button>
         </div>
-        <button class="btn primary" @click="useCustomTopic()">用这个题开练</button>
-        <button class="btn ghost" @click="goOffline">离线对练</button>
       </div>
 
       <div class="card">
         <b style="font-size: 13px">当前席位</b>
-        <div style="font-size: 12.5px; color: var(--text-2); margin-top: 6px; line-height: 1.8">
+        <div style="font-size: 12.5px; color: var(--text-2); margin-top: 6px; line-height: 1.7">
           <b style="color: var(--accent)">{{ debate.mySeats.length ? debate.mySeats.join('、') : '未选择' }}</b> · 本场发言
           <b style="color: var(--accent)">{{ debate.myTurnCount }}</b> 次
         </div>
@@ -201,54 +241,106 @@ function errText(e) {
       </div>
     </div>
 
-    <div class="grid g2">
-      <div>
-        <b style="font-size: 13px">题库</b>
-        <div class="grid gauto" style="margin-top: 10px">
-          <div v-for="t in topics" :key="t.id" class="topic" @click="openSeat(t.id)">
-            <h3>{{ t.title }}</h3>
-            <div class="row">
-              <span class="tag">{{ t.cat }}</span>
-              <span class="tag" :class="diffClass(t.diff)">{{ t.diff }}</span>
-              <span class="tag">🔥 {{ t.hot }}</span>
-            </div>
-            <div class="meta">
-              <span>已辩 {{ t.plays }} 场{{ t.source === 'custom' ? ' · 自定义' : '' }}</span>
-              <span class="go">开练 →</span>
-            </div>
-          </div>
-          <div v-if="!topics.length" class="empty">题库加载中…</div>
-        </div>
+    <!-- ② 题库：整页主区（工具条 + 自适应网格） -->
+    <div class="topics-head">
+      <div class="row" style="justify-content: space-between; align-items: baseline; flex-wrap: wrap">
+        <b style="font-size: 14px">题库</b>
+        <span class="topics-count">共 {{ filteredTopics.length }} 题</span>
       </div>
 
-      <div>
-        <div class="card">
-          <div class="row" style="justify-content: space-between; margin-bottom: 10px">
-            <b style="font-size: 13px">🔥 热辩榜</b>
-            <a style="font-size: 12px; color: var(--accent); cursor: pointer" @click="router.push({ name: 'hot' })">
-              完整榜单 →
-            </a>
-          </div>
-          <div class="hot">
-            <div
-              v-for="(x, i) in hotList"
-              :key="x.topicId"
-              class="hitem"
-              :class="{ top1: i === 0 }"
-              @click="openSeat(x.topicId)"
-            >
-              <div class="rk">{{ x.rank }}</div>
-              <div style="flex: 1; min-width: 0">
-                <div class="tt">{{ x.title }}</div>
-                <div class="heatbar"><i :style="{ width: Math.min(100, x.score / 2) + '%' }"></i></div>
-              </div>
-              <div class="sc">{{ x.score }}</div>
-            </div>
-          </div>
-          <div style="font-size: 11px; color: var(--muted-3); margin-top: 10px">
-            实时热度 · 开辩、发言、打完都会加分，随时间衰减
-          </div>
+      <div class="topic-tools">
+        <div class="tf-row">
+          <span class="tf-lb">分类</span>
+          <button
+            v-for="c in CATS"
+            :key="'c' + c"
+            type="button"
+            class="chip"
+            :class="{ on: catFilter === c }"
+            @click="catFilter = c"
+          >{{ c }}<span v-if="countByCat(c)" class="chip-n">{{ countByCat(c) }}</span></button>
         </div>
+
+        <div class="tf-row">
+          <span class="tf-lb">难度</span>
+          <button
+            v-for="d in DIFFS"
+            :key="'d' + d"
+            type="button"
+            class="chip"
+            :class="{ on: diffFilter === d }"
+            @click="diffFilter = d"
+          >{{ d }}</button>
+        </div>
+
+        <div class="tf-row tf-search">
+          <input
+            v-model="kw"
+            class="inp"
+            type="search"
+            placeholder="搜题目关键词…"
+            aria-label="搜索辩题"
+          >
+          <button v-if="kw || catFilter !== '全部' || diffFilter !== '全部'" class="chip chip-clear" @click="resetFilters">清空筛选</button>
+        </div>
+      </div>
+    </div>
+
+    <div v-if="filteredTopics.length" class="topic-grid">
+      <div
+        v-for="t in filteredTopics"
+        :key="t.id"
+        class="topic tcard"
+        @click="openSeat(t.id)"
+      >
+        <h3 class="tcard-title">{{ t.title }}</h3>
+        <div class="row" style="gap: 6px">
+          <span class="tag">{{ t.cat }}</span>
+          <span class="tag" :class="diffClass(t.diff)">{{ t.diff }}</span>
+          <span class="tag">🔥 {{ t.hot }}</span>
+          <span v-if="t.source === 'custom'" class="tag b">自定义</span>
+        </div>
+        <div class="meta">
+          <span>已辩 {{ t.plays }} 场</span>
+          <span class="go">开练 →</span>
+        </div>
+      </div>
+    </div>
+
+    <div v-else class="card empty-topics">
+      <div class="empty" style="padding: 10px 0">
+        {{ topics.length ? '没有匹配的题，换个筛选或自己出题' : '题库加载中…' }}
+      </div>
+      <div class="row" style="justify-content: center; margin-top: 8px">
+        <button v-if="topics.length" class="btn sm ghost" @click="resetFilters">清空筛选</button>
+      </div>
+    </div>
+
+    <!-- ③ 热辩榜：底部横向条（不再挤压题库） -->
+    <div class="card hot-strip-card">
+      <div class="row" style="justify-content: space-between; align-items: baseline; margin-bottom: 8px">
+        <b style="font-size: 13px">🔥 热辩榜</b>
+        <a style="font-size: 12px; color: var(--accent); cursor: pointer" @click="router.push({ name: 'hot' })">
+          完整榜单 →
+        </a>
+      </div>
+      <div class="hot-strip">
+        <button
+          v-for="(x, i) in hotList"
+          :key="'h' + x.topicId"
+          type="button"
+          class="hcard"
+          :class="{ top1: i === 0 }"
+          @click="openSeat(x.topicId)"
+        >
+          <span class="rk">{{ x.rank }}</span>
+          <span class="hcard-tt">{{ x.title }}</span>
+          <span class="heatbar"><i :style="{ width: Math.min(100, x.score / 2) + '%' }"></i></span>
+          <span class="sc">{{ x.score }}</span>
+        </button>
+      </div>
+      <div style="font-size: 11px; color: var(--muted-3); margin-top: 8px">
+        实时热度 · 开辩、发言、打完都会加分，随时间衰减
       </div>
     </div>
   </template>
@@ -397,3 +489,134 @@ function errText(e) {
     </div>
   </div>
 </template>
+
+<style scoped>
+/* ==================== 题库：铺满整页 ====================
+ * 顶部两块收紧，题库做主区：自适应列（宽屏 5–6 列、窄屏 1–2 列），卡片等高。
+ * 热排榜移到底部横向条，不再占右栏压题库宽度。
+ */
+.solo-top { margin-bottom: 12px; }
+.solo-custom { min-width: 0; }
+
+.topics-head { margin: 4px 0 10px; }
+.topics-count { font-size: 12px; color: var(--muted); }
+
+.topic-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  margin-top: 8px;
+}
+.tf-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.tf-lb { font-size: 12px; color: var(--muted); flex-shrink: 0; }
+.tf-search { flex: 1 1 220px; min-width: 180px; }
+.tf-search .inp { min-height: 34px; font-size: 13px; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text-2, var(--sub));
+  font-size: 12.5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.chip:hover { border-color: var(--accent-line); color: var(--accent); }
+.chip.on { background: var(--blue); border-color: var(--blue); color: var(--text-on-accent, #fff); font-weight: 600; }
+.chip-n {
+  font-size: 11px;
+  opacity: 0.75;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.08);
+}
+.chip.on .chip-n { background: rgba(255, 255, 255, 0.22); }
+.chip-clear { border-style: dashed; }
+
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+  align-content: start;
+  margin-bottom: 16px;
+}
+.tcard {
+  display: flex;
+  flex-direction: column;
+  min-height: 132px;
+  height: 100%;
+  padding: 14px;
+}
+.tcard-title {
+  font-size: 14.5px;
+  line-height: 1.5;
+  margin-bottom: 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 3em;
+}
+.tcard .meta { margin-top: auto; padding-top: 10px; }
+
+.empty-topics { margin-bottom: 16px; }
+
+/* 底部热榜：横向滚动卡片条 */
+.hot-strip-card { padding-bottom: 10px; }
+.hot-strip {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 2px 2px 6px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+.hcard {
+  flex: 0 0 210px;
+  min-width: 0;
+  scroll-snap-align: start;
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  grid-template-areas:
+    "rk tt sc"
+    "rk bar sc";
+  gap: 4px 8px;
+  align-items: center;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--ink);
+  cursor: pointer;
+}
+.hcard:hover { border-color: var(--accent-line); }
+.hcard.top1 { border-color: var(--accent-line); }
+.hcard .rk { grid-area: rk; font-weight: 700; font-size: 13px; color: var(--accent); }
+.hcard .hcard-tt {
+  grid-area: tt;
+  font-size: 12.5px;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.hcard .heatbar { grid-area: bar; margin-top: 2px; }
+.hcard .sc { grid-area: sc; font-size: 12px; font-weight: 700; color: var(--accent); }
+
+@media (max-width: 860px) {
+  .topic-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+  .tcard { min-height: 118px; padding: 12px; }
+  .tcard-title { font-size: 13.5px; min-height: 2.9em; }
+  .chip { min-height: 44px; }
+  .tf-search .inp { min-height: 44px; }
+  .hcard { flex: 0 0 76%; }
+}
+</style>

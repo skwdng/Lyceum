@@ -315,3 +315,137 @@ html[data-skin='radio'] input,
 html[data-skin='radio'] textarea {
   border-color: rgba(255, 255, 255, 0.26) !important;
 }
+
+/* ============================================================
+ * 新增三套（2026-12-04）：墨白 / 赛博 / 学院
+ * 同样只覆盖 token + 少量质感，不动布局；所有语义别名都给全，
+ * 共享 surface 规则（.chat/.strip/.plan/.assist-hint/.seg/.composer/.bub/.btn/.heatbar i）
+ * 靠这些变量自动跟着变。
+ * ============================================================ */
+
+/* ---------------- 墨白：近白底 + 纯黑字 + 细线（投影用） ---------------- */
+html[data-skin='mono'] {
+  --ink: #111111; --sub: #575757; --line: #9a9a9a; --bg: #fafafa; --card: #ffffff;
+  --blue: #111111; --blue-w: #f0f0f0; --org: #4a4a4a; --org-w: #f2f2f2;
+  --grn: #2f2f2f; --grn-w: #f0f0f0; --red: #1a1a1a; --red-w: #ededed;
+  --panel: var(--card); --panel-2: #f7f7f7; --panel-3: #fbfbfb;
+  --panel-hover: #f2f2f2; --panel-on: #ececec;
+  --line-soft: #e6e6e6; --line-strong: #6f6f6f;
+  --track: #ececec;
+  --text: var(--ink); --text-2: #3d3d3d; --muted: var(--sub); --muted-3: #6b6b6b;
+  --accent: var(--blue); --accent-weak: var(--blue-w); --accent-line: #bdbdbd;
+  --accent-hover: #000000; --accent-ring: rgba(17, 17, 17, 0.22);
+  --ok: #2f2f2f; --ok-weak: #f0f0f0; --ok-ink: #1f1f1f;
+  --warn: #4a4a4a; --warn-weak: #f2f2f2; --warn-ink: #333333;
+  --danger: #1a1a1a; --danger-weak: #ededed; --danger-ink: #000000;
+  --text-inverse: #ffffff; --text-on-accent: #ffffff; --text-on-dark: #d6deeb;
+  --judge-1: #111111; --judge-2: #3d3d3d; --judge-3: #575757; --judge-4: #6f6f6f;
+}
+html[data-skin='mono'] body { background: var(--bg); color: var(--ink); }
+html[data-skin='mono'] .card,
+html[data-skin='mono'] .panel,
+html[data-skin='mono'] .topic,
+html[data-skin='mono'] .composer,
+html[data-skin='mono'] .chat,
+html[data-skin='mono'] .strip { border-radius: 4px; }
+html[data-skin='mono'] .topic:hover { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10); border-color: var(--ink); }
+html[data-skin='mono'] .btn.primary { background: var(--ink) !important; color: #fff !important; }
+html[data-skin='mono'] .btn.primary:hover { background: #000 !important; }
+html[data-skin='mono'] .heatbar i { background: var(--ink) !important; }
+html[data-skin='mono'] .pg { letter-spacing: 0.02em; }
+html[data-skin='mono'] .tag.o, html[data-skin='mono'] .tag.g, html[data-skin='mono'] .tag.r, html[data-skin='mono'] .tag.b {
+  border: 1px solid var(--line-soft);
+}
+
+/* ---------------- 赛博：深底 + 青绿 + 品红（玻璃卡片，发光克制） ---------------- */
+html[data-skin='cyber'] {
+  --ink: #e6fbf5; --sub: #a6d8cf; --line: #2f6f65; --bg: #070b12; --card: #101a28;
+  --blue: #35f0c0; --blue-w: rgba(53, 240, 192, 0.14); --org: #ff5fa2; --org-w: rgba(255, 95, 162, 0.14);
+  --grn: #35f0c0; --grn-w: rgba(53, 240, 192, 0.12); --red: #ff5fa2; --red-w: rgba(255, 95, 162, 0.14);
+  --panel: var(--card); --panel-2: #0c131d; --panel-3: #0b1119;
+  --panel-hover: #142233; --panel-on: #16283a;
+  --line-soft: rgba(53, 240, 192, 0.14); --line-strong: #3f8a7e;
+  --track: rgba(53, 240, 192, 0.12);
+  --text: var(--ink); --text-2: #c2e6df; --muted: var(--sub); --muted-3: #8fbdb5;
+  --accent: var(--blue); --accent-weak: var(--blue-w); --accent-line: rgba(53, 240, 192, 0.5);
+  --accent-hover: #6bffd6; --accent-ring: rgba(53, 240, 192, 0.35);
+  --ok: var(--blue); --ok-weak: var(--grn-w); --ok-ink: #7ef7d8;
+  --warn: #ffd166; --warn-weak: rgba(255, 209, 102, 0.14); --warn-ink: #ffdf9a;
+  --danger: var(--org); --danger-weak: var(--red-w); --danger-ink: #ff9cc1;
+  --text-inverse: #06231b; --text-on-accent: #06231b; --text-on-dark: #cfe9e4;
+  --judge-1: #35f0c0; --judge-2: #ff5fa2; --judge-3: #ffd166; --judge-4: #8fbdff;
+}
+html[data-skin='cyber'] body {
+  background:
+    radial-gradient(900px 420px at 12% -10%, rgba(53, 240, 192, 0.08), transparent 60%),
+    radial-gradient(700px 380px at 92% 6%, rgba(255, 95, 162, 0.06), transparent 62%),
+    var(--bg);
+  color: var(--ink);
+}
+html[data-skin='cyber'] .card,
+html[data-skin='cyber'] .panel,
+html[data-skin='cyber'] .composer,
+html[data-skin='cyber'] .chat,
+html[data-skin='cyber'] .strip,
+html[data-skin='cyber'] .topic {
+  background: var(--card);
+  border-color: var(--line);
+  box-shadow: inset 0 0 0 1px rgba(53, 240, 192, 0.06);
+}
+html[data-skin='cyber'] .topic:hover {
+  border-color: var(--accent-line);
+  box-shadow: 0 0 0 1px rgba(53, 240, 192, 0.28), 0 8px 22px rgba(0, 0, 0, 0.45);
+}
+html[data-skin='cyber'] .btn.primary { background: var(--blue) !important; color: #06231b !important; }
+html[data-skin='cyber'] .heatbar i { background: linear-gradient(90deg, var(--blue), var(--org)) !important; }
+html[data-skin='cyber'] .pg { letter-spacing: 0.04em; text-shadow: 0 0 18px rgba(53, 240, 192, 0.18); }
+html[data-skin='cyber'] .nav a.on { box-shadow: inset 0 0 0 1px rgba(53, 240, 192, 0.25); }
+
+/* ---------------- 学院：深海军蓝 + 米金 + 衬线标题（校刊感） ---------------- */
+html[data-skin='academy'] {
+  --ink: #f4ecd9; --sub: #c2b087; --line: #5b6180; --bg: #101a33; --card: #1a2748;
+  --blue: #d7b46a; --blue-w: rgba(215, 180, 106, 0.16); --org: #c98f52; --org-w: rgba(201, 143, 82, 0.16);
+  --grn: #8fbf8f; --grn-w: rgba(143, 191, 143, 0.14); --red: #d98a7a; --red-w: rgba(217, 138, 122, 0.16);
+  --panel: var(--card); --panel-2: #15203c; --panel-3: #131d37;
+  --panel-hover: #1f2d50; --panel-on: #223255;
+  --line-soft: rgba(215, 180, 106, 0.14); --line-strong: #7a7f9e;
+  --track: rgba(215, 180, 106, 0.14);
+  --text: var(--ink); --text-2: #e2d7be; --muted: var(--sub); --muted-3: #b3a67f;
+  --accent: var(--blue); --accent-weak: var(--blue-w); --accent-line: rgba(215, 180, 106, 0.55);
+  --accent-hover: #e6c784; --accent-ring: rgba(215, 180, 106, 0.35);
+  --ok: var(--grn); --ok-weak: var(--grn-w); --ok-ink: #a9d3a9;
+  --warn: #e0b26a; --warn-weak: var(--org-w); --warn-ink: #edc98d;
+  --danger: var(--red); --danger-weak: var(--red-w); --danger-ink: #eda99b;
+  --text-inverse: #101a33; --text-on-accent: #1a1408; --text-on-dark: #dfe6f5;
+  --judge-1: #d7b46a; --judge-2: #d98a7a; --judge-3: #8fbf8f; --judge-4: #c98f52;
+}
+html[data-skin='academy'] body {
+  background:
+    radial-gradient(1100px 500px at 20% -14%, rgba(215, 180, 106, 0.07), transparent 62%),
+    var(--bg);
+  color: var(--ink);
+}
+html[data-skin='academy'] h1,
+html[data-skin='academy'] .pg,
+html[data-skin='academy'] h3 {
+  font-family: "Songti SC", "Source Han Serif SC", "Noto Serif SC", Georgia, serif;
+  letter-spacing: 0.03em;
+}
+html[data-skin='academy'] .pg { border-bottom: 1px solid rgba(215, 180, 106, 0.28); padding-bottom: 8px; }
+html[data-skin='academy'] .card,
+html[data-skin='academy'] .panel,
+html[data-skin='academy'] .composer,
+html[data-skin='academy'] .chat,
+html[data-skin='academy'] .strip,
+html[data-skin='academy'] .topic {
+  border-color: var(--line);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+html[data-skin='academy'] .topic:hover {
+  border-color: var(--accent-line);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+html[data-skin='academy'] .btn.primary { background: var(--blue) !important; color: #1a1408 !important; }
+html[data-skin='academy'] .heatbar i { background: var(--blue) !important; }
+
+/* 三套新皮肤都不带新动画（发光是静态 box-shadow），reduced-motion 下无需额外处理 */
