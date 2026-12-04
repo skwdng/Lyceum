@@ -495,7 +495,7 @@ function roleTag(s) {
         <button class="btn sm ghost" @click="openShare(true)">复制邀请链接</button>
       </div>
       <div style="margin-top: 6px; font-size: 11.5px; color: var(--muted)">
-        队友点邀请链接进来后，会先看到空位面板，自己选一席坐下
+        队友点邀请链接进来会直接进房，先坐第一个空位，可在座位图上换座
       </div>
     </div>
 
@@ -648,6 +648,7 @@ function roleTag(s) {
 /* ==================== 房间内座位图（可换座） ====================
  * 自己的位置：高亮 + 标「你」；空位：虚线可点；别人的位置：禁用灰掉。
  * 基础 .strip/.sp 样式来自 debate.css，这里只补交互态。 */
+.seatmap { flex-wrap: wrap; overflow: visible; }
 .seatmap .sp {
   font: inherit;
   color: var(--text);

@@ -129,7 +129,13 @@ const reg = async (prefix) => c.ev(`(async () => {
 })()`, 20000);
 
 await c.send('Page.navigate', { url: BASE + '/v2/index.html#/login' });
-await sleep(1600);
+// 等文档真正落在 /v2/ 上，否则 localStorage 会报 SecurityError（about:blank 上下文）
+for (let i = 0; i < 25; i++) {
+  const ok = await c.ev(`(() => { try { return location.href.indexOf('/v2/') >= 0 && !!window.localStorage; } catch (e) { return false; } })()`, 4000);
+  if (ok === true) break;
+  await sleep(400);
+}
+await sleep(700);
 const A = await reg('ha');
 const roomCode = await c.ev(`(async () => {
   localStorage.setItem('sy_jwt', '${A.token}');
@@ -147,15 +153,19 @@ const B = await reg('hb');
 await c.ev(`(() => { localStorage.setItem('sy_jwt', '${B.token}'); localStorage.removeItem('sy_match'); return 1; })()`);
 await c.send('Page.navigate', { url: BASE + '/v2/index.html?r=' + Date.now() + '#/room' });
 await sleep(2200);
-const joinClick = await c.ev(`(async () => {
-  const i = document.querySelector('input[placeholder="SY-XXXX"]');
-  if (i) { i.value = '${roomCode}'; i.dispatchEvent(new Event('input', { bubbles: true })); }
-  await new Promise((r) => setTimeout(r, 200));
-  const b = [...document.querySelectorAll('button')].find((x) => x.textContent.trim() === '加入房间');
-  if (!b) return 'no-btn';
-  b.click();
-  return 'clicked';
-})()`, 12000);
+let joinClick = 'no-btn';
+for (let i = 0; i < 16 && joinClick === 'no-btn'; i++) {
+  joinClick = await c.ev(`(async () => {
+    const i = document.querySelector('input[placeholder="SY-XXXX"]');
+    if (i) { i.value = '${roomCode}'; i.dispatchEvent(new Event('input', { bubbles: true })); }
+    await new Promise((r) => setTimeout(r, 150));
+    const b = [...document.querySelectorAll('button')].find((x) => x.textContent.trim() === '加入房间');
+    if (!b) return 'no-btn';
+    b.click();
+    return 'clicked';
+  })()`, 12000);
+  if (joinClick === 'no-btn') await sleep(500);
+}
 await sleep(1800);
 let st = await c.ev(STATE);
 for (let i = 0; i < 10 && (!st || !st.inRoom); i++) { await sleep(500); st = await c.ev(STATE); }
@@ -166,6 +176,12 @@ await c.shot('room-joined-seatmap.png');
 
 /* ---------- 换座（模拟后端 /seat 成功） ---------- */
 await c.ev(HOOK);
+// 等一次轮询把 detail 抓下来，假座位图才有底数据
+for (let i = 0; i < 12; i++) {
+  const has = await c.ev('window.__seatHook && !!window.__seatHook.lastDetail');
+  if (has === true) break;
+  await sleep(400);
+}
 await c.ev(`(() => { window.__seatHook.mode = 'ok'; return 1; })()`);
 const freeSeat = (st.seats || []).find((s) => s.free);
 const moveClick = await c.ev(`(() => {
@@ -178,7 +194,7 @@ await sleep(1600);
 const stMove = await c.ev(STATE);
 R.move = { target: freeSeat && freeSeat.sub, clicked: moveClick, mine: stMove && stMove.mine, toast: stMove && stMove.toast, calls: await c.ev('window.__seatHook && window.__seatHook.seatCalls') };
 t('RS-3', '点空位换座成功并提示「已换到 X」', !!(moveClick === 'clicked' && (stMove.toast || []).some((x) => /已换到/.test(x))), JSON.stringify(R.move));
-t('RS-4', '换座后座位图刷新（自己的位置变了）', !!(stMove && /换座后的我/.test(stMove.mine) && stMove.mine !== (st.mine || '')), JSON.stringify({ before: st && st.mine, after: stMove && stMove.mine }));
+t('RS-4', '换座后座位图刷新（自己的位置从 B1 变到 A2）', !!(stMove && stMove.mine !== (st.mine || '') && /你（/.test(stMove.mine)), JSON.stringify({ before: st && st.mine, after: stMove && stMove.mine }));
 await c.shot('room-after-move.png');
 
 /* ---------- 别人的座位不可点 ---------- */
