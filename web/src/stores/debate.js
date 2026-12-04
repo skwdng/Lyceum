@@ -931,11 +931,9 @@ export const useDebateStore = defineStore('debate', {
           const why = String((r && r.reason) || '');
           if (why === 'AI_GENERATING') toast('对方正在生成，完成后立刻发');
           else if (why === 'AI_READY') {
-            const typing = (this.turnsView || []).filter((t) => t.typing);
-            const shown = { ...this.shown };
-            typing.forEach((t) => { shown[t.key] = t.text.length; });
-            this.shown = shown;
-            typing.forEach((t) => this.markTyped(t.key));
+            this.revealTyping();
+            // 即使这条已经显示完，也给下一条留出呼吸，避免「显示完立刻接话」
+            this.typeGapUntil = Math.max(this.typeGapUntil || 0, Date.now() + 1500);
             toast('已经生成，立即显示');
           }
           else toast('已催，对方开始回应');
@@ -994,18 +992,29 @@ export const useDebateStore = defineStore('debate', {
      * `if (this.skipStep === step) return;` —— 于是「AI 还没开口」这条路径什么都没发出去，
      * 界面却 toast 成功、按钮消失，用户看到的就是「点了催一下，3–6 秒毫无变化」。
      */
+    /**
+     * 把正在打字的发言一次补全，并保留 1.2–2.0s 的「呼吸」。
+     * 用户反馈：催一下 + 显示全文之后，对方下一句会立刻接上——原因是手动补全绕过了
+     * 自然打完时设置的 typeGapUntil。这里统一补上，保证补全后仍有停顿。
+     */
+    revealTyping() {
+      const typing = (this.turnsView || []).filter((t) => t.typing);
+      if (!typing.length) return false;
+      const shown = { ...this.shown };
+      typing.forEach((t) => { shown[t.key] = t.text.length; });
+      this.shown = shown;
+      typing.forEach((t) => this.markTyped(t.key));
+      this.typeGapUntil = Date.now() + 1200 + Math.round(Math.random() * 800);
+      return true;
+    },
+
     async nudge() {
       if (this.skipBusy) return;
       const step = Number((this.match && this.match.step) || 0);
       if (this.hasTyping()) {        // 把还没打的字一次性补齐：标 typed + shown 拉满，打字机自然停下。
         // 注意：**不要**把 skipStep 记成本步——否则「显示全文」之后按钮就消失，
         // 用户再也点不到下一次（历史 bug：催一下/显示全文共用一个按钮，点一次就没了）。
-        const typing = (this.turnsView || []).filter((t) => t.typing);
-        const shown = { ...this.shown };
-        typing.forEach((t) => { shown[t.key] = t.text.length; });
-        this.shown = shown;
-        typing.forEach((t) => this.markTyped(t.key));
-        toast('已显示完整发言');
+        if (this.revealTyping()) toast('已显示完整发言');
         return;
       }
       const beforeTurns = (this.turns || []).length;
