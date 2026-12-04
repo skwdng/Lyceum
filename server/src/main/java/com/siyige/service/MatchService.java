@@ -66,11 +66,11 @@ public class MatchService {
      * 但最终仍会被夹回 [4s, 7s]。
      */
     @Value("${siyige.pace.ai-gap-ms:4000}")
-    private long aiGapMs = 4000;
+    private long aiGapMs = 6000;
 
     /** 接话间隔的随机抖动（毫秒）：同一场里间隔不该一模一样。 */
     @Value("${siyige.pace.ai-gap-jitter-ms:3000}")
-    private long aiGapJitterMs = 3000;
+    private long aiGapJitterMs = 2000;
 
     public MatchService(Store store, AiService ai, ScoreService scorer, HotRank hot, SseHub hub, FlawService flaw,
                         ObjectMapper json,
@@ -303,12 +303,40 @@ public class MatchService {
     /** 正在生成中的对局（防同一步被 tick 重复提交） */
     private final java.util.Set<String> generating = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
+    /** 生成开始时间：超过 15 秒还没出来就发「预备发言」兜底，别让用户干等 */
+    private final java.util.Map<String, Long> genStartedAt = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final long AI_FALLBACK_AFTER_MS = 15_000L;
+
     /** 每个 (对局, step) 的生成次数：advance 失败会重试，超过 3 次就止损。 */
     private final java.util.Map<String, Integer> attempts = new java.util.concurrent.ConcurrentHashMap<>();
 
     @jakarta.annotation.PreDestroy
     void shutdownPool() {
         aiPool.shutdownNow();
+    }
+
+    /** 生成超过 15 秒还没出结果：发一条预备好的兜底发言，把节奏接上。 */
+    private void fallbackAi(String id, Map<String, Object> m, List<Format.Step> steps,
+                            int step, Format.Step cur, String seat) throws Exception {
+        generating.remove(id);
+        genStartedAt.remove(id);
+        if (!store.hasTurn(id, step + 1)) {
+            String line = "（对方暂未回应，我方先按现有论据推进：请对方把口径落到可核查的执行标准上。）";
+            store.insertTurn(id, step + 1, seat, cur.seg(), line, "TEMPLATE", "timeout");
+            Map<String, Object> payload = new java.util.LinkedHashMap<>();
+            payload.put("seat", seat);
+            payload.put("seg", cur.seg());
+            payload.put("who", "ai");
+            payload.put("content", line);
+            payload.put("fallback", true);
+            hub.emit(id, "turn", payload);
+        }
+        advance(id, m, steps, step);
+    }
+
+    private boolean aiTimedOut(String id) {
+        Long at = genStartedAt.get(id);
+        return at != null && System.currentTimeMillis() - at > AI_FALLBACK_AFTER_MS;
     }
 
     /** 多久没动静算「没人管了」（毫秒）。比最长单步（180 秒）留足余量。 */
@@ -406,6 +434,7 @@ public class MatchService {
                 advance(id, m, steps, step);
                 return;
             }
+            if (aiTimedOut(id)) { fallbackAi(id, m, steps, step, cur, cur.seat()); return; }
             submitAi(id, m, steps, step, cur, aiSeat, true);
             return;
         }
@@ -422,6 +451,7 @@ public class MatchService {
                         "content", "（超时未发言）", "timeout", true));
             }
         } else {
+            if (aiTimedOut(id)) { fallbackAi(id, m, steps, step, cur, cur.seat()); return; }
             submitAi(id, m, steps, step, cur, cur.seat(), false);
             return;                       // 由异步任务推进，tick 不再阻塞
         }
@@ -437,6 +467,7 @@ public class MatchService {
     private void submitAi(String id, Map<String, Object> m, List<Format.Step> steps, int step,
                           Format.Step cur, String seat, boolean buzzed) {
         if (!generating.add(id)) return;                 // 这场已经在生成，跳过
+        genStartedAt.put(id, System.currentTimeMillis());
 
         // 同一步最多生成 3 次：再失败说明 advance 那边有问题，
         // 无限重试只会把同一句话重复插进库里（前端就会看到"叠字"），还烧 token。
@@ -454,7 +485,7 @@ public class MatchService {
                 ai.bind(id);
                 applyTier(m);
                 AiService.Speech sp;
-                long genStartedAt = System.currentTimeMillis();
+                long genStart = System.currentTimeMillis();
                 try {
                     sp = aiLineFor(m, seat, cur.seg(), cur.duty());
                 } finally {
@@ -462,7 +493,7 @@ public class MatchService {
                     ai.unbind();
                 }
                 // 记下本场生成耗时：下一次 AI 接话的 deadline 会扣掉它，保证「可见间隔」是 4–7 秒
-                lastGenMs.put(id, System.currentTimeMillis() - genStartedAt);
+                lastGenMs.put(id, System.currentTimeMillis() - genStart);
                 String line = sp.text();
                 // 「AI 为什么是这个样子」要能复盘：分析状态落库（ok/degraded/budget-exhausted/none），
                 // 玩家发言那条路径不写这个字段。
@@ -665,8 +696,8 @@ public class MatchService {
      * 如果直接给 4–7 秒的 deadline，用户实际看到的是 6–10 秒。所以这里先取目标间隔
      * （4–7 秒，按席位 ±10%），再减掉本场最近一次生成耗时，夹到 [0.8s, 7s]。
      */
-    private static final long AI_GAP_MIN_MS = 4_000L;
-    private static final long AI_GAP_MAX_MS = 7_000L;
+    private static final long AI_GAP_MIN_MS = 6_000L;
+    private static final long AI_GAP_MAX_MS = 8_000L;
     /** 本场最近一次 AI 生成耗时（毫秒），用来把「等 deadline + 生成」对账成 4–7 秒。 */
     private final Map<String, Long> lastGenMs = new ConcurrentHashMap<>();
 
@@ -677,7 +708,7 @@ public class MatchService {
         if ("B4".equals(seat) || "A3".equals(seat)) pick = (long) (pick * 1.1);
         long target = Math.max(AI_GAP_MIN_MS, Math.min(AI_GAP_MAX_MS, (long) (pick * Math.max(0.05, aiDelayScale()))));
         long gen = lastGenMs.getOrDefault(matchId, 2_200L);   // 没有历史时按 2.2 秒估
-        long wait = Math.max(800L, Math.min(7_000L, target - gen));
+        long wait = Math.max(800L, Math.min(8_000L, target - gen));
         return System.currentTimeMillis() + wait;
     }
 

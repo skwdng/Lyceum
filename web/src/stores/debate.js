@@ -930,7 +930,14 @@ export const useDebateStore = defineStore('debate', {
           this.skipUntil = Date.now() + 3000;
           const why = String((r && r.reason) || '');
           if (why === 'AI_GENERATING') toast('对方正在生成，完成后立刻发');
-          else if (why === 'AI_READY') toast('已经生成，马上显示');
+          else if (why === 'AI_READY') {
+            const typing = (this.turnsView || []).filter((t) => t.typing);
+            const shown = { ...this.shown };
+            typing.forEach((t) => { shown[t.key] = t.text.length; });
+            this.shown = shown;
+            typing.forEach((t) => this.markTyped(t.key));
+            toast('已经生成，立即显示');
+          }
           else toast('已催，对方开始回应');
           await this.load(false);
         } else {
