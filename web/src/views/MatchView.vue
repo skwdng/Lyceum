@@ -350,6 +350,8 @@ watch(
     finishedCardClosed.value = false;
     debate.stopPoll();
     debate.stopClock();
+    // 先补完最后一条正在打字的发言，再停定时器——否则会出现「还没说完就判结束」
+    debate.finishTypingNow();
     debate.stopTyping();
     debate.waiting = false;
     if (st === 'FINISHED') toast('本场结束');

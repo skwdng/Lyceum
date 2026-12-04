@@ -769,6 +769,22 @@ export const useDebateStore = defineStore('debate', {
         this.typeTimer = null;
       }
     },
+    /**
+     * 把还在打字机里的发言一次性显示完。
+     *
+     * 场景：最后一轮 AI 发言刚落库、客户端还在逐字显示时，服务端已经把对局置为 FINISHED。
+     * 如果这里直接 stopTyping()，最后一条会停在半句（用户看到「没说完就判结束」）。
+     * 对局结束时调用本方法：所有未打完的轮次补满、标记 typed，再停定时器。
+     */
+    finishTypingNow() {
+      for (const r of this.turnsView) {
+        if (r.typing) {
+          this.shown[r.key] = r.text.length;
+          this.markTyped(r.key);
+        }
+      }
+      this.typeGapUntil = 0;
+    },
 
     // ==================== 计时 ====================
     startClock() {

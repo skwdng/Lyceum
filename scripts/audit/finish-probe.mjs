@@ -99,7 +99,7 @@ const acc = 'f_' + Math.floor(Math.random() * 900000 + 10000);
 await c.send('Page.navigate', { url: BASE + '/v2/index.html#/login' });
 await sleep(1600);
 const prep = await c.ev(`(async () => {
-  const r = await fetch('/api/auth/register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ account: '${acc}', password: 'Test123456' }) });
+  const r = await fetch('/api/auth/register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ account: '${acc}', password: 'Test123456', phone: '138'+String(Math.floor(Math.random()*100000000)).padStart(8,'0') }) });
   const d = await r.json();
   if (!d.token) return { err: JSON.stringify(d).slice(0, 150) };
   const H = { 'Content-Type': 'application/json', Authorization: 'Bearer ' + d.token };
