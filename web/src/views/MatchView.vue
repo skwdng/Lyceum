@@ -39,6 +39,11 @@ const totalLen = computed(() => {
   return parts.join('\n\n').length;
 });
 const canEndSpeech = computed(() => !!debate.waiting && totalLen.value > 0);
+/** 当前这一步的职责（质询·问 / 质询·答 …），用来区分同一席位连续两步 */
+const currentDuty = computed(() => {
+  const p = (debate.plan || []).find((x) => Number(x.no) === Number(debate.stepNo));
+  return p ? (p.duty || p.seg || '') : '';
+});
 /** 有效字符（去掉标点/符号/空白），用来提示「符号太多、没几个字」 */
 const effectiveLen = computed(() => (speechText.value.match(/[\p{L}\p{N}]/gu) || []).length);
 /**
@@ -617,6 +622,11 @@ async function endSpeech() {
     saveDraft();
     await nextTick();
     scrollBottom();
+    // 质询轮里同一个席位会连续两步（答 → 问），提交后明确告诉用户「下一步还是你」
+    const next = (debate.plan || []).find((x) => Number(x.no) === Number(debate.stepNo));
+    if (next && debate.mySeats.includes(next.seat)) {
+      toast('已提交；下一步仍是你 · ' + (next.duty || next.seg));
+    }
   } else {
     toast('提交失败，内容已保留，可以再点一次「结束发言」');
   }
@@ -980,7 +990,7 @@ const verdictOf = (t) => (t.typing ? '' : '');
             </button>
           </div>
           <div class="hint">
-            <span>{{ debate.waiting ? '轮到你发言' : '等待对方发言…' }}</span>
+            <span>{{ debate.waiting ? ('轮到你发言' + (currentDuty ? ' · ' + currentDuty : '')) : '等待对方发言…' }}</span>
             <span :style="{ fontFamily: 'ui-monospace,monospace', color: cdColor, fontWeight: debate.remaining <= 30 && !debate.unlimited ? 700 : 400 }">
               {{ cdText }}
             </span>
@@ -1114,7 +1124,7 @@ const verdictOf = (t) => (t.typing ? '' : '');
               :class="{ done: i + 1 < debate.stepNo, cur: i + 1 === debate.stepNo }"
             >
               <span class="no">{{ i + 1 }}</span>
-              <span>{{ step.seg }} · {{ step.seat }}{{ debate.mySeats.includes(step.seat) ? ' · 你' : '' }}</span>
+              <span>{{ step.duty || step.seg }} · {{ step.seat }}{{ debate.mySeats.includes(step.seat) ? ' · 你' : '' }}</span>
             </div>
           </div>
         </div>
@@ -1221,7 +1231,7 @@ const verdictOf = (t) => (t.typing ? '' : '');
                 :class="{ done: i + 1 < debate.stepNo, cur: i + 1 === debate.stepNo }"
               >
                 <span class="no">{{ i + 1 }}</span>
-                <span>{{ step.seg }} · {{ step.seat }}{{ debate.mySeats.includes(step.seat) ? ' · 你' : '' }}</span>
+                <span>{{ step.duty || step.seg }} · {{ step.seat }}{{ debate.mySeats.includes(step.seat) ? ' · 你' : '' }}</span>
               </div>
             </div>
           </template>

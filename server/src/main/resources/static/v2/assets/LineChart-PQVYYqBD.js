@@ -1,4 +1,4 @@
-import { o as onMounted, A as onBeforeUnmount, i as ref, _ as _export_sfc, a as openBlock, c as createElementBlock, F as Fragment, r as renderList, b as createBaseVNode, g as normalizeStyle, s as unref, d as createTextVNode, t as toDisplayString, e as createCommentVNode, h as withModifiers, n as normalizeClass, p as computed, l as nextTick } from "./index-CehRo61g.js";
+import { o as onMounted, A as onBeforeUnmount, i as ref, _ as _export_sfc, a as openBlock, c as createElementBlock, F as Fragment, r as renderList, b as createBaseVNode, g as normalizeStyle, s as unref, d as createTextVNode, t as toDisplayString, e as createCommentVNode, h as withModifiers, n as normalizeClass, p as computed, l as nextTick } from "./index-CNXYuRc4.js";
 const PALETTE = ["var(--accent)", "var(--ok)", "var(--warn)", "var(--danger)", "var(--judge-1)", "var(--accent-line)", "var(--warn)", "var(--muted)"];
 function niceScale(value, tickHint = 4) {
   const v = Number(value) || 0;
