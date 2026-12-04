@@ -73,7 +73,7 @@ import('node:fs').then(async (fs) => {
   const reg = await ev(`(async()=>{
     const base='${BASE}';
     const r = await fetch(base + '/api/auth/register', {method:'POST',headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({account:'${acc}', password:'Test123456'})});
+      body: JSON.stringify({account:'${acc}', password:'Test123456', phone:'138'+String(Math.floor(Math.random()*100000000)).padStart(8,'0')})});
     const d = await r.json();
     if(!d.token) return 'ERR:'+JSON.stringify(d).slice(0,80);
     localStorage.setItem('sy_jwt', d.token);
