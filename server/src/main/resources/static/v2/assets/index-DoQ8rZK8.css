@@ -141,17 +141,17 @@
 .pwd-title[data-v-dfe2296f] { font-size: 14px; font-weight: 600; margin-bottom: 4px;
 }
 
-.wrap[data-v-ecbc637f] { max-width: 980px; margin: 0 auto; padding: 22px 24px 40px;
+.wrap[data-v-9262c365] { max-width: 980px; margin: 0 auto; padding: 22px 24px 40px;
 }
-.pg[data-v-ecbc637f] { font-size: 22px; margin-bottom: 4px;
+.pg[data-v-9262c365] { font-size: 22px; margin-bottom: 4px;
 }
-.skins[data-v-ecbc637f] {
+.skins[data-v-9262c365] {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 12px;
   margin-top: 14px;
 }
-.skin[data-v-ecbc637f] {
+.skin[data-v-9262c365] {
   text-align: left;
   border: 1px solid var(--line);
   background: var(--panel);
@@ -160,26 +160,26 @@
   cursor: pointer;
   transition: box-shadow 0.15s, transform 0.15s;
 }
-.skin[data-v-ecbc637f]:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+.skin[data-v-9262c365]:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
 }
-.skin.on[data-v-ecbc637f] { outline: 2px solid var(--accent); outline-offset: 1px;
+.skin.on[data-v-9262c365] { outline: 2px solid var(--accent); outline-offset: 1px;
 }
-.sw[data-v-ecbc637f] { display: flex; height: 34px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line);
+.sw[data-v-9262c365] { display: flex; height: 34px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line);
 }
-.sw i[data-v-ecbc637f] { flex: 1;
+.sw i[data-v-9262c365] { flex: 1;
 }
-.nm[data-v-ecbc637f] { margin-top: 9px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px;
+.nm[data-v-9262c365] { margin-top: 9px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px;
 }
-.ds[data-v-ecbc637f] { margin-top: 3px; font-size: 11.5px; color: var(--muted); line-height: 1.6;
+.ds[data-v-9262c365] { margin-top: 3px; font-size: 11.5px; color: var(--muted); line-height: 1.6;
 }
-code[data-v-ecbc637f] { font-family: Consolas, monospace; font-size: 11px; background: var(--accent-weak); padding: 1px 4px; border-radius: 4px;
+code[data-v-9262c365] { font-family: Consolas, monospace; font-size: 11px; background: var(--accent-weak); padding: 1px 4px; border-radius: 4px;
 }
 @media (max-width: 860px) {
-.wrap[data-v-ecbc637f] { padding: 16px; min-width: 0;
+.wrap[data-v-9262c365] { padding: 16px; min-width: 0;
 }
-.skins[data-v-ecbc637f] { grid-template-columns: 1fr; gap: 10px;
+.skins[data-v-9262c365] { grid-template-columns: 1fr; gap: 10px;
 }
-.skin[data-v-ecbc637f] { min-height: 44px; padding: 12px; border-radius: 16px;
+.skin[data-v-9262c365] { min-height: 44px; padding: 12px; border-radius: 16px;
 }
 }
 
@@ -3044,3 +3044,138 @@ html[data-skin='academy'] .btn.primary { background: var(--blue) !important; col
 html[data-skin='academy'] .heatbar i { background: var(--blue) !important; }
 
 /* 三套新皮肤都不带新动画（发光是静态 box-shadow），reduced-motion 下无需额外处理 */
+
+/* ============================================================
+ * 水墨两套（2026-12-04）：ink 水墨·宣纸（浅） / inkdark 水墨·夜山（深）
+ * 与前面几套同样的做法：只覆盖 token + 纸纹/山影质感，不动布局；
+ * 共享 surface（.chat/.strip/.plan/.assist-hint/.seg/.composer/.bub/.btn/
+ * .heatbar i/.topic）全部走变量，自动跟随。无新动画。
+ * ============================================================ */
+
+/* ---------------- 水墨·宣纸（浅） ---------------- */
+html[data-skin='ink'] {
+  --ink: #1b1a17; --sub: #5f5a50; --line: #cbc0aa; --bg: #f6f2e9; --card: #fffdf7;
+  --blue: #8a3b2c; --blue-w: #f3e7e0; --org: #8a6a2f; --org-w: #f6efe0;
+  --grn: #4a6b4f; --grn-w: #eef4ec; --red: #8a3b2c; --red-w: #f7e8e3;
+  --panel: var(--card); --panel-2: #faf5ea; --panel-3: #fcf8ef;
+  --panel-hover: #f5efe2; --panel-on: #efe6d5;
+  --line-soft: #e9e1d0; --line-strong: #a89b82;
+  --track: #ece3d2;
+  --text: var(--ink); --text-2: #3f3b33; --muted: var(--sub); --muted-3: #6b665b;
+  --accent: var(--blue); --accent-weak: var(--blue-w); --accent-line: #cbb0a5;
+  --accent-hover: #6f2d21; --accent-ring: rgba(138, 59, 44, 0.24);
+  --ok: #4a6b4f; --ok-weak: var(--grn-w); --ok-ink: #35533a;
+  --warn: #8a6a2f; --warn-weak: var(--org-w); --warn-ink: #6f5423;
+  --danger: var(--red); --danger-weak: var(--red-w); --danger-ink: #6f2d21;
+  --text-inverse: #ffffff; --text-on-accent: #ffffff; --text-on-dark: #e6dfd0;
+  --judge-1: #8a3b2c; --judge-2: #6f2d21; --judge-3: #4a6b4f; --judge-4: #8a6a2f;
+}
+/* 纸纹 + 墨晕：多层极淡 radial，透明度都 ≤0.04 */
+html[data-skin='ink'] body {
+  background:
+    radial-gradient(900px 520px at 12% -8%, rgba(27, 26, 23, 0.035), transparent 62%),
+    radial-gradient(700px 460px at 88% 4%, rgba(138, 59, 44, 0.028), transparent 64%),
+    radial-gradient(1200px 700px at 50% 110%, rgba(27, 26, 23, 0.03), transparent 70%),
+    var(--bg);
+  color: var(--ink);
+}
+/* 标题用宋体/衬线，正文继续系统无衬线 */
+html[data-skin='ink'] h1,
+html[data-skin='ink'] h2,
+html[data-skin='ink'] h3,
+html[data-skin='ink'] .pg,
+html[data-skin='ink'] .card-h {
+  font-family: "Songti SC", "SimSun", "Source Han Serif SC", serif;
+  letter-spacing: 0.03em;
+}
+html[data-skin='ink'] .card,
+html[data-skin='ink'] .panel,
+html[data-skin='ink'] .topic,
+html[data-skin='ink'] .composer,
+html[data-skin='ink'] .chat,
+html[data-skin='ink'] .strip {
+  background: var(--card);
+  border-color: var(--line);
+  box-shadow: 0 1px 2px rgba(27, 26, 23, 0.05);
+}
+html[data-skin='ink'] .topic:hover {
+  border-color: var(--accent-line);
+  box-shadow: 0 8px 20px rgba(27, 26, 23, 0.10);
+}
+/* 主按钮：墨色实底、白字 */
+html[data-skin='ink'] .btn.primary { background: var(--ink) !important; color: #fff !important; }
+html[data-skin='ink'] .btn.primary:hover { background: #000 !important; }
+/* 次要按钮：描边 */
+html[data-skin='ink'] .btn.ghost { border-color: var(--line-strong); color: var(--text-2); background: transparent; }
+html[data-skin='ink'] .btn.ghost:hover { border-color: var(--ink); color: var(--ink); background: var(--panel-2); }
+/* 标签：淡墨底 */
+html[data-skin='ink'] .tag { background: #efe9dd; color: #4a463d; }
+html[data-skin='ink'] .tag.b { background: var(--blue-w); color: var(--blue); }
+html[data-skin='ink'] .heatbar i { background: var(--ink) !important; }
+html[data-skin='ink'] .bub { background: var(--card); border-color: var(--line); }
+
+/* ---------------- 水墨·夜山（深） ---------------- */
+html[data-skin='inkdark'] {
+  --ink: #ece6d9; --sub: #a9a294; --line: rgba(236, 230, 217, 0.26); --bg: #121517; --card: #1a1e21;
+  --blue: #7fa6b8; --blue-w: rgba(127, 166, 184, 0.16); --org: #c98b5f; --org-w: rgba(201, 139, 95, 0.15);
+  --grn: #8fbfa6; --grn-w: rgba(143, 191, 166, 0.14); --red: #d97b63; --red-w: rgba(217, 123, 99, 0.16);
+  --panel: var(--card); --panel-2: #171b1e; --panel-3: #15181b;
+  --panel-hover: #21262a; --panel-on: #252b2f;
+  --line-soft: rgba(236, 230, 217, 0.12); --line-strong: rgba(236, 230, 217, 0.42);
+  --track: rgba(236, 230, 217, 0.14);
+  --text: var(--ink); --text-2: #d8d1c2; --muted: var(--sub); --muted-3: #b3ada0;
+  --accent: var(--blue); --accent-weak: var(--blue-w); --accent-line: rgba(127, 166, 184, 0.55);
+  --accent-hover: #9dc0cf; --accent-ring: rgba(127, 166, 184, 0.35);
+  --ok: var(--grn); --ok-weak: var(--grn-w); --ok-ink: #b6ddc8;
+  --warn: #d9a86c; --warn-weak: rgba(217, 168, 108, 0.15); --warn-ink: #e8c08e;
+  --danger: var(--red); --danger-weak: var(--red-w); --danger-ink: #eda48f;
+  --text-inverse: #0f1416; --text-on-accent: #0f1416; --text-on-dark: #dfe6e8;
+  --judge-1: #7fa6b8; --judge-2: #d97b63; --judge-3: #8fbfa6; --judge-4: #d9a86c;
+}
+/* 山影：顶部/侧栏极淡墨色渐变，不引图片 */
+html[data-skin='inkdark'] body {
+  background:
+    radial-gradient(1000px 520px at 18% -12%, rgba(127, 166, 184, 0.10), transparent 62%),
+    radial-gradient(760px 420px at 92% -4%, rgba(217, 123, 99, 0.06), transparent 66%),
+    var(--bg);
+  color: var(--ink);
+}
+html[data-skin='inkdark'] .sb {
+  background: linear-gradient(180deg, #161b1e 0%, #121517 60%, #101315 100%);
+  border-right-color: var(--line);
+}
+html[data-skin='inkdark'] h1,
+html[data-skin='inkdark'] h2,
+html[data-skin='inkdark'] h3,
+html[data-skin='inkdark'] .pg,
+html[data-skin='inkdark'] .card-h {
+  font-family: "Songti SC", "SimSun", "Source Han Serif SC", serif;
+  letter-spacing: 0.03em;
+}
+html[data-skin='inkdark'] .card,
+html[data-skin='inkdark'] .panel,
+html[data-skin='inkdark'] .topic,
+html[data-skin='inkdark'] .composer,
+html[data-skin='inkdark'] .chat,
+html[data-skin='inkdark'] .strip {
+  background: var(--card);
+  border-color: var(--line);
+}
+html[data-skin='inkdark'] .topic:hover {
+  border-color: var(--accent-line);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+}
+html[data-skin='inkdark'] .btn.primary { background: var(--blue) !important; color: #0f1416 !important; }
+html[data-skin='inkdark'] .btn.primary:hover { background: var(--accent-hover) !important; }
+html[data-skin='inkdark'] .btn.ghost { border-color: var(--line-strong); color: var(--text-2); }
+html[data-skin='inkdark'] .heatbar i { background: var(--blue) !important; }
+html[data-skin='inkdark'] .bub { background: var(--card); border-color: var(--line); }
+/* 深色下输入框边框要明显：≥26% 白 / 主色 30% */
+html[data-skin='inkdark'] .composer textarea,
+html[data-skin='inkdark'] input,
+html[data-skin='inkdark'] textarea,
+html[data-skin='inkdark'] select {
+  border-color: rgba(236, 230, 217, 0.30) !important;
+}
+html[data-skin='inkdark'] input:focus,
+html[data-skin='inkdark'] textarea:focus { border-color: var(--blue) !important; }
