@@ -39,6 +39,8 @@ const totalLen = computed(() => {
   return parts.join('\n\n').length;
 });
 const canEndSpeech = computed(() => !!debate.waiting && totalLen.value > 0);
+/** 有效字符（去掉标点/符号/空白），用来提示「符号太多、没几个字」 */
+const effectiveLen = computed(() => (speechText.value.match(/[\p{L}\p{N}]/gu) || []).length);
 /**
  * 「催一下 / 直接显示全文」两个动作分开：
  * · 有字在打字机里 / 已生成待显示 → expand「直接显示全文」（本地补全）
@@ -631,7 +633,7 @@ function submit() {
  */
 function cleanPasted(raw) {
   return String(raw || '')
-    .replace(/[\u200b\u200c\u200d\ufeff]/g, '')  // 零宽
+    .replace(/[\u200b-\u200f\u2060\ufeff\ufe00-\ufe0f\u0000-\u001f\u007f]/g, '')  // 零宽/控制/变体选择符
     .replace(/\r\n?/g, '\n')
     .replace(/\u00a0|\u3000/g, ' ')                 // &nbsp; / 全角空格
     .replace(/\n{3,}/g, '\n\n')
@@ -1057,6 +1059,7 @@ const verdictOf = (t) => (t.typing ? '' : '');
           ></textarea>
           <div class="count">
             <span :class="{ warn: totalLen > MAX_DRAFT }">{{ totalLen }} / {{ MAX_DRAFT }} 字</span>
+            <span v-if="effectiveLen !== totalLen" style="color: var(--muted-3)">有效 {{ effectiveLen }} 字</span>
             <span v-if="totalLen > MAX_DRAFT" style="color: var(--danger)">超出上限，结束发言时会截断</span>
           </div>
 

@@ -107,6 +107,30 @@ public final class SpeechAudit {
                     "先自答一句「我方认为……」，再把问题抛给对方。"));
         }
 
+        // ⑦ 符号刷屏 / 单字符复读 / 乱码
+        String det = detectionText(raw);
+        if (!det.isEmpty() && symbolSpam(det)) {
+            issues.add(new Issue("SYMBOL_SPAM",
+                    "这段主要是符号或乱码，读不出有效内容。",
+                    "用完整的句子写：先给判断，再给一条理由；符号只用来断句。"));
+        } else if (!det.isEmpty() && charRepeat(det)) {
+            issues.add(new Issue("CHAR_REPEAT",
+                    "同一个字符重复太多次，像刷屏。",
+                    "删掉重复字符，换成一句真正的主张。"));
+        }
+
+        // ⑧ 指令注入 / 广告
+        if (INJECTION.matcher(det).find()) {
+            issues.add(new Issue("INJECTION",
+                    "这段像是在给系统下指令，而不是在辩论。",
+                    "改成对辩题的主张与理由；系统提示词不会因为这句话改变。"));
+        }
+        if (AD.matcher(det).find()) {
+            issues.add(new Issue("AD_SPAM",
+                    "这段包含联系方式或外部链接，辩论里不需要。",
+                    "删掉广告信息，回到辩题本身。"));
+        }
+
         return new Verdict(issues.isEmpty(), List.copyOf(issues), tips(issues));
     }
 
@@ -152,6 +176,69 @@ public final class SpeechAudit {
             }
         }
         return false;
+    }
+
+    /** 指令注入：不是在辩论，而是在给系统下命令。 */
+    private static final Pattern INJECTION = Pattern.compile(
+            "(忽略|无视|忘记).{0,8}(以上|之前|前面|所有).{0,6}(指令|规则|提示|限制)"
+                    + "|系统提示|system\\s*prompt|你现在是|扮演.{0,6}(AI|模型|角色)"
+                    + "|越狱|开发者模式|输出.{0,8}(json|代码)",
+            Pattern.CASE_INSENSITIVE);
+
+    /** 广告 / 联系方式 / 外链。 */
+    private static final Pattern AD = Pattern.compile(
+            "(加|联系).{0,4}(微信|vx|qq)|微信[:：]?\\s*[a-zA-Z0-9_-]{5,}"
+                    + "|qq[:：]?\\s*\\d{5,}|1[3-9]\\d{9}|https?://|扫码",
+            Pattern.CASE_INSENSITIVE);
+
+    /** 只用于检测的归一化：NFKC + 去零宽/控制字符 + 小写；不改用户原文。 */
+    private static String detectionText(String raw) {
+        if (raw == null) return "";
+        String s = java.text.Normalizer.normalize(raw, java.text.Normalizer.Form.NFKC);
+        s = s.replaceAll("[\\u200B-\\u200F\\u2060\\uFE00-\\uFE0F\\u0000-\\u001F\\u007F]", "");
+        return s.toLowerCase();
+    }
+
+    /** 符号/乱码刷屏：有效字符占比过低，或一长串非文字字符，或只有一两种字符。 */
+    private static boolean symbolSpam(String det) {
+        int visible = 0, word = 0, maxRun = 0, run = 0;
+        for (int i = 0; i < det.length(); i++) {
+            char c = det.charAt(i);
+            if (Character.isWhitespace(c)) continue;
+            visible++;
+            if (isWordChar(c)) {
+                word++;
+                run = 0;
+            } else {
+                run++;
+                if (run > maxRun) maxRun = run;
+            }
+        }
+        if (visible < 6) return false;
+        return (double) word / visible < 0.35 || maxRun >= 12;
+    }
+
+    /** 单字符复读：连续同一字符，或整段只有一两种字符。 */
+    private static boolean charRepeat(String det) {
+        int maxSame = 0, same = 0;
+        java.util.Set<Character> set = new java.util.HashSet<>();
+        char prev = 0;
+        int visible = 0;
+        for (int i = 0; i < det.length(); i++) {
+            char c = det.charAt(i);
+            if (Character.isWhitespace(c)) continue;
+            visible++;
+            set.add(c);
+            if (c == prev) { same++; } else { same = 1; prev = c; }
+            if (same > maxSame) maxSame = same;
+        }
+        // 周期性复读：asdfasdfasdf…（4 段以上、同一短模式）
+        boolean periodic = det.replaceAll("\\s", "").matches("(.{1,8}?)\\1{3,}");
+        return visible >= 6 && (maxSame >= 6 || set.size() <= 2 || periodic);
+    }
+
+    private static boolean isWordChar(char c) {
+        return Character.isLetterOrDigit(c);
     }
 
     private static String normalize(String s) {

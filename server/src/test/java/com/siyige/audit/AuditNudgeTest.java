@@ -82,13 +82,14 @@ class AuditNudgeTest extends AuditSupport {
     }
 
     @Test
-    @DisplayName("AI 正在生成时催一下会明确拒绝（AI_NOT_READY），不假装成功")
-    void 生成中的假成功() throws Exception {
+    @DisplayName("AI 正在生成/已生成时催一下应受理（AI_GENERATING/AI_READY），不假装没反应")
+    void 生成中的催一下() throws Exception {
         String id = newMatch("B2", "solo");      // 第 1 步 A1，AI 回合
         expireDeadline(id);
         service.tick();
         Map<String, Object> r = service.skip(id);
-        assertTrue(Boolean.FALSE.equals(r.get("ok")) || String.valueOf(r.get("reason")).contains("生成"),
-                "AI 正在生成时不该返回「催成功」: " + r);
+        assertEquals(Boolean.TRUE, r.get("ok"), "AI 正在生成时催一下应受理: " + r);
+        assertTrue(String.valueOf(r.get("reason")).startsWith("AI_"),
+                "应返回 AI_GENERATING 或 AI_READY: " + r);
     }
 }

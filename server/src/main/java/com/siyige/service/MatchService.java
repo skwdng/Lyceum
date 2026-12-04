@@ -726,11 +726,7 @@ public class MatchService {
         if (TurnEngine.isMine(TurnEngine.parseSeats(str(m.get("my_seats"))), cur.seat()))
             return Map.of("ok", false, "reason", "现在轮到你说");
 
-        // ⓪ AI 还没轮到「等」之前，催一下是没意义的：已经落库了（ready）只是前端没显示完，
-        //    正在生成（generating）催了也不会更快，还会让用户以为生效了。
         String aiState = aiStateOf(m);
-        if ("generating".equals(aiState) || "ready".equals(aiState))
-            return Map.of("ok", false, "reason", "AI_NOT_READY");
 
         // ① 同一轮只允许催一次
         int skippedStep = num(m.get("skipped_step"));
