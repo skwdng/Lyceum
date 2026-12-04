@@ -754,7 +754,8 @@ export const useDebateStore = defineStore('debate', {
         }
         const ch = next.text.charAt(idx - 1);
         // 出字速度：整条 ≈4.2s 打完（再慢一档），句末 ≤420ms、逗号 ≤160ms
-        const per = Math.min(140, Math.max(15, Math.round(4200 / Math.max(1, next.text.length))));
+        // 语速：整段约 6.5 秒打完（原来 4.2 秒，用户反馈偏快）；单字最短 26ms，长文也不至于慢到 1 分钟
+    const per = Math.min(160, Math.max(26, Math.round(6500 / Math.max(1, next.text.length))));
         let d = per;
         if (ch === '。' || ch === '！' || ch === '？') d = Math.min(420, per * 4);
         else if (ch === '，' || ch === '；' || ch === '：') d = Math.min(160, per * 1.5);

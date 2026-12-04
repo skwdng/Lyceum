@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./AdminLayout-C_aEs2q8.js","./alert-lWt_zgSN.js","./postDrawer-PrfO1KEk.js","./userPop-C2KDA9ow.js","./ModerationBar-B1xL6dp_.js","./ModerationBar-V0nw-A5Y.css","./AdminLayout-C5pRuABb.css","./ChangePasswordView-CcEHTy4y.js","./ChangePasswordView-pt4N0wj3.css","./DashboardView--zowMcxE.js","./LineChart-FpwCziso.js","./LineChart-BinCyN57.css","./DashboardView-Cjn0bx9O.css","./AnalyticsView-CbAvyulQ.js","./exportFile-B_9usipJ.js","./AnalyticsView-B9DMcokn.css","./ReportsView-3MO69fF7.js","./ReportsView-DmrvUC01.css","./UsersView-Dz84tVQd.js","./BatchActions-CdUm6fPp.js","./BatchActions-DGPuvbYY.css","./ContentPostsView-BgkK0mp3.js","./ContentPostsView-CcgzItfj.css","./ContentCommentsView-DtHWnsjF.js","./ContentCommentsView-CYHRwmcW.css","./TagsView-VMj2-mwL.js","./TagsView-Cl52_Na6.css","./AlertsView-BgERWsEB.js","./AlertsView-cnSsL2K_.css","./VideoAuditView-DHPd8V1S.js","./VideoAuditView-GsF68b1j.css","./TopicReviewView-Dbo3FMwY.js","./TopicReviewView-Bl3ZItHQ.css","./AuditView-nHipc6Dc.js","./AuditView-B40lvPYA.css","./AdminsView-Bd3F82IX.js","./AdminsView-C-jswO-_.css","./ConfigView-Djnnnlsc.js","./ConfigView-Gv3seAUY.css","./WordsView-BnBlEPn3.js","./WordsView-B2vPOHr6.css","./SettingsView-CxpOJSA4.js","./SettingsView-B-UJ8Tc-.css"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./AdminLayout-DeUdbAWA.js","./alert-IR47rBoZ.js","./postDrawer-wS0cdyyp.js","./userPop-1hIhkYLD.js","./ModerationBar-Cdv0eaLB.js","./ModerationBar-V0nw-A5Y.css","./AdminLayout-C5pRuABb.css","./ChangePasswordView-CV-WwZ3n.js","./ChangePasswordView-pt4N0wj3.css","./DashboardView-D9-vscc5.js","./LineChart-D5ihhBAS.js","./LineChart-BinCyN57.css","./DashboardView-Cjn0bx9O.css","./AnalyticsView-BxxD16lm.js","./exportFile-YkbyxDBr.js","./AnalyticsView-B9DMcokn.css","./ReportsView-VA7igDcp.js","./ReportsView-DmrvUC01.css","./UsersView-BmcI-Ra1.js","./BatchActions-Bjq_4YWG.js","./BatchActions-DGPuvbYY.css","./ContentPostsView-CeFwZTft.js","./ContentPostsView-CcgzItfj.css","./ContentCommentsView-DXFsr1-d.js","./ContentCommentsView-CYHRwmcW.css","./TagsView-DtPr1cqP.js","./TagsView-Cl52_Na6.css","./AlertsView-Dkv4R_48.js","./AlertsView-cnSsL2K_.css","./VideoAuditView-B_F5H6dJ.js","./VideoAuditView-GsF68b1j.css","./TopicReviewView-BVxjAOIU.js","./TopicReviewView-Bl3ZItHQ.css","./AuditView-C8VnzXb3.js","./AuditView-B40lvPYA.css","./AdminsView-pZ-GxoPP.js","./AdminsView-C-jswO-_.css","./ConfigView-B3YQQNBQ.js","./ConfigView-Gv3seAUY.css","./WordsView-B6fVd_wf.js","./WordsView-B2vPOHr6.css","./SettingsView-Dighek8b.js","./SettingsView-B-UJ8Tc-.css"])))=>i.map(i=>d[i]);
 (function polyfill() {
   const relList = document.createElement("link").relList;
   if (relList && relList.supports && relList.supports("modulepreload")) {
@@ -10806,7 +10806,7 @@ const useDebateStore = /* @__PURE__ */ defineStore("debate", {
           return;
         }
         const ch = next.text.charAt(idx - 1);
-        const per = Math.min(140, Math.max(15, Math.round(4200 / Math.max(1, next.text.length))));
+        const per = Math.min(160, Math.max(26, Math.round(6500 / Math.max(1, next.text.length))));
         let d = per;
         if (ch === "。" || ch === "！" || ch === "？") d = Math.min(420, per * 4);
         else if (ch === "，" || ch === "；" || ch === "：") d = Math.min(160, per * 1.5);
@@ -21772,39 +21772,39 @@ const routes = [
   {
     path: "/admin",
     meta: { bare: true },
-    component: () => __vitePreload(() => import("./AdminLayout-C_aEs2q8.js"), true ? __vite__mapDeps([0,1,2,3,4,5,6]) : void 0, import.meta.url),
+    component: () => __vitePreload(() => import("./AdminLayout-DeUdbAWA.js"), true ? __vite__mapDeps([0,1,2,3,4,5,6]) : void 0, import.meta.url),
     children: [
       { path: "", redirect: "/admin/dashboard" },
-      { path: "login", name: "admin-login", component: () => __vitePreload(() => import("./AdminLogin-Na61cXxb.js"), true ? [] : void 0, import.meta.url), meta: { guest: true } },
+      { path: "login", name: "admin-login", component: () => __vitePreload(() => import("./AdminLogin-DABxGQlW.js"), true ? [] : void 0, import.meta.url), meta: { guest: true } },
       // 首登 / 重置密码后强制改密：这条路由**不受 mustChangePwd 拦截**（否则就是死锁）
       {
         path: "change-password",
         name: "admin-change-password",
-        component: () => __vitePreload(() => import("./ChangePasswordView-CcEHTy4y.js"), true ? __vite__mapDeps([7,8]) : void 0, import.meta.url),
+        component: () => __vitePreload(() => import("./ChangePasswordView-CV-WwZ3n.js"), true ? __vite__mapDeps([7,8]) : void 0, import.meta.url),
         meta: { title: "修改密码", pwdChangeAllowed: true }
       },
-      { path: "dashboard", name: "admin-dashboard", component: () => __vitePreload(() => import("./DashboardView--zowMcxE.js"), true ? __vite__mapDeps([9,10,11,12]) : void 0, import.meta.url), meta: { title: "概览", perm: "analytics:read" } },
-      { path: "analytics", name: "admin-analytics", component: () => __vitePreload(() => import("./AnalyticsView-CbAvyulQ.js"), true ? __vite__mapDeps([13,10,11,14,15]) : void 0, import.meta.url), meta: { title: "报表分析", perm: "analytics:read" } },
+      { path: "dashboard", name: "admin-dashboard", component: () => __vitePreload(() => import("./DashboardView-D9-vscc5.js"), true ? __vite__mapDeps([9,10,11,12]) : void 0, import.meta.url), meta: { title: "概览", perm: "analytics:read" } },
+      { path: "analytics", name: "admin-analytics", component: () => __vitePreload(() => import("./AnalyticsView-BxxD16lm.js"), true ? __vite__mapDeps([13,10,11,14,15]) : void 0, import.meta.url), meta: { title: "报表分析", perm: "analytics:read" } },
       {
         path: "reports",
         name: "admin-reports",
-        component: () => __vitePreload(() => import("./ReportsView-3MO69fF7.js"), true ? __vite__mapDeps([16,3,2,17]) : void 0, import.meta.url),
+        component: () => __vitePreload(() => import("./ReportsView-VA7igDcp.js"), true ? __vite__mapDeps([16,3,2,17]) : void 0, import.meta.url),
         meta: { title: "举报处理", badge: "pendingReports", perm: "report:read" }
       },
-      { path: "users", name: "admin-users", component: () => __vitePreload(() => import("./UsersView-Dz84tVQd.js"), true ? __vite__mapDeps([18,3,19,20]) : void 0, import.meta.url), meta: { title: "用户管理", perm: "user:read" } },
-      { path: "content/posts", name: "admin-content-posts", component: () => __vitePreload(() => import("./ContentPostsView-BgkK0mp3.js"), true ? __vite__mapDeps([21,4,5,19,20,3,2,22]) : void 0, import.meta.url), meta: { title: "帖子管理", perm: "content:read" } },
-      { path: "content/comments", name: "admin-content-comments", component: () => __vitePreload(() => import("./ContentCommentsView-DtHWnsjF.js"), true ? __vite__mapDeps([23,4,5,19,20,3,2,24]) : void 0, import.meta.url), meta: { title: "评论管理", perm: "content:read" } },
-      { path: "tags", name: "admin-tags", component: () => __vitePreload(() => import("./TagsView-VMj2-mwL.js"), true ? __vite__mapDeps([25,26]) : void 0, import.meta.url), meta: { title: "标签管理", perm: "content:moderate" } },
-      { path: "alerts", name: "admin-alerts", component: () => __vitePreload(() => import("./AlertsView-BgERWsEB.js"), true ? __vite__mapDeps([27,1,3,2,28]) : void 0, import.meta.url), meta: { title: "告警", perm: "analytics:read" } },
-      { path: "video-audit", name: "admin-video-audit", component: () => __vitePreload(() => import("./VideoAuditView-DHPd8V1S.js"), true ? __vite__mapDeps([29,3,30]) : void 0, import.meta.url), meta: { title: "视频复核", perm: "video:read" } },
-      { path: "topics", name: "admin-topics", component: () => __vitePreload(() => import("./TopicReviewView-Dbo3FMwY.js"), true ? __vite__mapDeps([31,32]) : void 0, import.meta.url), meta: { title: "辩题审核", perm: "topic:read" } },
-      { path: "audit", name: "admin-audit", component: () => __vitePreload(() => import("./AuditView-nHipc6Dc.js"), true ? __vite__mapDeps([33,3,2,34]) : void 0, import.meta.url), meta: { title: "处理记录", perm: "audit:read" } },
-      { path: "admins", name: "admin-admins", component: () => __vitePreload(() => import("./AdminsView-Bd3F82IX.js"), true ? __vite__mapDeps([35,36]) : void 0, import.meta.url), meta: { title: "管理员管理", perm: "admin:manage" } },
+      { path: "users", name: "admin-users", component: () => __vitePreload(() => import("./UsersView-BmcI-Ra1.js"), true ? __vite__mapDeps([18,3,19,20]) : void 0, import.meta.url), meta: { title: "用户管理", perm: "user:read" } },
+      { path: "content/posts", name: "admin-content-posts", component: () => __vitePreload(() => import("./ContentPostsView-CeFwZTft.js"), true ? __vite__mapDeps([21,4,5,19,20,3,2,22]) : void 0, import.meta.url), meta: { title: "帖子管理", perm: "content:read" } },
+      { path: "content/comments", name: "admin-content-comments", component: () => __vitePreload(() => import("./ContentCommentsView-DXFsr1-d.js"), true ? __vite__mapDeps([23,4,5,19,20,3,2,24]) : void 0, import.meta.url), meta: { title: "评论管理", perm: "content:read" } },
+      { path: "tags", name: "admin-tags", component: () => __vitePreload(() => import("./TagsView-DtPr1cqP.js"), true ? __vite__mapDeps([25,26]) : void 0, import.meta.url), meta: { title: "标签管理", perm: "content:moderate" } },
+      { path: "alerts", name: "admin-alerts", component: () => __vitePreload(() => import("./AlertsView-Dkv4R_48.js"), true ? __vite__mapDeps([27,1,3,2,28]) : void 0, import.meta.url), meta: { title: "告警", perm: "analytics:read" } },
+      { path: "video-audit", name: "admin-video-audit", component: () => __vitePreload(() => import("./VideoAuditView-B_F5H6dJ.js"), true ? __vite__mapDeps([29,3,30]) : void 0, import.meta.url), meta: { title: "视频复核", perm: "video:read" } },
+      { path: "topics", name: "admin-topics", component: () => __vitePreload(() => import("./TopicReviewView-BVxjAOIU.js"), true ? __vite__mapDeps([31,32]) : void 0, import.meta.url), meta: { title: "辩题审核", perm: "topic:read" } },
+      { path: "audit", name: "admin-audit", component: () => __vitePreload(() => import("./AuditView-C8VnzXb3.js"), true ? __vite__mapDeps([33,3,2,34]) : void 0, import.meta.url), meta: { title: "处理记录", perm: "audit:read" } },
+      { path: "admins", name: "admin-admins", component: () => __vitePreload(() => import("./AdminsView-pZ-GxoPP.js"), true ? __vite__mapDeps([35,36]) : void 0, import.meta.url), meta: { title: "管理员管理", perm: "admin:manage" } },
       // 参数管理（第一批 10 项）：与管理员管理同一档权限 —— 参数影响钱与功能开关，只给超管
-      { path: "config", name: "admin-config", component: () => __vitePreload(() => import("./ConfigView-Djnnnlsc.js"), true ? __vite__mapDeps([37,38]) : void 0, import.meta.url), meta: { title: "参数管理", perm: "admin:manage" } },
+      { path: "config", name: "admin-config", component: () => __vitePreload(() => import("./ConfigView-B3YQQNBQ.js"), true ? __vite__mapDeps([37,38]) : void 0, import.meta.url), meta: { title: "参数管理", perm: "admin:manage" } },
       // 屏蔽词（W3）：审核员就能改（content:moderate），改完立即重建内存词表，不用重启
-      { path: "words", name: "admin-words", component: () => __vitePreload(() => import("./WordsView-BnBlEPn3.js"), true ? __vite__mapDeps([39,14,40]) : void 0, import.meta.url), meta: { title: "屏蔽词", perm: "content:moderate" } },
-      { path: "settings", name: "admin-settings", component: () => __vitePreload(() => import("./SettingsView-CxpOJSA4.js"), true ? __vite__mapDeps([41,42]) : void 0, import.meta.url), meta: { title: "设置" } }
+      { path: "words", name: "admin-words", component: () => __vitePreload(() => import("./WordsView-B6fVd_wf.js"), true ? __vite__mapDeps([39,14,40]) : void 0, import.meta.url), meta: { title: "屏蔽词", perm: "content:moderate" } },
+      { path: "settings", name: "admin-settings", component: () => __vitePreload(() => import("./SettingsView-Dighek8b.js"), true ? __vite__mapDeps([41,42]) : void 0, import.meta.url), meta: { title: "设置" } }
     ]
   },
   // 兜底：未知路径回 /me（同样不能回落到旧页，否则等于把人赶走）
