@@ -54,3 +54,9 @@ web/.review-mock/
 /backups/
 /data/
 /logs/
+
+# Â¼ÆÁÔ­Æ¬²»½ø²Ö¿â
+media/raw/
+media/audio/
+media/out/
+
