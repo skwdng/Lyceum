@@ -788,9 +788,20 @@ function insertCard(c) {
 const flawReady = computed(() => {
   const o = debate.flawOffer;
   if (!o) return false;
-  const t = (debate.turnsView || []).find((x) => Number(x.step) === Number(o.step));
+  const t = (debate.turnsAll || []).find((x) => Number(x.step) === Number(o.step));
   if (!t) return false;          // 那句话还没到
   return !t.typing;              // 打完才让抓
+});
+
+// 漏洞提示也等那句话打完再 toast，避免“还没开口就说有漏洞”
+const flawToastKey = ref('');
+watch(flawReady, (ok) => {
+  const o = debate.flawOffer;
+  if (!ok || !o) return;
+  const k = o.step + '|' + o.seat;
+  if (flawToastKey.value === k) return;
+  flawToastKey.value = k;
+  toast('对方这轮发言埋了一处漏洞，指出来');
 });
 
 /** 漏洞针对的那一句（席位 + 环节） */

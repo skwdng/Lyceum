@@ -1,0 +1,213 @@
+{
+  "generatedAt": "2026-12-05T11:02:47.211Z",
+  "mode": "self-test",
+  "base": "http://127.0.0.1:54173",
+  "matchId": "m-mock",
+  "ended": false,
+  "timedOut": false,
+  "match": {
+    "id": "m-mock",
+    "status": "RUNNING",
+    "step": 7
+  },
+  "observations": [
+    {
+      "idx": 1,
+      "observedAt": 1796468524484,
+      "observedIso": "2026-12-05T11:02:04.484Z",
+      "step": 2,
+      "seat": "B1",
+      "seg": "立论",
+      "inputType": "ai",
+      "status": "OK",
+      "aiReason": "ok",
+      "content": "我方认为应当保留这项制度，因为它把标准摊开在明面上。",
+      "createdAt": "2026-12-05T11:02:04.394Z",
+      "kind": "ai",
+      "isFallback": false
+    },
+    {
+      "idx": 2,
+      "observedAt": 1796468530681,
+      "observedIso": "2026-12-05T11:02:10.681Z",
+      "step": 3,
+      "seat": "A1",
+      "seg": "质询·问",
+      "inputType": "kb",
+      "status": "OK",
+      "aiReason": null,
+      "content": "我方回应：成本高不等于不该做，问题在分摊机制。",
+      "createdAt": "2026-12-05T11:02:10.594Z",
+      "kind": "human",
+      "isFallback": false
+    },
+    {
+      "idx": 3,
+      "observedAt": 1796468530992,
+      "observedIso": "2026-12-05T11:02:10.992Z",
+      "step": 4,
+      "seat": "B1",
+      "seg": "质询·答",
+      "inputType": "ai",
+      "status": "OK",
+      "aiReason": "ok",
+      "content": "我方认为对方混淆了成本与收益，因为分母是全体学生。",
+      "createdAt": "2026-12-05T11:02:10.794Z",
+      "kind": "ai",
+      "isFallback": false
+    },
+    {
+      "idx": 4,
+      "observedAt": 1796468538119,
+      "observedIso": "2026-12-05T11:02:18.119Z",
+      "step": 5,
+      "seat": "B1",
+      "seg": "驳立论",
+      "inputType": "ai",
+      "status": "OK",
+      "aiReason": "ok",
+      "content": "我方补充：公开口径之后申诉量下降而均分没变。",
+      "createdAt": "2026-12-05T11:02:17.894Z",
+      "kind": "ai",
+      "isFallback": false
+    },
+    {
+      "idx": 5,
+      "observedAt": 1796468545541,
+      "observedIso": "2026-12-05T11:02:25.541Z",
+      "step": 6,
+      "seat": "B1",
+      "seg": "自由辩",
+      "inputType": "ai",
+      "status": "OK",
+      "aiReason": "ok",
+      "content": "我方认为替代方案还没跑通，先砸旧工具只会各显神通。",
+      "createdAt": "2026-12-05T11:02:25.294Z",
+      "kind": "ai",
+      "isFallback": false
+    },
+    {
+      "idx": 6,
+      "observedAt": 1796468566595,
+      "observedIso": "2026-12-05T11:02:46.595Z",
+      "step": 7,
+      "seat": "B1",
+      "seg": "质询·问",
+      "inputType": "timeout",
+      "status": "TEMPLATE",
+      "aiReason": null,
+      "content": "（对方暂未回应，我方先按现有论据推进：请对方把口径落到可核查的执行标准上。）",
+      "createdAt": "2026-12-05T11:02:46.294Z",
+      "kind": "fallback",
+      "isFallback": true
+    },
+    {
+      "idx": 7,
+      "observedAt": 1796468567211,
+      "observedIso": "2026-12-05T11:02:47.211Z",
+      "step": 7,
+      "seat": "B1",
+      "seg": "质询·问",
+      "inputType": "ai",
+      "status": "OK",
+      "aiReason": "ok",
+      "content": "我方认为对方没有给出可核查口径，因为三条论据都停在原则层面。",
+      "createdAt": "2026-12-05T11:02:46.954Z",
+      "kind": "ai",
+      "isFallback": false
+    }
+  ],
+  "analysis": {
+    "window": {
+      "minMs": 6000,
+      "maxMs": 8000
+    },
+    "aiTurns": 6,
+    "gaps": [
+      {
+        "from": "turn#1(step 2 ai)",
+        "to": "turn#3(step 4 ai)",
+        "ms": 6508,
+        "stepFrom": 2,
+        "stepTo": 4
+      },
+      {
+        "from": "turn#3(step 4 ai)",
+        "to": "turn#4(step 5 ai)",
+        "ms": 7127,
+        "stepFrom": 4,
+        "stepTo": 5
+      },
+      {
+        "from": "turn#4(step 5 ai)",
+        "to": "turn#5(step 6 ai)",
+        "ms": 7422,
+        "stepFrom": 5,
+        "stepTo": 6
+      },
+      {
+        "from": "turn#5(step 6 ai)",
+        "to": "turn#6(step 7 fallback)",
+        "ms": 21054,
+        "stepFrom": 6,
+        "stepTo": 7
+      },
+      {
+        "from": "turn#6(step 7 fallback)",
+        "to": "turn#7(step 7 ai)",
+        "ms": 616,
+        "stepFrom": 7,
+        "stepTo": 7
+      }
+    ],
+    "gapStats": {
+      "count": 5,
+      "inWindow": 3,
+      "fast": 1,
+      "slow": 1,
+      "noGap": 1,
+      "minMs": 616,
+      "maxMs": 21054,
+      "avgMs": 8545
+    },
+    "dupSteps": [
+      {
+        "step": 7,
+        "rows": [
+          {
+            "idx": 6,
+            "seat": "B1",
+            "kind": "fallback",
+            "isFallback": true,
+            "head": "（对方暂未回应，我方先按现有论据推进：请对方把口径落到可核查的执行标准上。）"
+          },
+          {
+            "idx": 7,
+            "seat": "B1",
+            "kind": "ai",
+            "isFallback": false,
+            "head": "我方认为对方没有给出可核查口径，因为三条论据都停在原则层面。"
+          }
+        ],
+        "sameSeat": true,
+        "hasFallbackAndReal": true
+      }
+    ],
+    "fallbackCount": 1,
+    "fallbackTurns": [
+      {
+        "idx": 6,
+        "step": 7,
+        "seat": "B1",
+        "head": "（对方暂未回应，我方先按现有论据推进：请对方把口径落到可核查的执行标准上。）"
+      }
+    ],
+    "problems": [
+      "有 1 对相邻 AI 发言间隔 < 1.5s（疑似双气泡/兜底撞真实回复）",
+      "1 个回合同时存在「兜底」和「真实回复」",
+      "1 对间隔短于 6000ms",
+      "1 对间隔长于 8000ms"
+    ],
+    "verdict": "FAIL"
+  }
+}

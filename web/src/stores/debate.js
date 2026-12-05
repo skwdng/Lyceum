@@ -242,7 +242,7 @@ export const useDebateStore = defineStore('debate', {
       );
     },
 
-    turnsView: (s) => {
+    turnsAll: (s) => {
       // 先按 step|seat 去重（保留最后一条）：服务端万一出现重复行，
       // v-for 的 :key 撞车会让 Vue 复用 DOM，气泡里就会把同一段话叠很多遍
       const seen = new Set();
@@ -312,12 +312,27 @@ export const useDebateStore = defineStore('debate', {
           shown: typing ? Math.min(s.shown[key] || 0, text.length) : text.length
         };
       });
+      return rows;
+    },
+
+    /** 屏幕上真正渲染的行：只露出第一条待打的，后面的排队 */
+    turnsView() {
+      const rows = this.turnsAll;
+      const streaming = Object.keys(this.streaming || {}).length > 0;
+      const hiddenByPreview = new Set(
+        Object.keys(this.streaming || {})
+          .filter((seat) => this.streamDone && this.streamDone[seat])
+          .map((seat) => {
+            const last = rows.filter((x) => x.seat === seat).pop();
+            return last ? last.key : '';
+          })
+          .filter(Boolean)
+      );
       let firstPending = -1;
       rows.forEach((r, i) => { if (r.typing && firstPending < 0) firstPending = i; });
-      const list = streaming
+      return streaming
         ? rows.filter((r) => !hiddenByPreview.has(r.key))
         : rows.filter((r, i) => !(r.typing && firstPending >= 0 && i > firstPending));
-      return list;
     }
   },
 
@@ -665,7 +680,7 @@ export const useDebateStore = defineStore('debate', {
             const d = JSON.parse(e.data);
             if (d.type === 'flaw') {
               this.flawOffer = { step: d.step, seat: d.seat || '', options: d.options || [] };
-              toast('对方这轮发言埋了一处漏洞，指出来');
+              // 不在这里 toast：等那句话真正打完，由页面判断 flawReady 后再提示
               return;
             }
             // 正式发言到了：这里**只记下"这个席位是流式显示过的"**，
@@ -953,9 +968,9 @@ export const useDebateStore = defineStore('debate', {
       }
     },
 
-    /** 有没有正在逐字输出的条目 */
+    /** 有没有正在逐字输出的条目（包括排队还没露出来的） */
     hasTyping() {
-      return (this.turnsView || []).some((t) => t.typing);
+      return (this.turnsAll || []).some((t) => t.typing);
     },
 
     /**
@@ -998,13 +1013,15 @@ export const useDebateStore = defineStore('debate', {
      * 自然打完时设置的 typeGapUntil。这里统一补上，保证补全后仍有停顿。
      */
     revealTyping() {
+      // 只补全「当前屏幕上正在打的那一条」；排队中的下一条留着，
+      // 等 3 秒呼吸后自己出现。否则会把后面几条一起摊开，节奏全乱。
       const typing = (this.turnsView || []).filter((t) => t.typing);
       if (!typing.length) return false;
       const shown = { ...this.shown };
       typing.forEach((t) => { shown[t.key] = t.text.length; });
       this.shown = shown;
       typing.forEach((t) => this.markTyped(t.key));
-      this.typeGapUntil = Date.now() + 1200 + Math.round(Math.random() * 800);
+      this.typeGapUntil = Date.now() + 3000;
       return true;
     },
 

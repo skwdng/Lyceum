@@ -1,0 +1,167 @@
+{
+  "generatedAt": "2026-12-05T11:05:02.880Z",
+  "mode": "live",
+  "base": "http://127.0.0.1:18081",
+  "matchId": "m71eec61f6c",
+  "account": "probemxab1q3r51fl",
+  "seat": "A1",
+  "matchMode": "SPRINT",
+  "topic": "t4",
+  "elapsedMs": 57457,
+  "ended": false,
+  "timedOut": false,
+  "match": {
+    "id": "m71eec61f6c",
+    "user_id": "probemxab1q3r51fl",
+    "topic_id": "t4",
+    "topic_title": "高校是否应当取消期末考试",
+    "mode": "SPRINT",
+    "my_seats": "A1",
+    "step": 4,
+    "status": "RUNNING",
+    "deadline_at": "2026-12-05T11:05:03.616+00:00",
+    "started_at": "2026-12-05T11:04:05.413+00:00",
+    "finished_at": null,
+    "total_score": null,
+    "last_active_at": 1796468702816,
+    "turn_sec": 0,
+    "pace": "normal",
+    "extend_count": 0,
+    "warned": false,
+    "difficulty": "pro",
+    "phase": "STEP",
+    "buzz_seat": null,
+    "kind": "solo",
+    "query_rounds": 2,
+    "free_rounds": 5,
+    "token_base": 0,
+    "bill_tokens": 0,
+    "own_key": false,
+    "tier": "PRO",
+    "payer_user_id": "probemxab1q3r51fl",
+    "skipped_step": -1,
+    "last_skip_at": 0
+  },
+  "observations": [
+    {
+      "idx": 1,
+      "observedAt": 1796468645868,
+      "observedIso": "2026-12-05T11:04:05.868Z",
+      "step": 1,
+      "seat": "A1",
+      "seg": "立论",
+      "inputType": "kb",
+      "status": "OK",
+      "aiReason": null,
+      "content": "我方认为不应当一刀切取消，因为替代方案还没跑通，先把旧工具砸掉只会让执行层自己找土办法。",
+      "createdAt": "2026-12-05T11:04:05.445+00:00",
+      "kind": "human",
+      "isFallback": false
+    },
+    {
+      "idx": 2,
+      "observedAt": 1796468664901,
+      "observedIso": "2026-12-05T11:04:24.901Z",
+      "step": 2,
+      "seat": "B1",
+      "seg": "立论",
+      "inputType": "timeout",
+      "status": "TEMPLATE",
+      "aiReason": null,
+      "content": "（对方暂未回应，我方先按现有论据推进：请对方把口径落到可核查的执行标准上。）",
+      "createdAt": "2026-12-05T11:04:24.559+00:00",
+      "kind": "fallback",
+      "isFallback": true
+    },
+    {
+      "idx": 3,
+      "observedAt": 1796468683858,
+      "observedIso": "2026-12-05T11:04:43.858Z",
+      "step": 3,
+      "seat": "A2",
+      "seg": "驳立论",
+      "inputType": "timeout",
+      "status": "TEMPLATE",
+      "aiReason": null,
+      "content": "（对方暂未回应，我方先按现有论据推进：请对方把口径落到可核查的执行标准上。）",
+      "createdAt": "2026-12-05T11:04:43.702+00:00",
+      "kind": "fallback",
+      "isFallback": true
+    },
+    {
+      "idx": 4,
+      "observedAt": 1796468702879,
+      "observedIso": "2026-12-05T11:05:02.879Z",
+      "step": 4,
+      "seat": "B2",
+      "seg": "驳立论",
+      "inputType": "timeout",
+      "status": "TEMPLATE",
+      "aiReason": null,
+      "content": "（对方暂未回应，我方先按现有论据推进：请对方把口径落到可核查的执行标准上。）",
+      "createdAt": "2026-12-05T11:05:02.815+00:00",
+      "kind": "fallback",
+      "isFallback": true
+    }
+  ],
+  "analysis": {
+    "window": {
+      "minMs": 6000,
+      "maxMs": 8000
+    },
+    "aiTurns": 3,
+    "gaps": [
+      {
+        "from": "turn#2(step 2 fallback)",
+        "to": "turn#3(step 3 fallback)",
+        "ms": 18957,
+        "stepFrom": 2,
+        "stepTo": 3
+      },
+      {
+        "from": "turn#3(step 3 fallback)",
+        "to": "turn#4(step 4 fallback)",
+        "ms": 19021,
+        "stepFrom": 3,
+        "stepTo": 4
+      }
+    ],
+    "gapStats": {
+      "count": 2,
+      "inWindow": 0,
+      "fast": 0,
+      "slow": 2,
+      "noGap": 0,
+      "minMs": 18957,
+      "maxMs": 19021,
+      "avgMs": 18989
+    },
+    "dupSteps": [],
+    "fallbackCount": 3,
+    "fallbackTurns": [
+      {
+        "idx": 2,
+        "step": 2,
+        "seat": "B1",
+        "head": "（对方暂未回应，我方先按现有论据推进：请对方把口径落到可核查的执行标准上。）"
+      },
+      {
+        "idx": 3,
+        "step": 3,
+        "seat": "A2",
+        "head": "（对方暂未回应，我方先按现有论据推进：请对方把口径落到可核查的执行标准上。）"
+      },
+      {
+        "idx": 4,
+        "step": 4,
+        "seat": "B2",
+        "head": "（对方暂未回应，我方先按现有论据推进：请对方把口径落到可核查的执行标准上。）"
+      }
+    ],
+    "problems": [
+      "2 对间隔长于 8000ms"
+    ],
+    "verdict": "FAIL"
+  },
+  "node": "v24.22.1"
+}
