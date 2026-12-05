@@ -58,7 +58,7 @@ function validate() {
   if (isReg.value) {
     const ph = phone.value.trim();
     if (!ph) return '请输入手机号';
-    if (!/^1[3-9]\d{9}$/.test(ph)) return '手机号格式不对（11 位，1 开头）';
+    if (!/^1\d{10}$/.test(ph)) return '手机号格式不对（11 位数字，1 开头）';
   }
   return '';
 }

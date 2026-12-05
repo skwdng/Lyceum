@@ -33,12 +33,13 @@ public class AuthService {
     private static final Pattern ACCOUNT = Pattern.compile("^[A-Za-z0-9_]{3,32}$");
 
     /**
-     * 手机号规则（2026-11-28 起注册必填）：中国大陆 11 位，1 开头、第二位 3-9。
+     * 手机号规则（2026-11-28 起注册必填）：11 位数字、1 开头。
+     * 本期不做短信验证，测试号也可注册，因此不再限制第二位 3-9。
      *
      * <p>先 trim 再匹配；中间有空格（"138 0000 1111"）会匹配失败，直接判非法 ——
      * 本期不做"贴心"的空格清理，避免把用户的输入悄悄改成另一个号码。
      */
-    private static final Pattern PHONE = Pattern.compile("^1[3-9]\\d{9}$");
+    private static final Pattern PHONE = Pattern.compile("^1\\d{10}$");
 
     private static final int NAME_MAX = 64;
 
