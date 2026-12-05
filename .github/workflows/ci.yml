@@ -124,8 +124,7 @@ jobs:
           set -e
           JAR=server/target/siyige-backend-0.1.0.jar
           test -f "$JAR" || { echo "没打出 jar：$JAR"; exit 1; }
-          java -jar "$JAR" --server.port=18080 \
-            --siyige.redis.enabled=false --siyige.llm.speech-enabled=false > /tmp/app.log 2>&1 &
+          java -jar "$JAR" --server.port=18080 --spring.profiles.active=smoke > /tmp/app.log 2>&1 &
           APP_PID=$!
           ok=0
           for i in $(seq 1 60); do

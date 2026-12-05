@@ -1,0 +1,36 @@
+# 冒烟/本地演示用 profile：纯 H2 内存库，不依赖 MySQL / Redis。
+# CI 的 smoke job 用它起服务；生产仍用 --spring.profiles.active=mysql。
+spring:
+  datasource:
+    url: jdbc:h2:mem:siyige-smoke;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+    hikari:
+      connection-init-sql: "SELECT 1"
+  sql:
+    init:
+      mode: always
+      schema-locations: >-
+        classpath:schema.sql,
+        classpath:schema-community.sql,
+        classpath:schema-tag.sql,
+        classpath:schema-video.sql,
+        classpath:schema-auth.sql,
+        classpath:schema-admin.sql,
+        classpath:schema-security.sql,
+        classpath:schema-pay.sql,
+        classpath:schema-userllm.sql,
+        classpath:schema-notify.sql,
+        classpath:schema-ai.sql,
+        classpath:schema-social.sql,
+        classpath:schema-analytics.sql,
+        classpath:schema-alert.sql,
+        classpath:schema-config.sql,
+        classpath:schema-word.sql
+
+siyige:
+  redis:
+    enabled: false
+  llm:
+    speech-enabled: false
