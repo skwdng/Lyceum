@@ -20,6 +20,11 @@ const debate = useDebateStore();
 const auth = useAuthStore();
 
 const r = computed(() => (debate.review && debate.review.score) || null);
+const total = computed(() => {
+  const v = debate.review;
+  if (v && v.finalTotal != null) return v.finalTotal;
+  return r.value && r.value.total != null ? r.value.total : null;
+});
 const seatScores = computed(() => (debate.review && debate.review.seatScores) || {});
 const seatKeys = computed(() => Object.keys(seatScores.value));
 const match = computed(() => debate.match || {});
@@ -262,10 +267,7 @@ function cpCut(s, n) {
 const draft = computed(() => {
   const t = String(match.value.topic_title || '这场辩论');
   const seats = String(match.value.my_seats || '');
-  const total = (debate.review && debate.review.finalTotal != null)
-  ? debate.review.finalTotal
-  : (r.value && r.value.total != null ? r.value.total : null);
-  const scoreText = total == null ? '待出分' : total + ' 分';
+  const scoreText = total.value == null ? '待出分' : total.value + ' 分';
   // 标题：发帖弹窗的输入框是 maxlength=40（后端口径 120，但 UI 一直是 40），
   // 所以整体兜到 40 字 —— 辩题太长时先截辩题，分数后缀尽力保留（正文里始终有完整信息）
   const short = cpLen(t) > 24 ? cpCut(t, 24) + '…' : t;
