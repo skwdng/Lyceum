@@ -72,6 +72,13 @@ class AuthServiceTest {
     }
 
     @Test
+    void 注册_1开头11位测试号也可通过() {
+        when(repo.findByAccount("zhang2")).thenReturn(null);
+        service.register(reg("zhang2", "abc12345", "12212231334"));
+        verify(repo).insert(eq("zhang2"), eq("zhang2"), anyString(), eq("12212231334"));
+    }
+
+    @Test
     void 注册_重复账号返回ACCOUNT_TAKEN() {
         when(repo.findByAccount("zhang")).thenReturn(user("zhang", "$argon2id$", 1));
 
@@ -138,7 +145,6 @@ class AuthServiceTest {
                 "138000011112",      // 12 位
                 "1380000111a",       // 带字母
                 "138 0000 1111",     // 带空格（trim 不去中间空格）
-                "12800001111",       // 12 开头（第二位必须是 3-9）
                 "23800001111",       // 不是 1 开头
                 "+8613800001111",    // 带国际区号
         };
