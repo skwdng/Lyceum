@@ -42,3 +42,8 @@ spring:
         classpath:schema-alert.sql,
         classpath:schema-config.sql,
         classpath:schema-word.sql
+# CI 没有 Redis：测试统一走内存实现，避免把环境依赖变成测试失败
+siyige:
+  redis:
+    enabled: false
+
