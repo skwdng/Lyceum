@@ -1316,7 +1316,7 @@ const verdictOf = (t) => (t.typing ? '' : '');
 
     <!-- 结束发言确认：默认提醒，可勾选不再提醒 -->
     <div v-if="endConfirmOpen" class="check-mask" @click.self="endConfirmOpen = false">
-      <div class="check-card" role="dialog" aria-modal="true" aria-label="结束发言确认">
+      <div class="check-panel" role="dialog" aria-modal="true" aria-label="结束发言确认">
         <div class="row" style="justify-content: space-between">
           <b style="font-size: 14px">结束这次发言？</b>
           <button class="btn sm ghost" type="button" @click="endConfirmOpen = false">✕</button>
