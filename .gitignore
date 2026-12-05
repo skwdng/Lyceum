@@ -60,3 +60,7 @@ media/raw/
 media/audio/
 media/out/
 
+
+# 视频脚本依赖不进仓库
+scripts/video/**/node_modules/
+
