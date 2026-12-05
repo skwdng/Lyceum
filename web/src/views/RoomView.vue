@@ -37,6 +37,14 @@ const HOST_SEATS = [
 const pollTimer = ref(null);
 const listTimer = ref(null);
 const startConfirmOpen = ref(false);
+
+/** 后端返回的 viewer 是请求 token 对应的用户；和页面 auth.user 不一致说明串号，直接重载 */
+function viewerMatches(d) {
+  if (!d || !d.viewer || !auth.user) return true;
+  if (String(d.viewer) === String(auth.user.id)) return true;
+  location.reload();
+  return false;
+}
 const invite = ref({ open: false, loading: false, friends: [], sent: {}, error: '' });
 
 /* ==================== 加入房间：先进房，再在房间内换座 ====================
@@ -144,6 +152,7 @@ function startPoll() {
     if (!roomCode.value || !auth.user) return;
     try {
       const d = await roomApi.detail(roomCode.value);
+      if (!viewerMatches(d)) return;
       room.value = d;
       // 房主开局 / 别人把所有位置占满开局 → 直接进对局
       // 只在「本会话刚点过开始」时自动跳：否则进房间页会一直把我弹进对局，
@@ -224,6 +233,7 @@ async function doJoin(code) {
   joining.value = true;
   try {
     const d = await roomApi.join(c);
+    if (!viewerMatches(d)) return;
     room.value = d;
     roomCode.value = c;
     mySeat.value = (d && d.mySeat) || '';

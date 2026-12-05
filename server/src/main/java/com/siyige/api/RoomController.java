@@ -59,7 +59,10 @@ public class RoomController {
     /** 看别人的房间可以（公开房），但要登录。 */
     @GetMapping("/{code}")
     public Map<String, Object> detail(@PathVariable String code) {
-        return rooms.detail(code, UserContext.requireId());
+        String uid = UserContext.requireId();
+        Map<String, Object> out = rooms.detail(code, uid);
+        out.put("viewer", uid);       // 页面用它校验「当前 token 和 auth.user 是否同一个人」
+        return out;
     }
 
     /**
