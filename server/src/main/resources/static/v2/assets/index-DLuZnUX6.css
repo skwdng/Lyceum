@@ -1314,62 +1314,81 @@ code[data-v-10edeaa1] { font-family: Consolas, monospace; font-size: 11px; backg
 }
 
 /* 加入卡片的小提示 */
-.join-tip[data-v-d5f887a7] { margin-top: 8px; font-size: 11.5px; color: var(--muted); line-height: 1.6;
+.join-tip[data-v-0ec9ae3f] { margin-top: 8px; font-size: 11.5px; color: var(--muted); line-height: 1.6;
 }
 
 /* ==================== 房间内座位图（可换座） ====================
  * 自己的位置：高亮 + 标「你」；空位：虚线可点；别人的位置：禁用灰掉。
  * 基础 .strip/.sp 样式来自 debate.css，这里只补交互态。 */
-.seatmap[data-v-d5f887a7] { flex-wrap: wrap; overflow: visible;
+.seatmap[data-v-0ec9ae3f] {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 6px;
+  overflow: visible;
 }
-.seatmap .sp[data-v-d5f887a7] {
+.seatmap .sp[data-v-0ec9ae3f] {
+  min-width: 0;
   font: inherit;
   color: var(--text);
   cursor: pointer;
   text-align: left;
   border-style: dashed;
 }
-.seatmap .sp.free[data-v-d5f887a7]:hover {
+.seatmap .sp .nm[data-v-0ec9ae3f],
+.seatmap .sp .rl[data-v-0ec9ae3f] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.seatmap .sp.free[data-v-0ec9ae3f]:hover {
   border-color: var(--accent);
   background: var(--accent-weak);
 }
-.seatmap .sp.me[data-v-d5f887a7] {
+.seatmap .sp.me[data-v-0ec9ae3f] {
   border-style: solid;
   border-color: var(--accent);
   background: var(--accent-weak);
   box-shadow: 0 0 0 1px var(--accent) inset;
   cursor: default;
 }
-.seatmap .sp.taken[data-v-d5f887a7],
-.seatmap .sp[data-v-d5f887a7]:disabled {
+.seatmap .sp.taken[data-v-0ec9ae3f],
+.seatmap .sp[data-v-0ec9ae3f]:disabled {
   cursor: not-allowed;
   opacity: 0.78;
 }
 
 /* 分享弹层 */
-.sh-box[data-v-d5f887a7] {
+.sh-box[data-v-0ec9ae3f] {
   background: var(--panel); border-radius: 16px; padding: 18px;
   width: min(520px, 100%); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2);
 }
-.sh-row[data-v-d5f887a7] {
+.sh-row[data-v-0ec9ae3f] {
   display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
   border: 1px solid var(--line); border-radius: 12px;
   padding: 8px 10px; margin-bottom: 8px;
 }
-.sh-k[data-v-d5f887a7] { flex: 0 0 64px; font-size: 12px; color: var(--muted);
+.sh-k[data-v-0ec9ae3f] { flex: 0 0 64px; font-size: 12px; color: var(--muted);
 }
-.sh-v[data-v-d5f887a7] {
+.sh-v[data-v-0ec9ae3f] {
   flex: 1; min-width: 0; font-size: 12.5px; color: var(--text);
   word-break: break-all;
 }
-.sh-err[data-v-d5f887a7] { font-size: 11.5px; color: var(--warn); margin-top: 4px;
+.sh-err[data-v-0ec9ae3f] { font-size: 11.5px; color: var(--warn); margin-top: 4px;
 }
-.sh-tip[data-v-d5f887a7] { font-size: 11.5px; color: var(--muted); margin-top: 10px;
+.sh-tip[data-v-0ec9ae3f] { font-size: 11.5px; color: var(--muted); margin-top: 10px;
+}
+@media (max-width: 1100px) {
+.seatmap[data-v-0ec9ae3f] { grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+}
+@media (max-width: 620px) {
+.seatmap[data-v-0ec9ae3f] { grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 }
 @media (max-width: 860px) {
-.sh-row .btn[data-v-d5f887a7] { min-height: 44px;
+.sh-row .btn[data-v-0ec9ae3f] { min-height: 44px;
 }
-.seatmap .sp[data-v-d5f887a7] { min-height: 44px;
+.seatmap .sp[data-v-0ec9ae3f] { min-height: 44px;
 }
 }
 

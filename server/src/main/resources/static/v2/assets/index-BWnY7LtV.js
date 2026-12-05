@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./AdminLayout-Y5Ury6QZ.js","./alert-D3l7ATcJ.js","./postDrawer-lnjogQYF.js","./userPop-BuDukVVK.js","./ModerationBar-BzDW-OPW.js","./ModerationBar-V0nw-A5Y.css","./AdminLayout-C5pRuABb.css","./ChangePasswordView-BnKi3Wij.js","./ChangePasswordView-pt4N0wj3.css","./DashboardView-C8pT0VEI.js","./LineChart-cnjfzPs_.js","./LineChart-BinCyN57.css","./DashboardView-Cjn0bx9O.css","./AnalyticsView-Bzs4EFLm.js","./exportFile-Bzo4cANk.js","./AnalyticsView-B9DMcokn.css","./ReportsView-CFremYYC.js","./ReportsView-DmrvUC01.css","./UsersView-1i5an2wO.js","./BatchActions-BSTgmTsm.js","./BatchActions-DGPuvbYY.css","./ContentPostsView-C9nOSmVm.js","./ContentPostsView-CcgzItfj.css","./ContentCommentsView-oCyfuP4p.js","./ContentCommentsView-CYHRwmcW.css","./TagsView-BbW_rrZn.js","./TagsView-Cl52_Na6.css","./AlertsView-CH4oxXSu.js","./AlertsView-cnSsL2K_.css","./VideoAuditView-DtYeikfv.js","./VideoAuditView-GsF68b1j.css","./TopicReviewView-D8NtulcS.js","./TopicReviewView-Bl3ZItHQ.css","./AuditView-Dzt1bQgU.js","./AuditView-B40lvPYA.css","./AdminsView-BAylSX-Y.js","./AdminsView-C-jswO-_.css","./ConfigView-RdMcHaJ7.js","./ConfigView-Gv3seAUY.css","./WordsView-CbW3okHo.js","./WordsView-B2vPOHr6.css","./SettingsView-dVCdPfAe.js","./SettingsView-B-UJ8Tc-.css"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./AdminLayout-B_2V9V_q.js","./alert-pspLKWa3.js","./postDrawer-yBr9OcO1.js","./userPop-qDGfZJnP.js","./ModerationBar-BseBKjmU.js","./ModerationBar-V0nw-A5Y.css","./AdminLayout-C5pRuABb.css","./ChangePasswordView-9seXc5n7.js","./ChangePasswordView-pt4N0wj3.css","./DashboardView-DblPRvbG.js","./LineChart-CpbiGe99.js","./LineChart-BinCyN57.css","./DashboardView-Cjn0bx9O.css","./AnalyticsView-DCj64KE7.js","./exportFile-CLzmie3M.js","./AnalyticsView-B9DMcokn.css","./ReportsView-CZ2jQ-JN.js","./ReportsView-DmrvUC01.css","./UsersView-oY7bA140.js","./BatchActions-BgXLWMOI.js","./BatchActions-DGPuvbYY.css","./ContentPostsView-zEH1BilI.js","./ContentPostsView-CcgzItfj.css","./ContentCommentsView-BM3M_PHk.js","./ContentCommentsView-CYHRwmcW.css","./TagsView-DapXGHpW.js","./TagsView-Cl52_Na6.css","./AlertsView-VfvvL3oT.js","./AlertsView-cnSsL2K_.css","./VideoAuditView-CKhwIwwD.js","./VideoAuditView-GsF68b1j.css","./TopicReviewView-VOM0ScUt.js","./TopicReviewView-Bl3ZItHQ.css","./AuditView-CMXDv0gc.js","./AuditView-B40lvPYA.css","./AdminsView-D-SQNBHW.js","./AdminsView-C-jswO-_.css","./ConfigView-CGUbFaYC.js","./ConfigView-Gv3seAUY.css","./WordsView-D6_y0njZ.js","./WordsView-B2vPOHr6.css","./SettingsView-nUdexSq8.js","./SettingsView-B-UJ8Tc-.css"])))=>i.map(i=>d[i]);
 (function polyfill() {
   const relList = document.createElement("link").relList;
   if (relList && relList.supports && relList.supports("modulepreload")) {
@@ -14651,7 +14651,7 @@ const _hoisted_64$4 = {
   class: "panel",
   style: { "width": "min(560px, 100%)" }
 };
-const _hoisted_65$3 = {
+const _hoisted_65$4 = {
   class: "row",
   style: { "gap": "10px", "margin-bottom": "6px" }
 };
@@ -15127,7 +15127,7 @@ const _sfc_main$e = {
           onClick: _cache[16] || (_cache[16] = withModifiers(($event) => audit.value = null, ["self"]))
         }, [
           createBaseVNode("div", _hoisted_64$4, [
-            createBaseVNode("div", _hoisted_65$3, [
+            createBaseVNode("div", _hoisted_65$4, [
               createBaseVNode("span", _hoisted_66$3, toDisplayString(audit.value.loading ? "⏳" : audit.value.result === "REJECT" ? "⛔" : "✏️"), 1),
               createBaseVNode("h2", {
                 style: normalizeStyle({ margin: 0, color: audit.value.loading ? "var(--muted)" : audit.value.result === "REJECT" ? "var(--danger)" : "var(--warn)" })
@@ -15519,7 +15519,7 @@ const _hoisted_64$3 = {
   key: 4,
   class: "segs"
 };
-const _hoisted_65$2 = { class: "segs-hd" };
+const _hoisted_65$3 = { class: "segs-hd" };
 const _hoisted_66$2 = { class: "seg-no" };
 const _hoisted_67$1 = { class: "seg-tx" };
 const _hoisted_68$1 = ["onClick"];
@@ -16582,7 +16582,7 @@ const _sfc_main$c = {
                 }, "📋 材料")) : createCommentVNode("", true)
               ]),
               segments.value.length ? (openBlock(), createElementBlock("div", _hoisted_64$3, [
-                createBaseVNode("div", _hoisted_65$2, [
+                createBaseVNode("div", _hoisted_65$3, [
                   createBaseVNode("b", null, "本次发言 " + toDisplayString(segments.value.length) + " 段", 1),
                   createBaseVNode("span", null, toDisplayString(segJoinedLen.value) + " 字 · 结束后一起发给对方", 1)
                 ]),
@@ -17696,7 +17696,7 @@ const _hoisted_64$2 = {
   class: "card",
   style: { "margin-top": "14px", "border-color": "var(--line)", "background": "var(--panel-3)" }
 };
-const _hoisted_65$1 = {
+const _hoisted_65$2 = {
   class: "row",
   style: { "justify-content": "space-between", "align-items": "center" }
 };
@@ -18210,7 +18210,7 @@ const _sfc_main$9 = {
               createBaseVNode("div", _hoisted_63$2, toDisplayString(r.value.improve), 1)
             ]),
             createBaseVNode("div", _hoisted_64$2, [
-              createBaseVNode("div", _hoisted_65$1, [
+              createBaseVNode("div", _hoisted_65$2, [
                 _cache[25] || (_cache[25] = createBaseVNode("div", null, [
                   createBaseVNode("b", { style: { "font-size": "13.5px" } }, "AI 评审团"),
                   createBaseVNode("span", { style: { "font-size": "11.5px", "color": "var(--muted)", "margin-left": "8px" } }, "4 位裁判独立打分 · 取平均")
@@ -18427,54 +18427,58 @@ const _hoisted_39$3 = {
 };
 const _hoisted_40$3 = {
   key: 1,
-  class: "tag g"
+  class: "tag"
 };
 const _hoisted_41$3 = {
   key: 2,
+  class: "tag g"
+};
+const _hoisted_42$2 = {
+  key: 3,
   class: "tag"
 };
-const _hoisted_42$2 = { class: "iv-box" };
-const _hoisted_43$2 = { class: "iv-head" };
-const _hoisted_44$2 = {
+const _hoisted_43$2 = { class: "iv-box" };
+const _hoisted_44$2 = { class: "iv-head" };
+const _hoisted_45$1 = {
   class: "sub",
   style: { "margin": "0 0 10px" }
 };
-const _hoisted_45$1 = { class: "mono" };
-const _hoisted_46$1 = { class: "iv-list" };
-const _hoisted_47$1 = {
+const _hoisted_46$1 = { class: "mono" };
+const _hoisted_47$1 = { class: "iv-list" };
+const _hoisted_48$1 = {
   key: 0,
   class: "empty",
   style: { "padding": "24px" }
 };
-const _hoisted_48$1 = {
+const _hoisted_49$1 = {
   key: 1,
   class: "empty",
   style: { "padding": "24px" }
 };
-const _hoisted_49$1 = { class: "fr-av" };
-const _hoisted_50$1 = { class: "fr-main" };
-const _hoisted_51$1 = { class: "fr-name" };
-const _hoisted_52$1 = { class: "fr-id" };
-const _hoisted_53$1 = { class: "fr-act" };
-const _hoisted_54$1 = {
+const _hoisted_50$1 = { class: "fr-av" };
+const _hoisted_51$1 = { class: "fr-main" };
+const _hoisted_52$1 = { class: "fr-name" };
+const _hoisted_53$1 = { class: "fr-id" };
+const _hoisted_54$1 = { class: "fr-act" };
+const _hoisted_55$1 = {
   key: 0,
   class: "btn ghost",
   disabled: ""
 };
-const _hoisted_55$1 = ["onClick"];
-const _hoisted_56$1 = {
+const _hoisted_56$1 = ["onClick"];
+const _hoisted_57$1 = {
   key: 3,
   class: "empty",
   style: { "padding": "24px" }
 };
-const _hoisted_57$1 = { class: "sh-box" };
-const _hoisted_58$1 = { class: "iv-head" };
-const _hoisted_59$1 = { class: "sh-row" };
-const _hoisted_60$1 = { class: "sh-v" };
-const _hoisted_61$1 = ["disabled"];
-const _hoisted_62$1 = { class: "sh-row" };
-const _hoisted_63$1 = { class: "sh-v mono" };
-const _hoisted_64$1 = {
+const _hoisted_58$1 = { class: "sh-box" };
+const _hoisted_59$1 = { class: "iv-head" };
+const _hoisted_60$1 = { class: "sh-row" };
+const _hoisted_61$1 = { class: "sh-v" };
+const _hoisted_62$1 = ["disabled"];
+const _hoisted_63$1 = { class: "sh-row" };
+const _hoisted_64$1 = { class: "sh-v mono" };
+const _hoisted_65$1 = {
   key: 0,
   class: "sh-err"
 };
@@ -18508,6 +18512,7 @@ const _sfc_main$8 = {
     const share = /* @__PURE__ */ ref({ open: false, busy: false, shortUrl: "", target: "", err: "" });
     const r = computed(() => room.value && room.value.room || {});
     const seats = computed(() => room.value && room.value.seats || []);
+    const emptySeats = computed(() => seats.value.filter((s) => !seatTaken(s)).length);
     const hostId = computed(() => room.value && room.value.host || r.value.host_user || "");
     function seatTaken(s) {
       return !!(s && (s.occupant === "USER" || s.occupant === "AI"));
@@ -18873,7 +18878,7 @@ const _sfc_main$8 = {
                 class: "btn primary",
                 disabled: !room.value.canStart,
                 onClick: startRoom
-              }, " 开始辩论" + toDisplayString(room.value.canStart ? "" : "（" + (room.value.unready || []).length + " 人未准备）"), 9, _hoisted_18$6)) : (openBlock(), createElementBlock("button", {
+              }, " 开始辩论" + toDisplayString(room.value.canStart ? emptySeats.value ? "（空位 AI 补齐）" : "" : "（" + (room.value.unready || []).length + " 人未准备）"), 9, _hoisted_18$6)) : (openBlock(), createElementBlock("button", {
                 key: 2,
                 class: "btn primary",
                 onClick: toggleReady
@@ -18900,7 +18905,7 @@ const _sfc_main$8 = {
                 onClick: _cache[4] || (_cache[4] = ($event) => openShare())
               }, "复制邀请链接")
             ]),
-            _cache[20] || (_cache[20] = createBaseVNode("div", { style: { "margin-top": "6px", "font-size": "11.5px", "color": "var(--muted)" } }, " 队友点邀请链接进来会直接进房，先坐第一个空位，可在座位图上换座 ", -1))
+            _cache[20] || (_cache[20] = createBaseVNode("div", { style: { "margin-top": "6px", "font-size": "11.5px", "color": "var(--muted)" } }, " 队友点邀请链接进来会直接进房，再点空位换座 ", -1))
           ]),
           createBaseVNode("div", _hoisted_26$5, [
             _cache[21] || (_cache[21] = createBaseVNode("b", { style: { "font-size": "12.5px" } }, "费用", -1)),
@@ -18973,7 +18978,7 @@ const _sfc_main$8 = {
                       ], 64)) : (openBlock(), createElementBlock("span", _hoisted_38$4, "空位（开局补 AI）"))
                     ]),
                     createBaseVNode("td", null, [
-                      s.occupant === "AI" ? (openBlock(), createElementBlock("span", _hoisted_39$3, "就绪")) : s.ready ? (openBlock(), createElementBlock("span", _hoisted_40$3, "已准备")) : (openBlock(), createElementBlock("span", _hoisted_41$3, "未准备"))
+                      s.occupant === "AI" ? (openBlock(), createElementBlock("span", _hoisted_39$3, "AI 就绪")) : s.occupant !== "USER" ? (openBlock(), createElementBlock("span", _hoisted_40$3, "AI 补齐")) : s.ready ? (openBlock(), createElementBlock("span", _hoisted_41$3, "已准备")) : (openBlock(), createElementBlock("span", _hoisted_42$2, "未准备"))
                     ])
                   ]);
                 }), 128))
@@ -18986,39 +18991,39 @@ const _sfc_main$8 = {
           class: "mask",
           onClick: _cache[6] || (_cache[6] = withModifiers(($event) => invite.value.open = false, ["self"]))
         }, [
-          createBaseVNode("div", _hoisted_42$2, [
-            createBaseVNode("div", _hoisted_43$2, [
+          createBaseVNode("div", _hoisted_43$2, [
+            createBaseVNode("div", _hoisted_44$2, [
               _cache[24] || (_cache[24] = createBaseVNode("b", null, "邀请好友加入", -1)),
               createBaseVNode("button", {
                 class: "btn ghost sm",
                 onClick: _cache[5] || (_cache[5] = ($event) => invite.value.open = false)
               }, "关闭")
             ]),
-            createBaseVNode("p", _hoisted_44$2, [
+            createBaseVNode("p", _hoisted_45$1, [
               _cache[25] || (_cache[25] = createTextVNode(" 房间 ", -1)),
-              createBaseVNode("span", _hoisted_45$1, toDisplayString(roomCode.value), 1),
+              createBaseVNode("span", _hoisted_46$1, toDisplayString(roomCode.value), 1),
               _cache[26] || (_cache[26] = createTextVNode(" · 对方会收到一张卡片，点一下就能进 ", -1))
             ]),
-            createBaseVNode("div", _hoisted_46$1, [
-              invite.value.loading ? (openBlock(), createElementBlock("div", _hoisted_47$1, "加载好友…")) : invite.value.error ? (openBlock(), createElementBlock("div", _hoisted_48$1, toDisplayString(invite.value.error), 1)) : invite.value.friends.length ? (openBlock(true), createElementBlock(Fragment, { key: 2 }, renderList(invite.value.friends, (f) => {
+            createBaseVNode("div", _hoisted_47$1, [
+              invite.value.loading ? (openBlock(), createElementBlock("div", _hoisted_48$1, "加载好友…")) : invite.value.error ? (openBlock(), createElementBlock("div", _hoisted_49$1, toDisplayString(invite.value.error), 1)) : invite.value.friends.length ? (openBlock(true), createElementBlock(Fragment, { key: 2 }, renderList(invite.value.friends, (f) => {
                 return openBlock(), createElementBlock("div", {
                   key: f.id,
                   class: "fr-row"
                 }, [
-                  createBaseVNode("div", _hoisted_49$1, toDisplayString(String(f.name || "?").slice(0, 1)), 1),
-                  createBaseVNode("div", _hoisted_50$1, [
-                    createBaseVNode("div", _hoisted_51$1, toDisplayString(f.name), 1),
-                    createBaseVNode("div", _hoisted_52$1, "@" + toDisplayString(f.id), 1)
+                  createBaseVNode("div", _hoisted_50$1, toDisplayString(String(f.name || "?").slice(0, 1)), 1),
+                  createBaseVNode("div", _hoisted_51$1, [
+                    createBaseVNode("div", _hoisted_52$1, toDisplayString(f.name), 1),
+                    createBaseVNode("div", _hoisted_53$1, "@" + toDisplayString(f.id), 1)
                   ]),
-                  createBaseVNode("div", _hoisted_53$1, [
-                    invite.value.sent[f.id] ? (openBlock(), createElementBlock("button", _hoisted_54$1, "已邀请")) : (openBlock(), createElementBlock("button", {
+                  createBaseVNode("div", _hoisted_54$1, [
+                    invite.value.sent[f.id] ? (openBlock(), createElementBlock("button", _hoisted_55$1, "已邀请")) : (openBlock(), createElementBlock("button", {
                       key: 1,
                       class: "btn primary",
                       onClick: ($event) => sendInvite(f)
-                    }, "邀请", 8, _hoisted_55$1))
+                    }, "邀请", 8, _hoisted_56$1))
                   ])
                 ]);
-              }), 128)) : (openBlock(), createElementBlock("div", _hoisted_56$1, [..._cache[27] || (_cache[27] = [
+              }), 128)) : (openBlock(), createElementBlock("div", _hoisted_57$1, [..._cache[27] || (_cache[27] = [
                 createTextVNode(" 还没有好友", -1),
                 createBaseVNode("br", null, null, -1),
                 createBaseVNode("span", { class: "sub" }, "先去「好友」页搜人加好友，再回来邀请", -1)
@@ -19031,8 +19036,8 @@ const _sfc_main$8 = {
           class: "mask",
           onClick: _cache[10] || (_cache[10] = withModifiers(($event) => share.value.open = false, ["self"]))
         }, [
-          createBaseVNode("div", _hoisted_57$1, [
-            createBaseVNode("div", _hoisted_58$1, [
+          createBaseVNode("div", _hoisted_58$1, [
+            createBaseVNode("div", _hoisted_59$1, [
               _cache[28] || (_cache[28] = createBaseVNode("b", null, "分享邀请", -1)),
               createBaseVNode("button", {
                 class: "btn ghost sm",
@@ -19043,9 +19048,9 @@ const _sfc_main$8 = {
               class: "sub",
               style: { "margin": "0 0 12px" }
             }, " 队友点开链接 → 先看空位 → 自己选一席坐下。每人一席，不会抢位。 ", -1)),
-            createBaseVNode("div", _hoisted_59$1, [
+            createBaseVNode("div", _hoisted_60$1, [
               _cache[29] || (_cache[29] = createBaseVNode("div", { class: "sh-k" }, "邀请短链", -1)),
-              createBaseVNode("div", _hoisted_60$1, [
+              createBaseVNode("div", _hoisted_61$1, [
                 share.value.busy ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
                   createTextVNode("生成中…")
                 ], 64)) : share.value.shortUrl ? (openBlock(), createElementBlock(Fragment, { key: 1 }, [
@@ -19058,17 +19063,17 @@ const _sfc_main$8 = {
                 class: "btn sm primary",
                 disabled: share.value.busy,
                 onClick: _cache[8] || (_cache[8] = ($event) => copyText(share.value.shortUrl || share.value.target, "邀请链接"))
-              }, "复制", 8, _hoisted_61$1)
+              }, "复制", 8, _hoisted_62$1)
             ]),
-            createBaseVNode("div", _hoisted_62$1, [
+            createBaseVNode("div", _hoisted_63$1, [
               _cache[30] || (_cache[30] = createBaseVNode("div", { class: "sh-k" }, "房间号", -1)),
-              createBaseVNode("div", _hoisted_63$1, toDisplayString(roomCode.value), 1),
+              createBaseVNode("div", _hoisted_64$1, toDisplayString(roomCode.value), 1),
               createBaseVNode("button", {
                 class: "btn sm ghost",
                 onClick: _cache[9] || (_cache[9] = ($event) => copyText(roomCode.value, "房间号"))
               }, "复制")
             ]),
-            share.value.err ? (openBlock(), createElementBlock("div", _hoisted_64$1, toDisplayString(share.value.err), 1)) : createCommentVNode("", true),
+            share.value.err ? (openBlock(), createElementBlock("div", _hoisted_65$1, toDisplayString(share.value.err), 1)) : createCommentVNode("", true),
             _cache[32] || (_cache[32] = createBaseVNode("div", { class: "sh-tip" }, " 二维码：这一版没有引第三方库，先用上面的链接或房间号分享。 ", -1))
           ])
         ])) : createCommentVNode("", true)
@@ -19076,7 +19081,7 @@ const _sfc_main$8 = {
     };
   }
 };
-const RoomView = /* @__PURE__ */ _export_sfc(_sfc_main$8, [["__scopeId", "data-v-d5f887a7"]]);
+const RoomView = /* @__PURE__ */ _export_sfc(_sfc_main$8, [["__scopeId", "data-v-0ec9ae3f"]]);
 const _hoisted_1$7 = {
   class: "mv-tabs",
   role: "tablist"
@@ -21865,39 +21870,39 @@ const routes = [
   {
     path: "/admin",
     meta: { bare: true },
-    component: () => __vitePreload(() => import("./AdminLayout-Y5Ury6QZ.js"), true ? __vite__mapDeps([0,1,2,3,4,5,6]) : void 0, import.meta.url),
+    component: () => __vitePreload(() => import("./AdminLayout-B_2V9V_q.js"), true ? __vite__mapDeps([0,1,2,3,4,5,6]) : void 0, import.meta.url),
     children: [
       { path: "", redirect: "/admin/dashboard" },
-      { path: "login", name: "admin-login", component: () => __vitePreload(() => import("./AdminLogin-DfdnSL8v.js"), true ? [] : void 0, import.meta.url), meta: { guest: true } },
+      { path: "login", name: "admin-login", component: () => __vitePreload(() => import("./AdminLogin-D0J1kJiJ.js"), true ? [] : void 0, import.meta.url), meta: { guest: true } },
       // 首登 / 重置密码后强制改密：这条路由**不受 mustChangePwd 拦截**（否则就是死锁）
       {
         path: "change-password",
         name: "admin-change-password",
-        component: () => __vitePreload(() => import("./ChangePasswordView-BnKi3Wij.js"), true ? __vite__mapDeps([7,8]) : void 0, import.meta.url),
+        component: () => __vitePreload(() => import("./ChangePasswordView-9seXc5n7.js"), true ? __vite__mapDeps([7,8]) : void 0, import.meta.url),
         meta: { title: "修改密码", pwdChangeAllowed: true }
       },
-      { path: "dashboard", name: "admin-dashboard", component: () => __vitePreload(() => import("./DashboardView-C8pT0VEI.js"), true ? __vite__mapDeps([9,10,11,12]) : void 0, import.meta.url), meta: { title: "概览", perm: "analytics:read" } },
-      { path: "analytics", name: "admin-analytics", component: () => __vitePreload(() => import("./AnalyticsView-Bzs4EFLm.js"), true ? __vite__mapDeps([13,10,11,14,15]) : void 0, import.meta.url), meta: { title: "报表分析", perm: "analytics:read" } },
+      { path: "dashboard", name: "admin-dashboard", component: () => __vitePreload(() => import("./DashboardView-DblPRvbG.js"), true ? __vite__mapDeps([9,10,11,12]) : void 0, import.meta.url), meta: { title: "概览", perm: "analytics:read" } },
+      { path: "analytics", name: "admin-analytics", component: () => __vitePreload(() => import("./AnalyticsView-DCj64KE7.js"), true ? __vite__mapDeps([13,10,11,14,15]) : void 0, import.meta.url), meta: { title: "报表分析", perm: "analytics:read" } },
       {
         path: "reports",
         name: "admin-reports",
-        component: () => __vitePreload(() => import("./ReportsView-CFremYYC.js"), true ? __vite__mapDeps([16,3,2,17]) : void 0, import.meta.url),
+        component: () => __vitePreload(() => import("./ReportsView-CZ2jQ-JN.js"), true ? __vite__mapDeps([16,3,2,17]) : void 0, import.meta.url),
         meta: { title: "举报处理", badge: "pendingReports", perm: "report:read" }
       },
-      { path: "users", name: "admin-users", component: () => __vitePreload(() => import("./UsersView-1i5an2wO.js"), true ? __vite__mapDeps([18,3,19,20]) : void 0, import.meta.url), meta: { title: "用户管理", perm: "user:read" } },
-      { path: "content/posts", name: "admin-content-posts", component: () => __vitePreload(() => import("./ContentPostsView-C9nOSmVm.js"), true ? __vite__mapDeps([21,4,5,19,20,3,2,22]) : void 0, import.meta.url), meta: { title: "帖子管理", perm: "content:read" } },
-      { path: "content/comments", name: "admin-content-comments", component: () => __vitePreload(() => import("./ContentCommentsView-oCyfuP4p.js"), true ? __vite__mapDeps([23,4,5,19,20,3,2,24]) : void 0, import.meta.url), meta: { title: "评论管理", perm: "content:read" } },
-      { path: "tags", name: "admin-tags", component: () => __vitePreload(() => import("./TagsView-BbW_rrZn.js"), true ? __vite__mapDeps([25,26]) : void 0, import.meta.url), meta: { title: "标签管理", perm: "content:moderate" } },
-      { path: "alerts", name: "admin-alerts", component: () => __vitePreload(() => import("./AlertsView-CH4oxXSu.js"), true ? __vite__mapDeps([27,1,3,2,28]) : void 0, import.meta.url), meta: { title: "告警", perm: "analytics:read" } },
-      { path: "video-audit", name: "admin-video-audit", component: () => __vitePreload(() => import("./VideoAuditView-DtYeikfv.js"), true ? __vite__mapDeps([29,3,30]) : void 0, import.meta.url), meta: { title: "视频复核", perm: "video:read" } },
-      { path: "topics", name: "admin-topics", component: () => __vitePreload(() => import("./TopicReviewView-D8NtulcS.js"), true ? __vite__mapDeps([31,32]) : void 0, import.meta.url), meta: { title: "辩题审核", perm: "topic:read" } },
-      { path: "audit", name: "admin-audit", component: () => __vitePreload(() => import("./AuditView-Dzt1bQgU.js"), true ? __vite__mapDeps([33,3,2,34]) : void 0, import.meta.url), meta: { title: "处理记录", perm: "audit:read" } },
-      { path: "admins", name: "admin-admins", component: () => __vitePreload(() => import("./AdminsView-BAylSX-Y.js"), true ? __vite__mapDeps([35,36]) : void 0, import.meta.url), meta: { title: "管理员管理", perm: "admin:manage" } },
+      { path: "users", name: "admin-users", component: () => __vitePreload(() => import("./UsersView-oY7bA140.js"), true ? __vite__mapDeps([18,3,19,20]) : void 0, import.meta.url), meta: { title: "用户管理", perm: "user:read" } },
+      { path: "content/posts", name: "admin-content-posts", component: () => __vitePreload(() => import("./ContentPostsView-zEH1BilI.js"), true ? __vite__mapDeps([21,4,5,19,20,3,2,22]) : void 0, import.meta.url), meta: { title: "帖子管理", perm: "content:read" } },
+      { path: "content/comments", name: "admin-content-comments", component: () => __vitePreload(() => import("./ContentCommentsView-BM3M_PHk.js"), true ? __vite__mapDeps([23,4,5,19,20,3,2,24]) : void 0, import.meta.url), meta: { title: "评论管理", perm: "content:read" } },
+      { path: "tags", name: "admin-tags", component: () => __vitePreload(() => import("./TagsView-DapXGHpW.js"), true ? __vite__mapDeps([25,26]) : void 0, import.meta.url), meta: { title: "标签管理", perm: "content:moderate" } },
+      { path: "alerts", name: "admin-alerts", component: () => __vitePreload(() => import("./AlertsView-VfvvL3oT.js"), true ? __vite__mapDeps([27,1,3,2,28]) : void 0, import.meta.url), meta: { title: "告警", perm: "analytics:read" } },
+      { path: "video-audit", name: "admin-video-audit", component: () => __vitePreload(() => import("./VideoAuditView-CKhwIwwD.js"), true ? __vite__mapDeps([29,3,30]) : void 0, import.meta.url), meta: { title: "视频复核", perm: "video:read" } },
+      { path: "topics", name: "admin-topics", component: () => __vitePreload(() => import("./TopicReviewView-VOM0ScUt.js"), true ? __vite__mapDeps([31,32]) : void 0, import.meta.url), meta: { title: "辩题审核", perm: "topic:read" } },
+      { path: "audit", name: "admin-audit", component: () => __vitePreload(() => import("./AuditView-CMXDv0gc.js"), true ? __vite__mapDeps([33,3,2,34]) : void 0, import.meta.url), meta: { title: "处理记录", perm: "audit:read" } },
+      { path: "admins", name: "admin-admins", component: () => __vitePreload(() => import("./AdminsView-D-SQNBHW.js"), true ? __vite__mapDeps([35,36]) : void 0, import.meta.url), meta: { title: "管理员管理", perm: "admin:manage" } },
       // 参数管理（第一批 10 项）：与管理员管理同一档权限 —— 参数影响钱与功能开关，只给超管
-      { path: "config", name: "admin-config", component: () => __vitePreload(() => import("./ConfigView-RdMcHaJ7.js"), true ? __vite__mapDeps([37,38]) : void 0, import.meta.url), meta: { title: "参数管理", perm: "admin:manage" } },
+      { path: "config", name: "admin-config", component: () => __vitePreload(() => import("./ConfigView-CGUbFaYC.js"), true ? __vite__mapDeps([37,38]) : void 0, import.meta.url), meta: { title: "参数管理", perm: "admin:manage" } },
       // 屏蔽词（W3）：审核员就能改（content:moderate），改完立即重建内存词表，不用重启
-      { path: "words", name: "admin-words", component: () => __vitePreload(() => import("./WordsView-CbW3okHo.js"), true ? __vite__mapDeps([39,14,40]) : void 0, import.meta.url), meta: { title: "屏蔽词", perm: "content:moderate" } },
-      { path: "settings", name: "admin-settings", component: () => __vitePreload(() => import("./SettingsView-dVCdPfAe.js"), true ? __vite__mapDeps([41,42]) : void 0, import.meta.url), meta: { title: "设置" } }
+      { path: "words", name: "admin-words", component: () => __vitePreload(() => import("./WordsView-D6_y0njZ.js"), true ? __vite__mapDeps([39,14,40]) : void 0, import.meta.url), meta: { title: "屏蔽词", perm: "content:moderate" } },
+      { path: "settings", name: "admin-settings", component: () => __vitePreload(() => import("./SettingsView-nUdexSq8.js"), true ? __vite__mapDeps([41,42]) : void 0, import.meta.url), meta: { title: "设置" } }
     ]
   },
   // 兜底：未知路径回 /me（同样不能回落到旧页，否则等于把人赶走）

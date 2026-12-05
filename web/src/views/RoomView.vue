@@ -52,6 +52,7 @@ const share = ref({ open: false, busy: false, shortUrl: '', target: '', err: '' 
 
 const r = computed(() => (room.value && room.value.room) || {});
 const seats = computed(() => (room.value && room.value.seats) || []);
+const emptySeats = computed(() => seats.value.filter((s) => !seatTaken(s)).length);
 const hostId = computed(() => (room.value && room.value.host) || r.value.host_user || '');
 
 /** 8 个座位的固定顺序（后端 detail.seats 已经是这个顺序，这里只做兜底） */
@@ -459,7 +460,7 @@ function roleTag(s) {
         <button v-if="room && room.isHost" class="btn ghost" @click="openInvite">邀请好友</button>
         <button class="btn ghost" @click="leaveRoom">退出</button>
         <button v-if="room && room.isHost" class="btn primary" :disabled="!room.canStart" @click="startRoom">
-          开始辩论{{ room.canStart ? '' : '（' + ((room.unready || []).length) + ' 人未准备）' }}
+          开始辩论{{ room.canStart ? (emptySeats ? '（空位 AI 补齐）' : '') : '（' + ((room.unready || []).length) + ' 人未准备）' }}
         </button>
         <button v-else class="btn primary" @click="toggleReady">{{ myReady ? '取消准备' : '准备' }}</button>
       </div>
@@ -494,7 +495,7 @@ function roleTag(s) {
         <button class="btn sm ghost" @click="openShare(true)">复制邀请链接</button>
       </div>
       <div style="margin-top: 6px; font-size: 11.5px; color: var(--muted)">
-        队友点邀请链接进来会直接进房，先坐第一个空位，可在座位图上换座
+        队友点邀请链接进来会直接进房，再点空位换座
       </div>
     </div>
 
@@ -558,7 +559,8 @@ function roleTag(s) {
               <span v-else style="color: var(--muted-3)">空位（开局补 AI）</span>
             </td>
             <td>
-              <span v-if="s.occupant === 'AI'" class="tag g">就绪</span>
+              <span v-if="s.occupant === 'AI'" class="tag g">AI 就绪</span>
+              <span v-else-if="s.occupant !== 'USER'" class="tag">AI 补齐</span>
               <span v-else-if="s.ready" class="tag g">已准备</span>
               <span v-else class="tag">未准备</span>
             </td>
@@ -647,13 +649,25 @@ function roleTag(s) {
 /* ==================== 房间内座位图（可换座） ====================
  * 自己的位置：高亮 + 标「你」；空位：虚线可点；别人的位置：禁用灰掉。
  * 基础 .strip/.sp 样式来自 debate.css，这里只补交互态。 */
-.seatmap { flex-wrap: wrap; overflow: visible; }
+.seatmap {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 6px;
+  overflow: visible;
+}
 .seatmap .sp {
+  min-width: 0;
   font: inherit;
   color: var(--text);
   cursor: pointer;
   text-align: left;
   border-style: dashed;
+}
+.seatmap .sp .nm,
+.seatmap .sp .rl {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .seatmap .sp.free:hover {
   border-color: var(--accent);
@@ -690,6 +704,12 @@ function roleTag(s) {
 .sh-err { font-size: 11.5px; color: var(--warn); margin-top: 4px; }
 .sh-tip { font-size: 11.5px; color: var(--muted); margin-top: 10px; }
 
+@media (max-width: 1100px) {
+  .seatmap { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .seatmap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 860px) {
   .sh-row .btn { min-height: 44px; }
   .seatmap .sp { min-height: 44px; }
