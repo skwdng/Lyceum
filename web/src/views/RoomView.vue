@@ -35,6 +35,8 @@ const HOST_SEATS = [
   { k: 'B1', n: '反一' }, { k: 'B2', n: '反二' }, { k: 'B3', n: '反三' }, { k: 'B4', n: '反四' }
 ];
 const pollTimer = ref(null);
+const listTimer = ref(null);
+const startConfirmOpen = ref(false);
 const invite = ref({ open: false, loading: false, friends: [], sent: {}, error: '' });
 
 /* ==================== 加入房间：先进房，再在房间内换座 ====================
@@ -94,14 +96,39 @@ onMounted(async () => {
     return;
   }
   await loadRooms();
+  startListPoll();
 });
 
-onBeforeUnmount(stopPoll);
+onBeforeUnmount(() => {
+  stopPoll();
+  stopListPoll();
+});
 
 watch(roomCode, (v) => {
-  if (v) startPoll();
-  else stopPoll();
+  if (v) {
+    stopListPoll();
+    startPoll();
+  } else {
+    stopPoll();
+    loadRooms();
+    startListPoll();
+  }
 });
+
+/** 房间列表也要轮询：不然另一个标签页建房/加入后，这边永远看不到 */
+function startListPoll() {
+  stopListPoll();
+  listTimer.value = setInterval(() => {
+    if (!roomCode.value) loadRooms();
+  }, 3000);
+}
+
+function stopListPoll() {
+  if (listTimer.value) {
+    clearInterval(listTimer.value);
+    listTimer.value = null;
+  }
+}
 
 async function loadRooms() {
   try {
@@ -330,6 +357,15 @@ async function toggleReady() {
   }
 }
 
+function requestStart() {
+  startConfirmOpen.value = true;
+}
+
+async function confirmStart() {
+  startConfirmOpen.value = false;
+  await startRoom();
+}
+
 async function startRoom() {
   try {
     const res = await roomApi.start(roomCode.value);
@@ -459,7 +495,7 @@ function roleTag(s) {
         <button class="btn ghost" @click="openShare(true)">分享邀请</button>
         <button v-if="room && room.isHost" class="btn ghost" @click="openInvite">邀请好友</button>
         <button class="btn ghost" @click="leaveRoom">退出</button>
-        <button v-if="room && room.isHost" class="btn primary" :disabled="!room.canStart" @click="startRoom">
+        <button v-if="room && room.isHost" class="btn primary" :disabled="!room.canStart" @click="requestStart">
           开始辩论{{ room.canStart ? (emptySeats ? '（空位 AI 补齐）' : '') : '（' + ((room.unready || []).length) + ' 人未准备）' }}
         </button>
         <button v-else class="btn primary" @click="toggleReady">{{ myReady ? '取消准备' : '准备' }}</button>
@@ -497,15 +533,9 @@ function roleTag(s) {
       <div style="margin-top: 6px; font-size: 11.5px; color: var(--muted)">
         队友点邀请链接进来会直接进房，再点空位换座
       </div>
-    </div>
-
-    <!-- 多人房的计费口径：整场记在房主名下（后端 payer_user_id = 房主），档位取房间设置，默认 PRO -->
-    <div class="card" style="margin-bottom: 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
-      <b style="font-size: 12.5px">费用</b>
-      <span style="font-size: 12.5px; color: var(--text-2)">本场费用由房主承担 · 档位 高级版({{ roomTier }})</span>
-      <span style="font-size: 11.5px; color: var(--muted)">
-        其余席位不扣费；账单记在房主名下{{ room && room.isHost ? '（你是房主）' : '' }}
-      </span>
+      <div style="margin-top: 4px; font-size: 11.5px; color: var(--muted)">
+        费用：房主承担 · 高级版({{ roomTier }}){{ room && room.isHost ? '（你是房主）' : '' }} · 其余席位不扣费
+      </div>
     </div>
 
     <!-- 座位图：自己的高亮标「你」，空位可点换座，别人的位置不可点 -->
@@ -539,8 +569,8 @@ function roleTag(s) {
       </button>
     </div>
 
-    <div class="card">
-      <b style="font-size: 12.5px">席位</b>
+    <details class="card" style="margin-bottom: 12px">
+      <summary style="cursor: pointer; font-size: 12.5px; font-weight: 600">席位详情（{{ seats.length }}）</summary>
       <table class="t" style="margin-top: 8px">
         <thead>
           <tr><th>席位</th><th>辩位</th><th>占位</th><th>准备</th></tr>
@@ -567,8 +597,23 @@ function roleTag(s) {
           </tr>
         </tbody>
       </table>
-    </div>
+    </details>
   </template>
+
+  <!-- 开局确认：空位会由 AI 补齐，避免误触 -->
+  <div v-if="startConfirmOpen" class="mask" @click.self="startConfirmOpen = false">
+    <div class="sh-box" role="dialog" aria-modal="true" aria-label="开始辩论确认">
+      <b style="font-size: 14px">开始辩论？</b>
+      <p style="font-size: 12.5px; color: var(--muted); margin: 10px 0 14px; line-height: 1.7">
+        {{ emptySeats ? '还有 ' + emptySeats + ' 个空位，将由 AI 补齐。' : '所有席位已就位。' }}
+        开局后不能再换座。
+      </p>
+      <div class="row" style="justify-content: flex-end; gap: 8px">
+        <button class="btn ghost" type="button" @click="startConfirmOpen = false">再等等</button>
+        <button class="btn primary" type="button" @click="confirmStart">确认开始</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== 邀请好友弹窗 ==================== -->
   <div v-if="invite.open" class="mask" @click.self="invite.open = false">
