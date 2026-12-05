@@ -62,7 +62,32 @@ public final class Personas {
     );
 
     public static Persona of(String seat) {
-        return MAP.getOrDefault(seat, MAP.get("A1"));
+        return of(seat, 0L);
+    }
+
+    /**
+     * 同一角色内随机对换：一辩换一辩、二辩换二辩、三辩换三辩、四辩换四辩。
+     *
+     * <p>只交换 A/B 同角色的两个人设，不跨角色乱换；同一个 seed 整场稳定，
+     * 不会出现第一句是沈亦舟、第二句变成何书言。
+     */
+    public static Persona of(String seat, long seed) {
+        if (seat == null || seat.length() < 2) return MAP.get("A1");
+        int role = seat.charAt(1) - '1';                 // 0..3
+        boolean swap = ((seed >>> role) & 1L) == 1L;
+        String key = swap ? flipSide(seat) : seat;
+        return MAP.getOrDefault(key, MAP.get("A1"));
+    }
+
+    /** 用 matchId 生成稳定 seed；同一场永远同一套人设。 */
+    public static long seedOf(String matchId) {
+        if (matchId == null || matchId.isBlank()) return 0L;
+        return Integer.toUnsignedLong((matchId + "|persona").hashCode());
+    }
+
+    private static String flipSide(String seat) {
+        char side = seat.charAt(0) == 'A' ? 'B' : 'A';
+        return side + seat.substring(1);
     }
 
     public static String side(String seat) { return "A".equals(Format.side(seat)) ? "正方" : "反方"; }

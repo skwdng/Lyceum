@@ -280,6 +280,11 @@ public class AiService {
     /** 把本轮模型调用归到某场对局（计费用）。 */
     public void bind(String matchId) { llm.bindMatch(matchId); this.currentMatchId = matchId; }
 
+    /** 本场稳定的人设：只做同角色 A/B 对换，seed 来自 matchId。 */
+    private Personas.Persona personaFor(String seat) {
+        return Personas.of(seat, Personas.seedOf(currentMatchId));
+    }
+
     /** 如果该用户配了自己的模型，这一轮就用他的 key。 */
     public void useOwnProfile(String userId, com.siyige.billing.UserLlmService userLlm) {
         if (userLlm == null || userId == null) return;
@@ -418,7 +423,7 @@ public class AiService {
     /** 带环节职责（质询·问 / 质询·答）的版本。 */
     public String speak(String seat, String seg, String duty, String topicTitle, String topicId, String difficulty,
                         List<Map<String, Object>> history) {
-        Personas.Persona p = Personas.of(seat);
+        Personas.Persona p = personaFor(seat);
         String mateLast = lastSameSide(history, seat);
         String oppLast = lastOpposite(history, seat);
         String mine = myKeyLines(history, seat);
@@ -523,7 +528,7 @@ public class AiService {
     /** 带环节职责的版本（质询·答 时会强制"先回答再补"）。 */
     public Speech speakForSolo(String seat, String seg, String duty, String topicTitle, String topicId, String difficulty,
                                List<Map<String, Object>> history) {
-        Personas.Persona p = Personas.of(seat);
+        Personas.Persona p = personaFor(seat);
         String mateLast = lastSameSide(history, seat);
         String oppLast = lastOpposite(history, seat);
         String mine = myKeyLines(history, seat);
@@ -588,7 +593,7 @@ public class AiService {
     public Speech speakForSoloStream(String seat, String seg, String duty, String topicTitle, String topicId,
                                       String difficulty, List<Map<String, Object>> history,
                                       java.util.function.Consumer<String> onDelta) {
-        Personas.Persona p = Personas.of(seat);
+        Personas.Persona p = personaFor(seat);
         String mateLast = lastSameSide(history, seat);
         String oppLast = lastOpposite(history, seat);
         String mine = myKeyLines(history, seat);
