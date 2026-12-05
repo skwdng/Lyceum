@@ -30,6 +30,10 @@ create table if not exists sy_match (
   started_at   timestamp default current_timestamp,
   finished_at  timestamp,
   total_score  int
+  , score_status varchar(16) default 'READY'
+  , ai_score    int
+  , ai_judges_json text
+  , scored_at   timestamp
   , last_active_at bigint default 0        -- 最后活跃时间（毫秒）：僵尸回收按它判断，不能用 started_at
   );
 

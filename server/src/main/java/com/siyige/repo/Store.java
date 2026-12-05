@@ -258,6 +258,17 @@ public class Store {
                 status, total, id);
     }
 
+    /** 终局评分状态：SCORING 期间前端显示「AI 评委合议中」。 */
+    public void setScoreStatus(String id, String status) {
+        jdbc.update("update sy_match set score_status=? where id=?", status, id);
+    }
+
+    /** 双裁判汇总完成：写最终分、裁判明细，状态置 READY。 */
+    public void saveAiScore(String id, int score, String judgesJson) {
+        jdbc.update("update sy_match set ai_score=?, ai_judges_json=?, score_status='READY', "
+                + "scored_at=current_timestamp where id=?", score, judgesJson, id);
+    }
+
     /**
      * 幂等收尾：只有还处于 RUNNING 的对局才会被改成终态。
      *

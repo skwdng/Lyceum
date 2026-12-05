@@ -131,7 +131,34 @@ function loadDraft() {
   } catch (e) { /* 忽略 */ }
 }
 const chatEl = ref(null);
+const composerEl = ref(null);
 const showTip = ref(false);
+
+/* ==================== 手机端：聊天区高度按实测输入区高度算 ====================
+ * 以前是魔法数 calc(100dvh - 52 - 68 - 44 - 180)：输入区一高一矮（等待行 / 提示词 / 分段 / 结束卡）
+ * 就会盖住聊天区底部。这里改成量一次：chat 高度 = 视口高 - 聊天区顶 - 输入区实际高 - 间隙。
+ */
+let fitRO = null;
+let fitTimer = 0;
+function syncMobileFit() {
+  if (typeof window === 'undefined') return;
+  const root = document.documentElement;
+  if (!window.matchMedia('(max-width: 860px)').matches) {
+    root.style.removeProperty('--mv-chat-h');
+    return;
+  }
+  const comp = composerEl.value;
+  const chat = chatEl.value;
+  if (!comp || !chat) return;
+  const top = chat.getBoundingClientRect().top;
+  const compH = comp.getBoundingClientRect().height;
+  const h = Math.max(180, Math.round(window.innerHeight - top - compH - 16));
+  root.style.setProperty('--mv-chat-h', h + 'px');
+}
+function queueMobileFit() {
+  clearTimeout(fitTimer);
+  fitTimer = setTimeout(syncMobileFit, 60);
+}
 
 const m = computed(() => debate.match || {});
 
@@ -348,18 +375,35 @@ function insertHint(h) {
   toast('已插入发言框');
 }
 
-/* ==================== 移动端底部抽屉（进度 / 辅助 / 本场） ====================
- * 桌面端这三块常驻右侧栏；手机上右侧栏隐藏，改成两个胶囊 + 半屏 bottom sheet。
- * 抽屉内容与右侧栏同源（同一份数据、同一批方法），只是排得更紧。
+/* ==================== 移动端底部抽屉（更多 / 进度 / 提示词 / 本场） ====================
+ * 桌面端这些常驻右侧栏；手机上进「⋯」（.more-btn）二级抽屉，聊天区不再被一排胶囊和工具行挤掉。
  */
 const sheet = ref('');
-const sheetTitle = computed(() => (sheet.value === 'plan' ? '赛制进度' : sheet.value === 'assist' ? '提示词片' : '本场'));
+const sheetTitle = computed(() => {
+  if (sheet.value === 'plan') return '赛制进度';
+  if (sheet.value === 'assist') return '提示词片';
+  if (sheet.value === 'stats') return '本场';
+  return '更多';
+});
 function openSheet(name) {
   sheet.value = name;
-
 }
 function closeSheet() {
   sheet.value = '';
+}
+/** 抽屉里的二级跳转：先关掉菜单，再开对应面板 */
+function openFromMenu(name) {
+  sheet.value = name;
+}
+/** 抽屉里的动作：材料 / 语音（桌面端在输入区工具栏，手机端收进这里） */
+function toggleBriefFromMenu() {
+  closeSheet();
+  debate.toggleBrief();
+}
+function toggleVoiceFromMenu() {
+  closeSheet();
+  if (recOn.value) stopVoice();
+  else startVoice();
 }
 let sheetTouchY = 0;
 function onSheetTouchStart(e) {
@@ -402,6 +446,13 @@ onMounted(async () => {
   debate.scrollToBottom = scrollBottom;
   await nextTick();
   bindScrollGuards();
+  // 手机端：量一次输入区实际高度，把聊天区高度定下来（之后输入区变了会自动重量）
+  syncMobileFit();
+  window.addEventListener('resize', queueMobileFit);
+  if (composerEl.value && typeof ResizeObserver !== 'undefined') {
+    fitRO = new ResizeObserver(queueMobileFit);
+    fitRO.observe(composerEl.value);
+  }
   // 从别处切回来：保留原来的滚动位置（贴底就跟到底，翻着看历史就停在原处）
   if (debate.stickBottom === false && debate.chatScrollTop > 0 && chatEl.value) {
     chatEl.value.scrollTop = debate.chatScrollTop;
@@ -425,6 +476,10 @@ onBeforeUnmount(() => {
   debate.stopPoll();
   debate.stopClock();
   debate.stopTyping();
+  // 手机端自适应：拆掉监听，别把 --mv-chat-h 留在 <html> 上影响别的页面
+  if (fitRO) { fitRO.disconnect(); fitRO = null; }
+  window.removeEventListener('resize', queueMobileFit);
+  document.documentElement.style.removeProperty('--mv-chat-h');
 });
 
 // 对局结束：**不自动跳走**。
@@ -491,12 +546,24 @@ const finishedDuration = computed(() => {
 
 /** 本场总分：优先复盘里的总分，其次对局行上的 total_score */
 const finishedTotal = computed(() => {
-  const rv = debate.review && debate.review.score;
-  if (rv && rv.total != null) return rv.total;
+  const r = debate.review;
+  if (r && r.finalTotal != null) return r.finalTotal;
+  if (r && r.score && r.score.total != null) return r.score.total;
   const m = debate.match || {};
+  if (m.ai_score != null) return m.ai_score;
   if (m.total_score != null) return m.total_score;
   return null;
 });
+const scoreScoring = computed(() => {
+  const m = debate.match || {};
+  return m.score_status === 'SCORING';
+});
+watch(
+  () => (debate.match || {}).score_status,
+  (v) => {
+    if ((v === 'READY' || v === 'FALLBACK') && finished.value) debate.loadReview();
+  }
+);
 
 function goReview() {
   router.push({ name: 'review', query: { match: debate.matchId } });
@@ -930,7 +997,7 @@ const verdictOf = (t) => (t.typing ? '' : '');
         <div v-if="finishedTotal != null" class="fin-score">
           <b>{{ finishedTotal }}</b><small>分</small>
         </div>
-        <div v-else class="fin-score"><b>待出分</b></div>
+        <div v-else class="fin-score"><b>{{ scoreScoring ? 'AI 评委合议中…' : '待出分' }}</b></div>
       </div>
       <div class="fin-meta">
         <span v-if="finishedDuration">用时 {{ finishedDuration }}</span>
@@ -1111,24 +1178,21 @@ const verdictOf = (t) => (t.typing ? '' : '');
         </div>
 
         <!-- 发言区 -->
-        <div class="composer" :class="{ 'is-finished': finished }">
-          <!-- 移动端：底部固定的两个胶囊，打开底部抽屉（桌面端隐藏） -->
-          <div class="composer-pills">
-            <button type="button" class="pill" @click="openSheet('plan')">
-              <span aria-hidden="true">📋</span> 进度 {{ debate.stepNo }}/{{ debate.totalSteps }}
-            </button>
-            <button type="button" class="pill" :class="{ on: assistErr }" @click="openSheet('assist')">
-              <span aria-hidden="true">✦</span> 提示词
-            </button>
-            <button type="button" class="pill" @click="openSheet('stats')">
-              <span aria-hidden="true">◔</span> 本场
-            </button>
-          </div>
+        <div class="composer" ref="composerEl" :class="{ 'is-finished': finished }">
+          <!-- 移动端不再铺一排胶囊：进度 / 提示词 / 本场 / 材料 / 语音 都收进 .hint 右侧的「⋯」抽屉 -->
           <div class="hint">
             <span>{{ debate.waiting ? ('轮到你发言' + (currentDuty ? ' · ' + currentDuty : '')) : '等待对方发言…' }}</span>
             <span :style="{ fontFamily: 'ui-monospace,monospace', color: cdColor, fontWeight: debate.remaining <= 30 && !debate.unlimited ? 700 : 400 }">
               {{ cdText }}
             </span>
+            <!-- 移动端：把「进度 / 提示词 / 本场 / 材料 / 语音」收进一个角落按钮，别占聊天区 -->
+            <button
+              type="button"
+              class="more-btn"
+              aria-label="更多：进度、提示词、本场、材料、语音"
+              title="更多"
+              @click="openSheet('menu')"
+            >⋯</button>
           </div>
 
           <!-- 对方回合：只占一行提示，不挡输入框（你可以在对方说话时先写好） -->
@@ -1155,7 +1219,8 @@ const verdictOf = (t) => (t.typing ? '' : '');
             >对方正在组织语言…</span>
           </div>
 
-          <div v-if="debate.waiting && rebutHints.length" class="hints">
+          <!-- 下手提示：只在还没动笔时给，写了就不再占一行（手机端尤其占地方） -->
+          <div v-if="debate.waiting && rebutHints.length && !draft.trim()" class="hints">
             <span class="hint-label">可以从这儿下手</span>
             <span v-for="h in rebutHints" :key="h.k" class="hint-chip" :title="h.v">
               <b>{{ h.k }}</b>{{ h.v }}
@@ -1318,7 +1383,42 @@ const verdictOf = (t) => (t.typing ? '' : '');
           <button type="button" class="sheet-x" aria-label="关闭" @click="closeSheet">✕</button>
         </header>
         <div class="sheet-bd">
-          <template v-if="sheet === 'plan'">
+          <template v-if="sheet === 'menu'">
+            <div class="menu-list">
+              <button type="button" class="menu-item" @click="openFromMenu('plan')">
+                <span aria-hidden="true">📋</span>
+                <span class="mt">赛制进度</span>
+                <span class="ms">{{ debate.stepNo }}/{{ debate.totalSteps }}</span>
+              </button>
+              <button type="button" class="menu-item" :class="{ on: assistErr }" @click="openFromMenu('assist')">
+                <span aria-hidden="true">✦</span>
+                <span class="mt">提示词片</span>
+                <span class="ms">{{ promptGroups.length }} 组</span>
+              </button>
+              <button type="button" class="menu-item" @click="openFromMenu('stats')">
+                <span aria-hidden="true">◔</span>
+                <span class="mt">本场信息</span>
+                <span class="ms">{{ m.my_seats }}</span>
+              </button>
+              <button v-if="m.topic_id" type="button" class="menu-item" @click="toggleBriefFromMenu">
+                <span aria-hidden="true">📄</span>
+                <span class="mt">赛前材料</span>
+                <span class="ms">作战卡</span>
+              </button>
+              <button
+                type="button"
+                class="menu-item"
+                :disabled="!recSupported || !debate.waiting"
+                @click="toggleVoiceFromMenu"
+              >
+                <span aria-hidden="true">🎤</span>
+                <span class="mt">{{ recOn ? '停止录音' : '语音输入' }}</span>
+                <span class="ms">{{ recOn ? recSec + 's' : (voiceSecure ? '最长 90 秒' : '需 HTTPS') }}</span>
+              </button>
+            </div>
+          </template>
+
+          <template v-else-if="sheet === 'plan'">
             <div class="steps">
               <div
                 v-for="(step, i) in (debate.plan && debate.plan.length ? debate.plan : [])"
@@ -1536,6 +1636,8 @@ const verdictOf = (t) => (t.typing ? '' : '');
  */
 .composer-pills,
 .composer-tools { display: none; }
+/* 「⋯」更多按钮：只在手机上出现（桌面端这些内容常驻右侧栏） */
+.more-btn { display: none; }
 .sheet-mask { display: none; }
 /* 「材料」浮动按钮：桌面右下角；手机上收进输入区工具栏，别再盖住「结束发言」 */
 .brief-fab {
@@ -1637,10 +1739,10 @@ const verdictOf = (t) => (t.typing ? '' : '');
   .stage { display: block !important; }
   .right-col { display: none !important; }
 
-  /* ---- 聊天区：占满剩余高度 ---- */
+  /* ---- 聊天区：占满剩余高度（高度由脚本按实测的输入区高度算，见 syncMobileFit） ---- */
   .chat {
-    height: calc(100dvh - 52px - 68px - 44px - 180px);
-    min-height: 220px;
+    height: var(--mv-chat-h, calc(100dvh - 52px - 68px - 44px - 180px));
+    min-height: 200px;
     max-height: none;
     border-radius: 14px;
     padding: 10px 10px 6px;
@@ -1661,13 +1763,8 @@ const verdictOf = (t) => (t.typing ? '' : '');
   }
   .composer .hint { font-size: 12px; }
 
-  /* 小工具栏：语音 / 催一下（收在输入框上方） */
-  .composer-tools {
-    display: flex;
-    gap: 8px;
-    margin: 8px 0 4px;
-    flex-wrap: wrap;
-  }
+  /* 小工具栏：语音 / 材料 —— 手机上收进「⋯」抽屉，不再占输入区一行 */
+  .composer-tools { display: none !important; }
   .tool {
     min-height: 44px;
     padding: 0 14px;
@@ -1679,24 +1776,80 @@ const verdictOf = (t) => (t.typing ? '' : '');
   }
   .tool:disabled { opacity: 0.5; }
 
-  /* 底部胶囊：进度 / 辅助 / 本场（≥44px 触控） */
-  .composer-pills { display: flex; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
-  .pill {
-    min-height: 44px;
-    padding: 0 14px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    background: var(--panel);
-    color: var(--muted);
-    font-size: 12px;
+  /* 底部胶囊：手机上不再铺一排，全部收进「⋯」抽屉 */
+  .composer-pills { display: none !important; }
+  /* 「⋯」更多：钉在状态行右端，30px 小按钮，不抢视线 */
+  .composer .hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .composer .hint > span:first-child {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .composer .hint > span:nth-child(2) {
+    margin-left: auto;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  /* 「可以从这儿下手」提示：手机上不换行、整条横滑，别顶掉输入区 */
+  .hints {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 6px;
+    margin: 6px 0 2px;
+    padding-bottom: 2px;
+  }
+  .hints::-webkit-scrollbar { display: none; }
+  .hints .hint-chip { flex: 0 0 auto; white-space: nowrap; max-width: 78vw; }
+  .more-btn {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 auto;
+    margin-left: 4px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--panel);
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1;
   }
-  .pill.on { border-color: var(--warn); color: var(--warn); }
+  .more-btn:active { background: var(--accent-weak); border-color: var(--accent); }
+
+  /* 抽屉里的二级菜单 */
+  .menu-list { display: flex; flex-direction: column; gap: 8px; padding-bottom: 8px; }
+  .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 46px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel);
+    color: var(--text);
+    font-size: 13.5px;
+    text-align: left;
+  }
+  .menu-item:disabled { opacity: 0.5; }
+  .menu-item.on { border-color: var(--warn); }
+  .menu-item .mt { flex: 1; min-width: 0; }
+  .menu-item .ms { color: var(--muted); font-size: 12px; }
 
   /* 输入框与按钮 */
-  .composer textarea { min-height: 76px; font-size: 14px; line-height: 1.7; }
+  .composer textarea { min-height: 64px; font-size: 14px; line-height: 1.7; }
+  .composer .count { font-size: 11px; margin-top: 2px; }
   .composer-acts { gap: 8px; flex-wrap: nowrap; }
   .composer-acts .tools-d { display: none !important; }
   .composer-acts .act-send,

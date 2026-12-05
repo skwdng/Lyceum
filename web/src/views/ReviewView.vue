@@ -262,7 +262,9 @@ function cpCut(s, n) {
 const draft = computed(() => {
   const t = String(match.value.topic_title || '这场辩论');
   const seats = String(match.value.my_seats || '');
-  const total = r.value && r.value.total != null ? r.value.total : null;
+  const total = (debate.review && debate.review.finalTotal != null)
+  ? debate.review.finalTotal
+  : (r.value && r.value.total != null ? r.value.total : null);
   const scoreText = total == null ? '待出分' : total + ' 分';
   // 标题：发帖弹窗的输入框是 maxlength=40（后端口径 120，但 UI 一直是 40），
   // 所以整体兜到 40 字 —— 辩题太长时先截辩题，分数后缀尽力保留（正文里始终有完整信息）
@@ -332,7 +334,7 @@ function onPosted(e) {
     <div class="card">
       <div class="row" style="align-items: flex-end; gap: 30px; flex-wrap: wrap">
         <div>
-          <div class="big score-color">{{ r.total == null ? '待出分' : r.total }}<small v-if="r.total != null">分</small></div>
+          <div class="big score-color">{{ total == null ? '待出分' : total }}<small v-if="total != null">分</small></div>
           <div class="score-note">五维加权 · 已写入记录（{{ rubricVersionLabel }}）</div>
         </div>
         <div style="flex: 1; min-width: 240px">

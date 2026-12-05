@@ -678,6 +678,11 @@ export const useDebateStore = defineStore('debate', {
         this.es.onmessage = (e) => {
           try {
             const d = JSON.parse(e.data);
+            if (d.type === 'score') {
+              this.load(false);
+              this.loadReview();
+              return;
+            }
             if (d.type === 'flaw') {
               this.flawOffer = { step: d.step, seat: d.seat || '', options: d.options || [], sentence: d.sentence || '' };
               // 不在这里 toast：等那句话真正打完，由页面判断 flawReady 后再提示

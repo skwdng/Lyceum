@@ -9,6 +9,7 @@ import com.siyige.api.SseHub;
 import com.siyige.domain.Format;
 import com.siyige.engine.TurnEngine;
 import com.siyige.hot.HotRank;
+import com.siyige.judges.FinalJudgeService;
 import com.siyige.repo.Store;
 import com.siyige.repo.Times;
 import org.slf4j.Logger;
@@ -46,6 +47,8 @@ public class MatchService {
     private final com.siyige.billing.UserLlmService userLlm;
     private final com.siyige.ai.AiTier aiTier;
     private final com.siyige.repo.RoomStore roomStore;
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private FinalJudgeService finalJudge;
     private final HotRank hot;
     private final SseHub hub;
     private final FlawService flaw;
@@ -954,6 +957,39 @@ public class MatchService {
         store.finishMatch(matchId, "FINISHED", sc.total());
         hot.zincrby(str(m.get("topic_id")), 5 + sc.turns() * 0.0);   // 打完 +5
 
+        // 终局双裁判：先写规则分，再异步出 AI 分；失败/超时回退规则分
+        boolean aiScoring = finalJudge != null && finalJudge.enabled();
+        store.setScoreStatus(matchId, aiScoring ? "SCORING" : "READY");
+        if (aiScoring) {
+            StringBuilder mineText = new StringBuilder();
+            String oppLast = "";
+            for (Map<String, Object> t : turns) {
+                String seat = str(t.get("seat"));
+                String content = str(t.get("content"));
+                if (content.isBlank() || "TIMEOUT".equals(str(t.get("status")))) continue;
+                if (mine.contains(seat)) mineText.append("【").append(str(t.get("seg"))).append("】").append(content).append("\n");
+                else oppLast = content;
+            }
+            Map<String, Integer> dims = new LinkedHashMap<>();
+            dims.put("立论", sc.matter()); dims.put("论证", sc.method()); dims.put("表达", sc.manner());
+            dims.put("应变", sc.adapt()); dims.put("论据", sc.evidence());
+            finalJudge.scoreAsync(matchId, str(m.get("topic_title")), mineText.toString(), oppLast,
+                    sc.total(), dims, r -> {
+                        try {
+                            if (r.ok()) {
+                                store.saveAiScore(matchId, r.score(), json.writeValueAsString(r.judges()));
+                                hub.emit(matchId, "score", Map.of("total", r.score(), "status", "READY"));
+                            } else {
+                                store.setScoreStatus(matchId, "FALLBACK");
+                                hub.emit(matchId, "score", Map.of("total", sc.total(), "status", "FALLBACK"));
+                            }
+                        } catch (Exception e) {
+                            log.warn("写回 AI 评分失败 match={}: {}", matchId, e.toString());
+                            store.setScoreStatus(matchId, "FALLBACK");
+                        }
+                    });
+        }
+
         // 六维画像：滑动平均（含场次样本数）+ 本场数据单独存一份，用于算增量
         Map<String, Object> diag = store.diag(str(m.get("user_id")));
         int prevSamples = diag == null ? 0 : num(diag.get("samples"));
@@ -1079,6 +1115,9 @@ public class MatchService {
         // 所以 /matches/{id}/review 的 JSON 里自然带上 rubric（含 dims 与 focus），
         // 既有 total/matter/…/problem/improve 一个不少。
         out.put("score", sc);
+        out.put("finalTotal", m.get("ai_score") == null ? sc.total() : num(m.get("ai_score")));
+        out.put("scoreStatus", m.get("score_status") == null ? "READY" : str(m.get("score_status")));
+        out.put("aiJudges", m.get("ai_judges_json"));
         // 按席位分别给分：占两个位置时能看出每个位置打得怎么样
         out.put("seatScores", scorer.scorePerSeat(turns, mine, str(m.get("topic_id")), store.flaws(matchId)));
         out.put("turns", turns);
