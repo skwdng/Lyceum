@@ -978,6 +978,7 @@ public class MatchService {
                         try {
                             if (r.ok()) {
                                 store.saveAiScore(matchId, r.score(), json.writeValueAsString(r.judges()));
+                                store.updateRecordScore(matchId, r.score());
                                 hub.emit(matchId, "score", Map.of("total", r.score(), "status", "READY"));
                             } else {
                                 store.setScoreStatus(matchId, "FALLBACK");

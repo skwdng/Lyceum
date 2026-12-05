@@ -265,8 +265,13 @@ public class Store {
 
     /** 双裁判汇总完成：写最终分、裁判明细，状态置 READY。 */
     public void saveAiScore(String id, int score, String judgesJson) {
-        jdbc.update("update sy_match set ai_score=?, ai_judges_json=?, score_status='READY', "
-                + "scored_at=current_timestamp where id=?", score, judgesJson, id);
+        jdbc.update("update sy_match set ai_score=?, total_score=?, ai_judges_json=?, score_status='READY', "
+                + "scored_at=current_timestamp where id=?", score, score, judgesJson, id);
+    }
+
+    /** 终局 AI 分出来后，记录页的历史总分也要跟着改，否则两处分数不一致。 */
+    public void updateRecordScore(String matchId, int total) {
+        jdbc.update("update sy_record set total=? where match_id=?", total, matchId);
     }
 
     /**
