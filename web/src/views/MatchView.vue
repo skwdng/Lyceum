@@ -60,7 +60,8 @@ const effectiveLen = computed(() => (speechText.value.match(/[\p{L}\p{N}]/gu) ||
 const speechAction = computed(() => {
   if (debate.waiting) return 'none';
   if (debate.hasTyping()) return 'expand';
-  if (debate.aiState === 'ready') return 'expand';
+  // 已生成但没有在打字的条目（历史回放/已经显示完）不再给「显示全文」，否则点了没反应
+  if (debate.aiState === 'ready') return 'none';
   return 'nudge';
 });
 const speechText = computed(() => {
