@@ -521,7 +521,8 @@ public class MatchService {
                 if (planted.type() != null) {
                     store.insertFlaw(id, step + 1, planted.type());
                     hub.emit(id, "flaw", Map.of("step", step + 1, "seat", seat,
-                            "options", FlawService.TYPES));
+                            "options", FlawService.TYPES,
+                            "sentence", FlawService.sentenceOf(planted.type())));
                 }
                 advance(id, m, steps, step);
                 attempts.remove(akey);
@@ -556,7 +557,8 @@ public class MatchService {
 
         boolean hit = planted.equals(type);
         store.markFlaw(matchId, step, hit);
-        return Map.of("ok", true, "hit", hit, "correct", planted, "chosen", type);
+        return Map.of("ok", true, "hit", hit, "correct", planted, "chosen", type,
+                "explain", FlawService.explain(planted));
     }
 
     /** 这一轮已经作答过就返回当时的 hit（Boolean），没作答返回 null。 */

@@ -49,4 +49,24 @@ public class FlawService {
     public boolean correct(String plantedType, String chosenType) {
         return plantedType != null && plantedType.equals(chosenType);
     }
+
+    /** 这个类型对应的埋雷原句，前端用来高亮“你要判的就是这一句”。 */
+    public static String sentenceOf(String type) {
+        if (type == null) return "";
+        return BOMBS.stream().filter(b -> b.type().equals(type))
+                .map(Bomb::sentence).findFirst().orElse("");
+    }
+
+    /** 答完后给一句判定依据，避免“为什么是这个答案”说不清。 */
+    public static String explain(String type) {
+        if (type == null) return "";
+        return switch (type) {
+            case "以偏概全" -> "用“我身边的同学”这种小样本推“所有人”，样本不足以支持全称结论。";
+            case "诉诸权威" -> "用“很多专家说过”代替论证；权威意见不能替代结论本身的理由。";
+            case "未证前提" -> "把“这是常识/不用赘述”当前提，恰恰跳过了最需要证明的那一步。";
+            case "偷换概念" -> "把“可执行”偷换成“必须立刻执行”，两个概念不等价。";
+            case "循环论证" -> "用结论本身证明结论，没有给出独立理由。";
+            default -> "";
+        };
+    }
 }
