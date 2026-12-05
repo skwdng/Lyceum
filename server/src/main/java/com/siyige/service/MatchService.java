@@ -477,6 +477,7 @@ public class MatchService {
             log.error("对局 {} 第 {} 步连续生成 {} 次仍未推进，判 ABANDONED", id, step + 1, tries);
             attempts.remove(akey);
             generating.remove(id);
+            genStartedAt.remove(id);
             try { store.finishMatch(id, "ABANDONED", 0); } catch (Exception ignore) { }
             return;
         }
@@ -528,6 +529,7 @@ public class MatchService {
                 log.warn("AI 生成失败 match={} step={}: {}", id, step, e.toString());
             } finally {
                 generating.remove(id);
+                genStartedAt.remove(id);
             }
         });
     }

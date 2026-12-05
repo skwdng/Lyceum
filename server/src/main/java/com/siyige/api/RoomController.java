@@ -60,7 +60,7 @@ public class RoomController {
     @GetMapping("/{code}")
     public Map<String, Object> detail(@PathVariable String code) {
         String uid = UserContext.requireId();
-        Map<String, Object> out = rooms.detail(code, uid);
+        Map<String, Object> out = new java.util.LinkedHashMap<>(rooms.detail(code, uid));
         out.put("viewer", uid);       // 页面用它校验「当前 token 和 auth.user 是否同一个人」
         return out;
     }
