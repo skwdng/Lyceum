@@ -1102,8 +1102,8 @@ const verdictOf = (t) => (t.typing ? '' : '');
           </div>
 
           <!-- 对方回合：只占一行提示，不挡输入框（你可以在对方说话时先写好） -->
-          <div v-if="!debate.waiting && !finished" class="waiting">
-            <span>{{ debate.hasTyping() ? '对方正在说话…' : '对方正在思考…' }}</span>
+          <div v-if="(!debate.waiting || debate.hasTyping()) && !finished" class="waiting">
+            <span>{{ debate.hasTyping() ? '对方还有内容在显示…' : '对方正在思考…' }}</span>
             <button
               v-if="debate.kind === 'solo' && speechAction === 'expand'"
               class="btn sm ghost"
