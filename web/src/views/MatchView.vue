@@ -476,6 +476,7 @@ onBeforeUnmount(() => {
   debate.stopPoll();
   debate.stopClock();
   debate.stopTyping();
+  if (scoringTimer) { clearInterval(scoringTimer); scoringTimer = null; }
   // 手机端自适应：拆掉监听，别把 --mv-chat-h 留在 <html> 上影响别的页面
   if (fitRO) { fitRO.disconnect(); fitRO = null; }
   window.removeEventListener('resize', queueMobileFit);
@@ -558,6 +559,20 @@ const scoreScoring = computed(() => {
   const m = debate.match || {};
   return m.score_status === 'SCORING';
 });
+const scoringElapsed = ref(0);
+let scoringTimer = null;
+const scoringHint = computed(() =>
+  scoringElapsed.value < 10 ? '预计 5–10 秒' : '仍在合议，最多约 20 秒'
+);
+watch(scoreScoring, (v) => {
+  if (scoringTimer) { clearInterval(scoringTimer); scoringTimer = null; }
+  if (!v) { scoringElapsed.value = 0; return; }
+  const started = Date.now();
+  scoringElapsed.value = 0;
+  scoringTimer = setInterval(() => {
+    scoringElapsed.value = Math.floor((Date.now() - started) / 1000);
+  }, 1000);
+}, { immediate: true });
 watch(
   () => (debate.match || {}).score_status,
   (v) => {
@@ -997,7 +1012,11 @@ const verdictOf = (t) => (t.typing ? '' : '');
         <div v-if="finishedTotal != null" class="fin-score">
           <b>{{ finishedTotal }}</b><small>分</small>
         </div>
-        <div v-else class="fin-score"><b>{{ scoreScoring ? 'AI 评委合议中…' : '待出分' }}</b></div>
+        <div v-else class="fin-score scoring" role="status" aria-live="polite">
+          <span class="score-spin" aria-hidden="true"></span>
+          <b>{{ scoreScoring ? 'AI 评委合议中' : '待出分' }}</b>
+          <small v-if="scoreScoring">{{ scoringHint }}</small>
+        </div>
       </div>
       <div class="fin-meta">
         <span v-if="finishedDuration">用时 {{ finishedDuration }}</span>
@@ -1665,6 +1684,15 @@ const verdictOf = (t) => (t.typing ? '' : '');
   overflow-wrap: anywhere;
 }
 .fin-score { flex: 0 0 auto; text-align: right; }
+.fin-score.scoring { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.fin-score.scoring b { font-size: 14px; letter-spacing: 0; }
+.fin-score.scoring small { margin-left: 0; }
+.score-spin {
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid var(--line); border-top-color: var(--accent);
+  animation: score-spin 0.8s linear infinite;
+}
+@keyframes score-spin { to { transform: rotate(360deg); } }
 .fin-score b { font-size: 28px; font-weight: 800; color: var(--accent); letter-spacing: -1px; }
 .fin-score small { font-size: 12px; color: var(--muted); margin-left: 2px; }
 .fin-meta {
