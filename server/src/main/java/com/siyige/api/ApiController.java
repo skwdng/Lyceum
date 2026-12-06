@@ -422,6 +422,36 @@ public class ApiController {
 
     // ---------- 记录 / 画像 ----------
 
+    /** 社区帖里「转发的那一场」卡片数据（公开摘要，不含逐句原文）。 */
+    /**
+     * 被别人点开「分享出来的记录」：只有**作者真的发过帖子**（正文带记录引用）才放行。
+     * 返回同一套 match / review 结构，前端复用记录页渲染，只是顶部提示「作者分享」。
+     */
+    @GetMapping("/records/{matchId}/shared")
+    public Map<String, Object> sharedRecord(@PathVariable String matchId) throws Exception {
+        if (!store.isSharedInPost(matchId)) {
+            throw new IllegalStateException("NOT_SHARED: 这场没有被作者分享过");
+        }
+        Map<String, Object> m = store.match(matchId);
+        if (m == null) throw new IllegalStateException("NOT_FOUND: 对局不存在");
+        Map<String, Object> safe = new java.util.LinkedHashMap<>();
+        safe.put("id", m.get("id"));
+        safe.put("topic_title", m.get("topic_title"));
+        safe.put("my_seats", m.get("my_seats"));
+        safe.put("status", m.get("status"));
+        safe.put("total_score", m.get("total_score"));
+        safe.put("mode", m.get("mode"));
+        Map<String, Object> out = new java.util.LinkedHashMap<>();
+        out.put("ok", true);
+        out.put("shared", true);
+        out.put("match", safe);
+        out.put("review", matches.review(matchId));
+        return out;
+    }
+    @GetMapping("/records/{matchId}/card")
+    public Map<String, Object> recordCard(@PathVariable String matchId) {
+        return matches.card(matchId);
+    }
     @GetMapping("/records")
     public List<Map<String, Object>> records() {
         // 只查自己的：不再收 ?userId=，身份来自令牌

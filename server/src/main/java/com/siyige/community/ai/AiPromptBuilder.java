@@ -47,6 +47,8 @@ public final class AiPromptBuilder {
     private static final int COMMENT_MAX = 200;
     /** 拼装后 user 消息的硬上限，超了截断（兜底，不是业务截断）。 */
     private static final int USER_MAX = 6000;
+    /** 转发的对局记录最多带入多少字（逐句已在外层截断，这里是兜底）。 */
+    private static final int RECORD_MAX = 2400;
 
     private AiPromptBuilder() {}
 
@@ -60,6 +62,18 @@ public final class AiPromptBuilder {
     public static String buildUser(Map<String, Object> post,
                                    List<Map<String, Object>> recentComments,
                                    String question) {
+        return buildUser(post, recentComments, question, null);
+    }
+
+    /**
+     * 带「转发的对局记录」的版本（2026-12-06）：社区 AI 的一个工具。
+     * 帖子正文里带记录标记时，把那一场的摘要 + 逐句（截断）拼进来，AI 才能引用「第几步、哪一句」。
+     * 记录为 null / 空 = 与旧行为完全一致。
+     */
+    public static String buildUser(Map<String, Object> post,
+                                   List<Map<String, Object>> recentComments,
+                                   String question,
+                                   String recordDigest) {
         StringBuilder sb = new StringBuilder(1024);
 
         sb.append("【帖子】").append(text(post == null ? null : post.get("title"))).append('\n');
@@ -84,6 +98,11 @@ public final class AiPromptBuilder {
         // 中性措辞：触发 AI 有两种情况（@ 它 / 直接回复它的评论），回复场景里用户并没有 @ ——
         // 写成「题目里 @ 我的那句话」会误导模型，让它以为对方在点名
         sb.append("【对方这句话】\n").append(clip(text(question), POST_BODY_MAX)).append('\n');
+        if (recordDigest != null && !recordDigest.isBlank()) {
+            sb.append("\n【这场对局记录】\n").append(clip(recordDigest, RECORD_MAX)).append('\n');
+            sb.append("（这是帖子作者主动转发到本贴的对局记录。回答时可以引用具体是第几步、哪一句；"
+                    + "如果记录里没有能支撑你判断的内容，就直说记录里看不出来，不要编。）\n");
+        }
         sb.append("\n请直接给出你的回复正文（不要带「回复：」这类前缀，不要加署名）。");
 
         return clip(sb.toString(), USER_MAX);

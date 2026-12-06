@@ -14,10 +14,11 @@
  */
 import { ref, computed, onMounted, nextTick, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import RecordRefCard from '../components/RecordRefCard.vue';
 import { communityApi } from '../api.js';
 import { useAuthStore } from '../stores/auth.js';
 import { useMetaStore } from '../stores/meta.js';
-import { markdown, mentionify, esc } from '../utils/markdown.js';
+import { splitRecords, markdown, mentionify, esc } from '../utils/markdown.js';
 import { fmt, initial, typeName, typeClass, normalizePost, normalizeComment, normalizeList, errText } from '../utils/community.js';
 import { useMention } from '../composables/useMention.js';
 import { toast } from '../utils/toast.js';
@@ -47,7 +48,8 @@ const loading = ref(true);
 const meId = computed(() => (auth.user && auth.user.id) || '');
 const isMine = computed(() => !!post.value && !!meId.value && String(post.value.authorId) === String(meId.value));
 const topic = computed(() => (post.value ? post.value.topicTitle || topicName(post.value.topicId) : ''));
-const bodyHtml = computed(() => (post.value ? markdown(post.value.body) : ''));
+// 2026-12-06：正文里可能带「转发的一场记录」，拆成段落渲染，中间插卡片
+const bodySegs = computed(() => (post.value ? splitRecords(post.value.body) : []));
 const commentPages = computed(() => Math.max(1, Math.ceil(commentTotal.value / 10)));
 
 function topicName(id) {
@@ -362,7 +364,12 @@ function gotoTag(id) {
             </div>
           </div>
 
-          <div class="post-body" v-html="bodyHtml"></div>
+          <div class="post-body">
+        <template v-for="(seg, i) in bodySegs" :key="i">
+          <RecordRefCard v-if="seg.type === 'record'" :match-id="seg.id" />
+          <div v-else v-html="seg.html"></div>
+        </template>
+      </div>
 
           <!-- T2：完整标签（点任意一个回列表并按它筛选） -->
           <div v-if="post.tags && post.tags.length" class="post-tags" data-panel="post-tags" style="margin-top: 16px">

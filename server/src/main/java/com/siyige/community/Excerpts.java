@@ -22,6 +22,8 @@ public final class Excerpts {
     /** 生成摘要；入参可为 null。 */
     public static String of(String markdown) {
         String plain = stripMarkdown(markdown == null ? "" : markdown);
+        // 2026-12-06：转发的对局记录标记不是正文，别让它出现在列表摘要里
+        plain = plain.replaceAll("\\[\\[record:[^\\]]+\\]\\]", " ");
         plain = plain.replaceAll("\\s+", " ").trim();
         if (plain.isEmpty()) return EMPTY;
 

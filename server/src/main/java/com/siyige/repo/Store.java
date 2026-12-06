@@ -131,6 +131,21 @@ public class Store {
                 step, at, id, step);
     }
 
+    /**
+     * 这一场是否被某条**可见帖子**转发过（判定「可以对别人公开」的唯一依据）。
+     * 只认两种正文写法：[[record:<id>]] 与 #/records/<id>。
+     */
+    public boolean isSharedInPost(String matchId) {
+        if (matchId == null || matchId.isBlank()) return false;
+        try {
+            Integer n = jdbc.queryForObject(
+                    "select count(*) from sy_post where status = 1 and (body like ? or body like ?)",
+                    Integer.class, "%[[record:" + matchId + "]]%", "%#/records/" + matchId + "%");
+            return n != null && n > 0;
+        } catch (Exception e) {
+            return false;
+        }
+    }
     public Map<String, Object> match(String id) {
         List<Map<String, Object>> rows = jdbc.queryForList("select * from sy_match where id=?", id);
         return rows.isEmpty() ? null : lower(rows.get(0));

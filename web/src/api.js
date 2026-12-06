@@ -119,7 +119,11 @@ export const baseApi = {
   shortlink: (target) => http.post('/api/shortlinks', { target }),
   /** n>0 只看最近 n 场；0/省略 = 全部（累计滑动平均） */
   diag: (n) => http.get('/api/diag' + (n > 0 ? '?n=' + n : '')),
-  records: () => http.get('/api/records')
+  records: () => http.get('/api/records'),
+  /** 社区帖里「转发的那一场」卡片（公开摘要） */
+  recordCard: (matchId) => http.get('/api/records/' + matchId + '/card'),
+  /** 别人分享出来的记录（作者发过帖才可看） */
+  sharedRecord: (matchId) => http.get('/api/records/' + matchId + '/shared')
 };
 
 // ==================== 通知（批 1） ====================

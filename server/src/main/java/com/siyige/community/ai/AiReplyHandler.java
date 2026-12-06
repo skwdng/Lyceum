@@ -53,6 +53,8 @@ public class AiReplyHandler {
     private final NotificationService notifications;
     private final LlmClient llm;
     private final StringRedisTemplate redis;
+    /** 社区 AI 的工具：读被转发的对局记录（2026-12-06）。 */
+    private final MatchRecordTool recordTool;
 
     /**
      * @param comments 用 {@code @Lazy} 打断循环依赖：
@@ -61,12 +63,13 @@ public class AiReplyHandler {
      */
     public AiReplyHandler(CommunityRepo repo, @Lazy CommentService comments,
                           NotificationService notifications, LlmClient llm,
-                          StringRedisTemplate redis) {
+                          StringRedisTemplate redis, MatchRecordTool recordTool) {
         this.repo = repo;
         this.comments = comments;
         this.notifications = notifications;
         this.llm = llm;
         this.redis = redis;
+        this.recordTool = recordTool;
     }
 
     /**
@@ -126,7 +129,10 @@ public class AiReplyHandler {
         }
 
         List<Map<String, Object>> recent = repo.listRecentForAi(postId, RECENT_LIMIT);
-        String userMsg = AiPromptBuilder.buildUser(post, recent, question);
+        // 帖子里转发了对局记录 → 让 AI 能读到（工具调用失败就退回空，行为与旧版一致）
+        String refId = MatchRecordTool.matchIdOf(str(post.get("body")));
+        String recordDigest = refId == null ? "" : recordTool.digest(refId);
+        String userMsg = AiPromptBuilder.buildUser(post, recent, question, recordDigest);
 
         String reply;
         try {
@@ -151,6 +157,8 @@ public class AiReplyHandler {
         log.info("AI 已回复 postId={} asker={} aiCommentId={} rootId={} 长度={}",
                 postId, askerId, aiCommentId, rootId, reply.length());
     }
+
+    private static String str(Object v) { return v == null ? "" : String.valueOf(v); }
 
     /** 结果层判重：评论看「这条评论下有没有 AI 回复」，发帖看「这个帖子下有没有 AI 的楼」。 */
     private boolean alreadyAnswered(long postId, Long commentId) {

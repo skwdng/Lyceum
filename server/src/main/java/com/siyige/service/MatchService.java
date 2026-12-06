@@ -1495,6 +1495,24 @@ public class MatchService {
 
     // ---------- 工具 ----------
 
+    /**
+     * 社区里「转发的那一场」卡片：只给可公开的摘要（辩题 / 席位 / 得分 / 发言数），
+     * **不含逐句原文** —— 原文只在正主自己的记录页里看。
+     */
+    public Map<String, Object> card(String matchId) {
+        Map<String, Object> m = store.match(matchId);
+        if (m == null) return Map.of("ok", false, "reason", "NOT_FOUND");
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("ok", true);
+        out.put("matchId", matchId);
+        out.put("topic", str(m.get("topic_title")));
+        out.put("seats", str(m.get("my_seats")));
+        out.put("status", str(m.get("status")));
+        Object ts = m.get("total_score");
+        out.put("total", ts == null ? null : num(ts));
+        out.put("turns", store.turns(matchId).size());
+        return out;
+    }
     private Map<String, Object> require(String matchId) {
         Map<String, Object> m = store.match(matchId);
         if (m == null) throw new IllegalArgumentException("对局不存在: " + matchId);

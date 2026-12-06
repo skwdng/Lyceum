@@ -14,12 +14,14 @@
  */
 import { ref, computed, onMounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { debateApi } from '../api.js';
+import { baseApi, debateApi } from '../api.js';
 
 const route = useRoute();
 const router = useRouter();
 
 const loading = ref(true);
+/** 这一页是「看别人分享的记录」而不是自己的（顶部提示用） */
+const sharedView = ref(false);
 const error = ref('');
 const detail = ref(null);    // /api/matches/{id}
 const reviewed = ref(null);  // /api/matches/{id}/review
@@ -100,14 +102,25 @@ async function load() {
   error.value = '';
   detail.value = null;
   reviewed.value = null;
+  sharedView.value = false;
   try {
     // 两个请求互不依赖，并行发；任一失败都按「打不开」处理（403 = 不是你的对局）
     const [d, r] = await Promise.all([debateApi.match(matchId.value), debateApi.review(matchId.value)]);
     detail.value = d || null;
     reviewed.value = r || null;
   } catch (e) {
+    // 2026-12-06：不是正主 → 退回「别人分享出来的记录」（作者发过帖才放行）
+    try {
+      const s = await baseApi.sharedRecord(matchId.value);
+      if (s && s.ok) {
+        detail.value = { match: s.match };
+        reviewed.value = s.review;
+        sharedView.value = true;
+        return;
+      }
+    } catch (e2) { /* 分享接口也打不开，往下走统一报错 */ }
     const code = e && e.code;
-    if (code === 'FORBIDDEN' || code === 'MATCH_NOT_FOUND') error.value = '这一场不在了，或者不属于你';
+    if (code === 'FORBIDDEN' || code === 'MATCH_NOT_FOUND') error.value = '这一场没有被分享出来，只有作者本人能看';
     else error.value = (e && e.message) || '加载失败';
   } finally {
     loading.value = false;
@@ -126,6 +139,7 @@ watch(matchId, (v, old) => {
     <a style="font-size: 13px; color: var(--accent); cursor: pointer" @click="back">← 辩论记录</a>
   </div>
 
+<div v-if="sharedView" class="card" style="margin-bottom: 10px; padding: 10px 14px; font-size: 13px; color: var(--muted)">这一场是其他辩手分享到社区的记录，你可以看完整复盘，但不能修改。</div>
   <div v-if="loading" class="card"><div class="empty">加载中…</div></div>
   <div v-else-if="error" class="card"><div class="empty">{{ error }}</div></div>
 

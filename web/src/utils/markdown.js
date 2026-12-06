@@ -37,7 +37,33 @@ function inline(s) {
   return t;
 }
 
+
+/** 帖子正文里的「转发的对局记录」标记：[[record:m9324a4c326]] 或 #/records/m9324a4c326 */
+export const RECORD_RE = /\[\[record:([A-Za-z0-9_-]{6,40})\]\]|#\/records\/([A-Za-z0-9_-]{6,40})/g;
+
+/**
+ * 把正文拆成「富文本段」和「记录卡片段」，供渲染时**中间插入卡片**。
+ * 返回 [{ type: 'html', html }, { type: 'record', id }, ...]
+ * 没有标记时就是一段 html，行为与原来 v-html 一致。
+ */
+export function splitRecords(text) {
+  const src = String(text == null ? '' : text);
+  const out = [];
+  let last = 0;
+  const re = new RegExp(RECORD_RE.source, 'g');
+  let m;
+  while ((m = re.exec(src)) !== null) {
+    const before = src.slice(last, m.index);
+    if (before.trim()) out.push({ type: 'html', html: markdown(before) });
+    out.push({ type: 'record', id: m[1] || m[2] });
+    last = m.index + m[0].length;
+  }
+  const tail = src.slice(last);
+  if (tail.trim() || !out.length) out.push({ type: 'html', html: markdown(tail) });
+  return out;
+}
 export function markdown(text) {
+  text = String(text == null ? '' : text).replace(/\[\[record:[^\]]+\]\]/g, '');
   const src = String(text == null ? '' : text).replace(/\r/g, '');
   return src
     .split(/\n{2,}/)

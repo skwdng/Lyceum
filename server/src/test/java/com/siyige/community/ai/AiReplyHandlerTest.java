@@ -33,6 +33,7 @@ class AiReplyHandlerTest {
     private StringRedisTemplate redis;
     private ValueOperations<String, String> values;
     private AiReplyHandler handler;
+    private MatchRecordTool recordTool;
 
     @SuppressWarnings("unchecked")
     @BeforeEach
@@ -56,7 +57,9 @@ class AiReplyHandlerTest {
         when(repo.findPost(7L)).thenReturn(post);
         when(repo.listRecentForAi(7L, AiReplyHandler.RECENT_LIMIT)).thenReturn(List.of());
 
-        handler = new AiReplyHandler(repo, comments, notifications, llm, redis);
+        // 2026-12-06：多了「读转发记录」的工具；本用例的帖子里没有记录标记，工具不会被调用
+        recordTool = mock(MatchRecordTool.class);
+        handler = new AiReplyHandler(repo, comments, notifications, llm, redis, recordTool);
     }
 
     private Map<String, String> fields(String commentId, String rootId) {

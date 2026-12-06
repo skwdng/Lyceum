@@ -287,7 +287,7 @@ code[data-v-10edeaa1] { font-family: Consolas, monospace; font-size: 11px; backg
 }
 
 /* 逐句正文：原样换行、长文自动折行，不截断；超时/敷衍的句子由行内色值变灰 */
-.rec-turn-body[data-v-5ecad17e] {
+.rec-turn-body[data-v-e997e4a8] {
   margin-top: 6px;
   font-size: 13.5px;
   line-height: 1.75;
@@ -1079,12 +1079,12 @@ to { transform: rotate(360deg);
 /* 只写本批新增的两块（focus 卡 + 评分口径面板）；其余沿用 style.css 的 .card / .dim / .tag */
 
 /* ---- 抓漏明细（2026-11-28） ---- */
-.flaw-list[data-v-50c266e9] {
+.flaw-list[data-v-c2e0aed0] {
   margin-top: 12px;
   border-top: 1px solid var(--line, var(--line-soft));
   padding-top: 10px;
 }
-.flaw-head-line[data-v-50c266e9] {
+.flaw-head-line[data-v-c2e0aed0] {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -1092,17 +1092,17 @@ to { transform: rotate(360deg);
   color: var(--muted);
   margin-bottom: 6px;
 }
-.flaw-count[data-v-50c266e9] {
+.flaw-count[data-v-c2e0aed0] {
   color: var(--muted);
 }
-.flaw-row[data-v-50c266e9] {
+.flaw-row[data-v-c2e0aed0] {
   padding: 7px 0;
   border-top: 1px dashed var(--line, var(--line-soft));
 }
-.flaw-row[data-v-50c266e9]:first-of-type {
+.flaw-row[data-v-c2e0aed0]:first-of-type {
   border-top: none;
 }
-.flaw-meta[data-v-50c266e9] {
+.flaw-meta[data-v-c2e0aed0] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1110,34 +1110,34 @@ to { transform: rotate(360deg);
   font-size: 12px;
   color: var(--muted);
 }
-.flaw-seg[data-v-50c266e9] {
+.flaw-seg[data-v-c2e0aed0] {
   color: var(--text-2);
 }
-.flaw-type[data-v-50c266e9] {
+.flaw-type[data-v-c2e0aed0] {
   padding: 0 6px;
   border-radius: 4px;
   background: var(--warn-weak);
   color: var(--warn-ink);
   font-size: 11.5px;
 }
-.flaw-hit[data-v-50c266e9] {
+.flaw-hit[data-v-c2e0aed0] {
   padding: 0 6px;
   border-radius: 4px;
   font-size: 11.5px;
 }
-.flaw-hit.hit[data-v-50c266e9] {
+.flaw-hit.hit[data-v-c2e0aed0] {
   background: var(--ok-weak);
   color: var(--ok);
 }
-.flaw-hit.miss[data-v-50c266e9] {
+.flaw-hit.miss[data-v-c2e0aed0] {
   background: var(--danger-weak);
   color: var(--danger);
 }
-.flaw-hit.none[data-v-50c266e9] {
+.flaw-hit.none[data-v-c2e0aed0] {
   background: var(--panel-on);
   color: var(--muted);
 }
-.flaw-quote[data-v-50c266e9] {
+.flaw-quote[data-v-c2e0aed0] {
   margin-top: 4px;
   font-size: 13px;
   line-height: 1.7;
@@ -1146,14 +1146,14 @@ to { transform: rotate(360deg);
 }
 
 /* ---------- 总分卡注脚 ---------- */
-.score-note[data-v-50c266e9] {
+.score-note[data-v-c2e0aed0] {
   margin-top: var(--space-1);
   font-size: var(--fs-12);
   color: var(--muted-3);
 }
 
 /* ---------- 本场最该改的一件事（对照 docs/mockups/复盘页-口径面板.html） ---------- */
-.focus-card[data-v-50c266e9] {
+.focus-card[data-v-c2e0aed0] {
   background: var(--accent-weak);
   border: 1px solid var(--accent-line);
   border-left: 3px solid var(--accent);
@@ -1162,7 +1162,7 @@ to { transform: rotate(360deg);
   margin-bottom: var(--space-3);
   min-width: 0;
 }
-.focus-kicker[data-v-50c266e9] {
+.focus-kicker[data-v-c2e0aed0] {
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -1172,7 +1172,7 @@ to { transform: rotate(360deg);
   color: var(--accent);
   letter-spacing: 0.5px;
 }
-.focus-kicker[data-v-50c266e9]::before {
+.focus-kicker[data-v-c2e0aed0]::before {
   content: "";
   width: 6px;
   height: 6px;
@@ -1180,7 +1180,7 @@ to { transform: rotate(360deg);
   background: var(--accent);
   flex-shrink: 0;
 }
-.focus-tag[data-v-50c266e9] {
+.focus-tag[data-v-c2e0aed0] {
   font-size: var(--fs-12);
   font-weight: var(--fw-normal);
   letter-spacing: 0;
@@ -1189,14 +1189,14 @@ to { transform: rotate(360deg);
   border-radius: var(--radius-sm);
   padding: 0 6px;
 }
-.focus-hd[data-v-50c266e9] {
+.focus-hd[data-v-c2e0aed0] {
   display: flex;
   align-items: baseline;
   gap: 10px;
   flex-wrap: wrap;
   margin-top: var(--space-2);
 }
-.focus-title[data-v-50c266e9] {
+.focus-title[data-v-c2e0aed0] {
   font-size: var(--fs-16);
   line-height: 1.45;
   font-weight: var(--fw-bold);
@@ -1204,13 +1204,13 @@ to { transform: rotate(360deg);
   overflow-wrap: anywhere;
   word-break: break-word;
 }
-.focus-score[data-v-50c266e9] {
+.focus-score[data-v-c2e0aed0] {
   font-family: var(--font-mono);
   font-size: var(--fs-14);
   font-weight: var(--fw-bold);
   color: var(--accent);
 }
-.focus-score i[data-v-50c266e9] {
+.focus-score i[data-v-c2e0aed0] {
   font-style: normal;
   font-family: var(--font-sans);
   font-size: var(--fs-12);
@@ -1218,14 +1218,14 @@ to { transform: rotate(360deg);
   color: var(--muted);
   margin-left: 1px;
 }
-.focus-weight[data-v-50c266e9] {
+.focus-weight[data-v-c2e0aed0] {
   font-size: var(--fs-12);
   color: var(--warn-ink);
   background: var(--warn-weak);
   border-radius: var(--radius-sm);
   padding: 1px 8px;
 }
-.focus-reason[data-v-50c266e9] {
+.focus-reason[data-v-c2e0aed0] {
   margin-top: var(--space-2);
   font-size: var(--fs-13);
   line-height: var(--lh-body);
@@ -1235,7 +1235,7 @@ to { transform: rotate(360deg);
 }
 
 /* ---------- 评分口径 ---------- */
-.rubric[data-v-50c266e9] {
+.rubric[data-v-c2e0aed0] {
   margin-top: var(--space-4);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
@@ -1243,7 +1243,7 @@ to { transform: rotate(360deg);
   overflow: hidden;
   min-width: 0;
 }
-.rubric-toggle[data-v-50c266e9] {
+.rubric-toggle[data-v-c2e0aed0] {
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -1258,18 +1258,18 @@ to { transform: rotate(360deg);
   border: none;
   cursor: pointer;
 }
-.rubric-toggle[data-v-50c266e9]:hover { background: var(--accent-weak);
+.rubric-toggle[data-v-c2e0aed0]:hover { background: var(--accent-weak);
 }
-.rubric-toggle[data-v-50c266e9]:focus-visible {
+.rubric-toggle[data-v-c2e0aed0]:focus-visible {
   outline: var(--focus-w) solid var(--accent);
   outline-offset: -2px;
   border-radius: var(--radius-sm);
 }
-.rubric-caret[data-v-50c266e9] { width: 10px; flex-shrink: 0; color: var(--muted);
+.rubric-caret[data-v-c2e0aed0] { width: 10px; flex-shrink: 0; color: var(--muted);
 }
-.rubric-title[data-v-50c266e9] { flex-shrink: 0; font-weight: var(--fw-semi);
+.rubric-title[data-v-c2e0aed0] { flex-shrink: 0; font-weight: var(--fw-semi);
 }
-.rubric-meta[data-v-50c266e9] {
+.rubric-meta[data-v-c2e0aed0] {
   flex: 1;
   min-width: 0;
   display: flex;
@@ -1279,20 +1279,20 @@ to { transform: rotate(360deg);
   color: var(--muted);
   overflow-wrap: anywhere;
 }
-.rubric-hint[data-v-50c266e9] { flex-shrink: 0; font-size: var(--fs-12); color: var(--accent);
+.rubric-hint[data-v-c2e0aed0] { flex-shrink: 0; font-size: var(--fs-12); color: var(--accent);
 }
-.nowrap[data-v-50c266e9] { white-space: nowrap;
+.nowrap[data-v-c2e0aed0] { white-space: nowrap;
 }
-.rubric-body[data-v-50c266e9] { padding: 0 var(--space-3) var(--space-3);
+.rubric-body[data-v-c2e0aed0] { padding: 0 var(--space-3) var(--space-3);
 }
-.rubric-note[data-v-50c266e9] {
+.rubric-note[data-v-c2e0aed0] {
   margin-bottom: var(--space-2);
   font-size: var(--fs-12);
   line-height: var(--lh-body);
   color: var(--text-2);
   overflow-wrap: anywhere;
 }
-.rubric-list[data-v-50c266e9] {
+.rubric-list[data-v-c2e0aed0] {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -1300,31 +1300,31 @@ to { transform: rotate(360deg);
   flex-direction: column;
   gap: var(--space-2);
 }
-.rubric-row[data-v-50c266e9] {
+.rubric-row[data-v-c2e0aed0] {
   background: var(--panel);
   border: 1px solid var(--line-soft);
   border-radius: var(--radius-md);
   padding: 10px;
   min-width: 0;
 }
-.rubric-head[data-v-50c266e9] {
+.rubric-head[data-v-c2e0aed0] {
   display: flex;
   align-items: baseline;
   gap: var(--space-2);
   flex-wrap: wrap;
   min-width: 0;
 }
-.rubric-name[data-v-50c266e9] { font-size: var(--fs-13); color: var(--text);
+.rubric-name[data-v-c2e0aed0] { font-size: var(--fs-13); color: var(--text);
 }
-.rubric-score[data-v-50c266e9] {
+.rubric-score[data-v-c2e0aed0] {
   font-family: var(--font-mono);
   font-size: var(--fs-13);
   font-weight: var(--fw-bold);
   color: var(--accent);
 }
-.rubric-score.low[data-v-50c266e9] { color: var(--warn-ink);
+.rubric-score.low[data-v-c2e0aed0] { color: var(--warn-ink);
 }
-.rubric-score i[data-v-50c266e9] {
+.rubric-score i[data-v-c2e0aed0] {
   font-style: normal;
   font-family: var(--font-sans);
   font-size: var(--fs-12);
@@ -1332,11 +1332,11 @@ to { transform: rotate(360deg);
   color: var(--muted);
   margin-left: 1px;
 }
-.rubric-weight[data-v-50c266e9] { margin-left: auto; font-size: var(--fs-12); color: var(--muted);
+.rubric-weight[data-v-c2e0aed0] { margin-left: auto; font-size: var(--fs-12); color: var(--muted);
 }
-.rubric-weight[data-v-50c266e9]::before { content: "权重"; margin-right: var(--space-1);
+.rubric-weight[data-v-c2e0aed0]::before { content: "权重"; margin-right: var(--space-1);
 }
-.rubric-line[data-v-50c266e9] {
+.rubric-line[data-v-c2e0aed0] {
   display: flex;
   gap: 6px;
   margin-top: 5px;
@@ -1344,38 +1344,38 @@ to { transform: rotate(360deg);
   line-height: var(--lh-body);
   min-width: 0;
 }
-.rubric-key[data-v-50c266e9] { flex-shrink: 0; width: 52px; color: var(--muted);
+.rubric-key[data-v-c2e0aed0] { flex-shrink: 0; width: 52px; color: var(--muted);
 }
-.rubric-val[data-v-50c266e9] {
+.rubric-val[data-v-c2e0aed0] {
   flex: 1;
   min-width: 0;
   color: var(--text-2);
   overflow-wrap: anywhere;
   word-break: break-word;
 }
-.rubric-val.quote[data-v-50c266e9] {
+.rubric-val.quote[data-v-c2e0aed0] {
   background: var(--panel-3);
   border-left: 2px solid var(--line-strong);
   border-radius: 2px;
   padding-left: 6px;
 }
-.rubric-val.miss[data-v-50c266e9] { color: var(--muted-3);
+.rubric-val.miss[data-v-c2e0aed0] { color: var(--muted-3);
 }
 
 /* 原句 / 复盘正文里的超长串不撑破容器 */
-.ev[data-v-50c266e9] { overflow-wrap: anywhere; word-break: break-word;
+.ev[data-v-c2e0aed0] { overflow-wrap: anywhere; word-break: break-word;
 }
 
 /* ---------- 窄屏（375px）：口径表降级成卡片，每维竖排，不横向滚 ---------- */
 @media (max-width: 520px) {
-.focus-card[data-v-50c266e9] { padding: var(--space-3) var(--space-4);
+.focus-card[data-v-c2e0aed0] { padding: var(--space-3) var(--space-4);
 }
-.rubric-head[data-v-50c266e9] { flex-direction: column; align-items: flex-start; gap: 2px;
+.rubric-head[data-v-c2e0aed0] { flex-direction: column; align-items: flex-start; gap: 2px;
 }
-.rubric-weight[data-v-50c266e9] { margin-left: 0;
+.rubric-weight[data-v-c2e0aed0] { margin-left: 0;
 }
   /* 竖排时补出「分数」标签，去掉「分」后缀，避免重复 */
-.rubric-score[data-v-50c266e9]::before {
+.rubric-score[data-v-c2e0aed0]::before {
     content: "分数";
     font-family: var(--font-sans);
     font-size: var(--fs-12);
@@ -1383,22 +1383,22 @@ to { transform: rotate(360deg);
     color: var(--muted);
     margin-right: var(--space-1);
 }
-.rubric-score i[data-v-50c266e9] { display: none;
+.rubric-score i[data-v-c2e0aed0] { display: none;
 }
   /* 逐回合点评：固定列宽在 375px 下会溢出，改成按内容分配 + 兜底横向滚动 */
-.tbl-wrap[data-v-50c266e9] { overflow-x: auto; -webkit-overflow-scrolling: touch;
+.tbl-wrap[data-v-c2e0aed0] { overflow-x: auto; -webkit-overflow-scrolling: touch;
 }
-.tbl-wrap table.t[data-v-50c266e9] { font-size: var(--fs-12);
+.tbl-wrap table.t[data-v-c2e0aed0] { font-size: var(--fs-12);
 }
-.tbl-wrap table.t th[data-v-50c266e9],
-  .tbl-wrap table.t td[data-v-50c266e9] { padding: 6px 4px;
+.tbl-wrap table.t th[data-v-c2e0aed0],
+  .tbl-wrap table.t td[data-v-c2e0aed0] { padding: 6px 4px;
 }
-.tbl-wrap table.t th[data-v-50c266e9] { width: auto !important; white-space: nowrap;
+.tbl-wrap table.t th[data-v-c2e0aed0] { width: auto !important; white-space: nowrap;
 }
-.tbl-wrap table.t th[data-v-50c266e9]:last-child { white-space: normal;
+.tbl-wrap table.t th[data-v-c2e0aed0]:last-child { white-space: normal;
 }
   /* 「有交锋 / 太短」这类短标签不要被挤成竖排 */
-.tbl-wrap .tag[data-v-50c266e9] { white-space: nowrap;
+.tbl-wrap .tag[data-v-c2e0aed0] { white-space: nowrap;
 }
 }
 
@@ -1599,6 +1599,36 @@ to { transform: rotate(360deg);
 }
 .mv-list.scroll[data-v-e35a140c] { max-height: 66vh;
 }
+}
+
+.rec-card[data-v-0fdd5778] {
+  display: flex; align-items: center; gap: 12px;
+  margin: 10px 0; padding: 12px 14px;
+  border: 1px solid var(--line); border-radius: 12px;
+  background: var(--panel-2); cursor: pointer;
+}
+.rec-card[data-v-0fdd5778]:active { background: var(--panel-on);
+}
+.rec-ico[data-v-0fdd5778] {
+  width: 34px; height: 34px; flex: 0 0 34px; border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent); color: #fff; font-weight: 700; font-size: 15px;
+}
+.rec-main[data-v-0fdd5778] { flex: 1; min-width: 0;
+}
+.rec-title[data-v-0fdd5778] {
+  font-size: 14px; font-weight: 600; color: var(--text);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.rec-meta[data-v-0fdd5778] { font-size: 11.5px; color: var(--muted); margin-top: 3px;
+}
+.rec-score[data-v-0fdd5778] { display: flex; align-items: baseline; gap: 2px; color: var(--accent);
+}
+.rec-score b[data-v-0fdd5778] { font-size: 20px;
+}
+.rec-score small[data-v-0fdd5778] { font-size: 11px;
+}
+.rec-go[data-v-0fdd5778] { color: var(--muted-3); font-size: 16px;
 }
 /* ============================================================================
  * 思弈阁设计 tokens —— Lyceum Design Tokens v1

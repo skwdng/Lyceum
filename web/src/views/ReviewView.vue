@@ -322,6 +322,8 @@ const draft = computed(() => {
     '**复盘指出的问题**：',
     (r.value && r.value.problem ? r.value.problem : '（无）'),
     '',
+    // 2026-12-06：带上这句标记，社区里会渲染成一张「这场记录」卡片，AI 也能读这一场
+    (match.value.id ? '[[record:' + match.value.id + ']]' : ''),
     '想请教大家：这一轮如果换个角度反驳，怎么回会更有力？@DeepSeek 也来出个主意。'
   ].join('\n');
 
