@@ -5,7 +5,7 @@
  * 「本场费用」直接用批 1 抽好的 `<BillStrip>`（旧版是 wallet.js 的 billHTML），
  * 避免两处金额口径不一致。
  */
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useDebateStore } from '../stores/debate.js';
 import { useAuthStore } from '../stores/auth.js';
@@ -215,13 +215,11 @@ function hitLabel(h) {
 }
 const flawHits = computed(() => flaws.value.filter((f) => hitState(f.hit) === 'hit').length);
 
-onMounted(async () => {
-  // 支持深链 #/review?match=<id>：刷新/从别处进来时内存里没有 matchId，
-  // 旧版只把它放内存里，一刷新复盘就没了。
-  // 对局 id 是字符串（形如 m9324a4c326），**不能** Number() —— 转成 NaN 就再也取不到复盘了
-  if (!debate.matchId && route.query.match) debate.matchId = String(route.query.match);
+/** 拉这一场需要的一切：评分 / 对局信息 / 抓漏清单 */
+async function loadEverything() {
+  if (!debate.matchId) return;
   if (!debate.review) await debate.loadReview();
-  if (!debate.match && debate.matchId) {
+  if (!debate.match) {
     // 复盘页也要 topic_title / my_seats，但不需要轮询
     try {
       const d = await debateApi.match(debate.matchId);
@@ -230,13 +228,48 @@ onMounted(async () => {
       /* 拿不到就用空壳渲染 */
     }
   }
-  // 抓漏清单：单独一个接口，失败就**隐藏这一块**（不能让整页报错），成功才渲染
+  // 抓漏清单：单独一个接口，失败就隐藏这一块（不能让整页报错），成功才渲染
   try {
-    if (debate.matchId) flaws.value = (await debateApi.flaws(debate.matchId)) || [];
+    flaws.value = (await debateApi.flaws(debate.matchId)) || [];
   } catch (e) {
     flaws.value = [];
   }
+}
+
+/**
+ * 切到指定的一场：把 store 里上一场的缓存全部清掉再加载。
+ *
+ * 2026-12-06 修 bug「先看 A 的复盘，再点 B 还是显示 A」：
+ * 原来只在 store 里没有 matchId 时才采用 URL 的 ?match=，而且 review / match / flaws / panel
+ * 都有「有值就不再拉」的短路 —— 于是从对局列表点第二场时，整页还是第一场的数据。
+ * 现在**只要 URL 带了 ?match=，就以它为准**：id 变了就清缓存。
+ */
+function switchTo(id) {
+  const next = String(id);
+  if (next === debate.matchId) return false;
+  debate.matchId = next;
+  debate.review = null;
+  debate.match = null;
+  debate.panel = null;
+  flaws.value = [];
+  return true;
+}
+
+onMounted(async () => {
+  // 对局 id 是字符串（形如 m9324a4c326），**不能** Number() —— 转成 NaN 就再也取不到复盘了
+  const want = route.query.match ? String(route.query.match) : '';
+  if (want) switchTo(want);
+  await loadEverything();
 });
+
+// 已经在复盘页时换 ?match=（返回列表再点另一场、或手动改地址）也要跟着切
+watch(
+  () => route.query.match,
+  async (nv) => {
+    if (!nv) return;
+    if (switchTo(String(nv))) await loadEverything();
+  }
+);
 
 function verdictClass(v) {
   return v === '有交锋' ? 'g' : v === '脱靶' ? 'o' : 'r';
