@@ -1,5 +1,6 @@
 package com.siyige.hot;
 
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 import java.util.AbstractMap;
@@ -34,6 +35,7 @@ public interface HotRank {
     void decay(double amount);
 
     @Component
+    @ConditionalOnProperty(name = "siyige.redis.enabled", havingValue = "false")
     class MemoryHotRank implements HotRank {
 
         private final Map<String, Double> map = new ConcurrentHashMap<>();
